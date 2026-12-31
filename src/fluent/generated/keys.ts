@@ -98,6 +98,14 @@ declare global {
                         table: 'sys_security_acl'
                         id: '6902b52171554105846add6c0c1f4b0b'
                     }
+                    acl_lux_admin: {
+                        table: 'sys_security_acl'
+                        id: '9b4223262594482b891ffaed578ecc1a'
+                    }
+                    acl_lux_user: {
+                        table: 'sys_security_acl'
+                        id: '8b04e6b6980240339d8178ee1a0e2722'
+                    }
                     acl_page_link_create: {
                         table: 'sys_security_acl'
                         id: 'ff70bff6af8e4c33bddbaf3125d77772'
@@ -299,6 +307,110 @@ declare global {
                         table: 'sys_hub_flow_logic_instance_v2'
                         id: 'fffdeeea6ee269a711af36b8a31c71cd'
                         deleted: true
+                    }
+                    lux_api: {
+                        table: 'sys_ws_definition'
+                        id: '7b642d8ebc514f2fa2a85a5555d0de1d'
+                    }
+                    lux_blocks: {
+                        table: 'sys_ws_operation'
+                        id: '57e38b11fde64db2887243b4cd7d227f'
+                    }
+                    lux_blocks_save: {
+                        table: 'sys_ws_operation'
+                        id: '1302ae7458604af2a8429f37fa399db4'
+                    }
+                    lux_connection_create: {
+                        table: 'sys_ws_operation'
+                        id: '9961831dd03a4b31935ad602716b6433'
+                    }
+                    lux_connection_delete: {
+                        table: 'sys_ws_operation'
+                        id: 'e636e082e453453c95a942731375b899'
+                    }
+                    lux_connection_spaces: {
+                        table: 'sys_ws_operation'
+                        id: '9bb8505064e64bebacc3739cd8e1d7d9'
+                    }
+                    lux_connection_test: {
+                        table: 'sys_ws_operation'
+                        id: 'b866d1ab6c564b299619c6e13cfca35d'
+                    }
+                    lux_connection_update: {
+                        table: 'sys_ws_operation'
+                        id: 'ba9620894d3648b2b22ecec8bbb836b1'
+                    }
+                    lux_connections: {
+                        table: 'sys_ws_operation'
+                        id: '3c928d73c42e4f539c45ba548e16c0a6'
+                    }
+                    lux_credentials: {
+                        table: 'sys_ws_operation'
+                        id: 'bd8241f05cf343719604122fac656d4a'
+                    }
+                    lux_definition: {
+                        table: 'sys_ws_operation'
+                        id: 'f0c46aceab3b48e7ae1501b2a20725a2'
+                    }
+                    lux_definition_count: {
+                        table: 'sys_ws_operation'
+                        id: '534c12ece00e4190ae691b6c376a7d7a'
+                    }
+                    lux_definition_create: {
+                        table: 'sys_ws_operation'
+                        id: '159ab51bb40546deb623590de22026e1'
+                    }
+                    lux_definition_delete: {
+                        table: 'sys_ws_operation'
+                        id: '336a2988b9034a74b17bceda5e9071d0'
+                    }
+                    lux_definition_duplicate: {
+                        table: 'sys_ws_operation'
+                        id: '9bd81768d5cf48ef90d60f385a31223a'
+                    }
+                    lux_definition_publish: {
+                        table: 'sys_ws_operation'
+                        id: 'dc5ea4a288f944be92540e2a97e67322'
+                    }
+                    lux_definition_test: {
+                        table: 'sys_ws_operation'
+                        id: '451d9c0526cf4d9aaf3f519ebf5dd116'
+                    }
+                    lux_definition_update: {
+                        table: 'sys_ws_operation'
+                        id: '625d6aa508a945f2832f9461094fe67e'
+                    }
+                    lux_definitions: {
+                        table: 'sys_ws_operation'
+                        id: 'cac0939552e14c36a8e1f9528a8427c6'
+                    }
+                    lux_overview: {
+                        table: 'sys_ws_operation'
+                        id: 'cdeb4f809b564fe1a2f9e0470027f74d'
+                    }
+                    lux_preview: {
+                        table: 'sys_ws_operation'
+                        id: 'e2c2448e19df4b6384b0c1ff239b8420'
+                    }
+                    lux_progress: {
+                        table: 'sys_ws_operation'
+                        id: 'df29b7f95fcb4635b1ca26a2c851908d'
+                    }
+                    lux_run: {
+                        table: 'sys_ws_operation'
+                        id: 'dcba6073629d4292840c78d73189e66d'
+                    }
+                    lux_runs: {
+                        table: 'sys_ws_operation'
+                        id: '0863a4ac5e9546119d03002515de487e'
+                    }
+                    lux_runs_retry: {
+                        table: 'sys_ws_operation'
+                        id: '15fbadd25d514818952e8169e2b6367a'
+                    }
+                    lux_service: {
+                        table: 'sys_script_include'
+                        id: 'f186629a28bc44ababa0d517273902f5'
                     }
                     package_json: {
                         table: 'sys_module'
@@ -1096,6 +1208,19 @@ declare global {
                         key: {
                             table: 'x_2356682_conflu_0_content_block'
                             short_description: 'Show script field'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '16f4eaaf45234d1b820d8409309a0460'
+                        key: {
+                            sys_security_acl: '9b4223262594482b891ffaed578ecc1a'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -10306,6 +10431,19 @@ declare global {
                         key: {
                             name: 'x_2356682_conflu_0_publish_run'
                             element: 'page_id'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'ff425f57e65a48dba27527f8cb7342bb'
+                        key: {
+                            sys_security_acl: '8b04e6b6980240339d8178ee1a0e2722'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {

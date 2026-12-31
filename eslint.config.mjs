@@ -71,6 +71,8 @@ export default [
         sn_ws: 'readonly',
         x_2356682_conflu_0: 'readonly',
         GlideRecord: 'readonly',
+        GlideRecordSecure: 'readonly',
+        LuxService: 'writable',
         GlideAggregate: 'readonly',
         GlideDateTime: 'readonly',
         GlideSystem: 'readonly',

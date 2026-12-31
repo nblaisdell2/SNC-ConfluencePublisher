@@ -207,6 +207,13 @@ ConfluencePublisher.prototype = {
     },
 
     /**
+     * Content of a Confluence template page. Throws if it cannot be read.
+     */
+    getTemplate: function (connectionConfigSysId, templatePageId) {
+        return this._fetchTemplateBody(this._getConnectionConfig(connectionConfigSysId).cloud_id, templatePageId)
+    },
+
+    /**
      * Spaces the connection's credentials can see, up to 1000. Throws if they cannot be read.
      * @returns {Array} [{ key, name }]
      */

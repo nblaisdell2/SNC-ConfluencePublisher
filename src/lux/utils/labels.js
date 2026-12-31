@@ -57,3 +57,18 @@ export function recordLabel(record) {
       return i18n.getMessage('No record');
   }
 }
+
+export function panelLabel(type) {
+  switch (type) {
+    case 'note':
+      return i18n.getMessage('Note');
+    case 'success':
+      return i18n.getMessage('Success');
+    case 'warning':
+      return i18n.getMessage('Warning');
+    case 'error':
+      return i18n.getMessage('Error');
+    default:
+      return i18n.getMessage('Info');
+  }
+}

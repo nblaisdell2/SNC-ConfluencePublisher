@@ -171,6 +171,14 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'ac5126e969f74b1db838f62a2e0078d7'
                     }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-definition-page|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'df740a2c30684ae7b74417fdec482ac8'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-definitions-page|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'c8fc7d4bf64341cc927eb8eeaaffad4b'
+                    }
                     'aiux-acl|x-2356682-conflu-0-confluence-publisher-home-page|read|allow_if|admin': {
                         table: 'sys_security_acl'
                         id: 'a3b6dd621fe64e849955f633c802a66d'
@@ -180,17 +188,33 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'd203a24775fc435bb357e050baed0f22'
                     }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-new-definition-page|read|allow_if|x_2356682_conflu_0.admin': {
+                        table: 'sys_security_acl'
+                        id: '8d10e782c9ab496ca2e0091a3b9c24d8'
+                    }
                     'aiux-color-swatch|confluence-publisher': {
                         table: 'sys_aix_color_swatch'
                         id: '354830d2e3c4e979e4d2687ea1d44a6e'
+                    }
+                    'aiux-dependency|definition-actions.js': {
+                        table: 'sys_aix_dependency'
+                        id: '06c93d466505dc65c0b7a515e1b51de4'
                     }
                     'aiux-dependency|fields.js': {
                         table: 'sys_aix_dependency'
                         id: 'e8af36bb6907b1d71925ea9b4972d5c4'
                     }
+                    'aiux-dependency|page-preview.js': {
+                        table: 'sys_aix_dependency'
+                        id: '6023c52ca60f087765878f6d3f9124de'
+                    }
                     'aiux-dependency|publish-progress.js': {
                         table: 'sys_aix_dependency'
                         id: 'dc32485ea700a7fe9bf02b19c50ea1c0'
+                    }
+                    'aiux-dependency|record-picker.js': {
+                        table: 'sys_aix_dependency'
+                        id: '4d48552658d71343d3d84cadb70ce130'
                     }
                     'aiux-dependency|templates.js': {
                         table: 'sys_aix_dependency'
@@ -204,9 +228,21 @@ declare global {
                         table: 'sys_aix_experience_page_rel'
                         id: 'a93bd5251a645878e67001fcb2db7d2c'
                     }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-definition-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: '9894a95720b6b6aefd3b8f7aaabc3af5'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-definitions-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: '8de25da371f3436b4cd208a61b279764'
+                    }
                     'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-home-page': {
                         table: 'sys_aix_experience_page_rel'
                         id: '7a74801c236133d8bc5d4d5681e7a880'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-new-definition-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: '733f2021b4161b4b07a23775bbbbb4f0'
                     }
                     'aiux-experience-prop|appHeadCss': {
                         table: 'sys_aix_experience_properties'
@@ -236,6 +272,10 @@ declare global {
                         table: 'sys_aix_m2m_widget_dependency'
                         id: 'b26dda23d8c0429b15fb12d1f4ca45da'
                     }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-audit-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'c992aae86e69f015719f783ab3f8c31a'
+                    }
                     'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-audit-page|templates.js': {
                         table: 'sys_aix_m2m_widget_dependency'
                         id: 'b8e6df31b2fb43271ae45480c3edda74'
@@ -248,6 +288,42 @@ declare global {
                         table: 'sys_aix_m2m_widget_dependency'
                         id: '7bfe3b5a5ebed348e51eaf88bb671930'
                     }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|definition-actions.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '8700beb8640ad7090b49be10601b8f50'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '794e88e04e469d77e631c7a9b2b3ebfb'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|page-preview.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '6c5cd041c01152ecda4e7a0dda440c55'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|publish-progress.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '051c26724eea37c9a7965568b3f9dd30'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'c98d890467c47976b443f380a17106b3'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'ece04227eee50e7bfcbd625aad6135c0'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definitions-page|definition-actions.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '6e00cd768493bc9994a527ff4da35863'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definitions-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '05a2bcf7046a50eeb20f6070b8184f6e'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definitions-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '632e872013b6d162f2ab8237019d2d70'
+                    }
                     'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-home-page|publish-progress.js': {
                         table: 'sys_aix_m2m_widget_dependency'
                         id: '703c5a7d4f78613db4c9605d18bd4dd8'
@@ -255,6 +331,22 @@ declare global {
                     'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-home-page|templates.js': {
                         table: 'sys_aix_m2m_widget_dependency'
                         id: '35832f1b712d2a3a16dcd184899ed3e4'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '3079b7c6bc8aa4d59c3ab6dd9a7eeea9'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|page-preview.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '7806d3f62a7676aa2dd2a05ea8e91f0d'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '1c71e9c52db56e7fd9abf492f13e1817'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '758b6b20be5ea046856f0ea19c0bf877'
                     }
                     'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-audit-page': {
                         table: 'sys_aix_widget'
@@ -264,9 +356,21 @@ declare global {
                         table: 'sys_aix_widget'
                         id: 'de05f0a7dc8d247799575174afe29de6'
                     }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-definition-page': {
+                        table: 'sys_aix_widget'
+                        id: 'acf9614e597ee9aa6eed6c75ec365a59'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-definitions-page': {
+                        table: 'sys_aix_widget'
+                        id: '31742250833a5ac0e0e53d4d1206846a'
+                    }
                     'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-home-page': {
                         table: 'sys_aix_widget'
                         id: 'b550b1deb45ffe4ad26098963e621fcd'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-new-definition-page': {
+                        table: 'sys_aix_widget'
+                        id: '87ab945d6c738a7c4809440d436dc5ca'
                     }
                     'aiux-page|x-2356682-conflu-0-confluence-publisher-audit-page': {
                         table: 'sys_aix_page'
@@ -276,9 +380,21 @@ declare global {
                         table: 'sys_aix_page'
                         id: 'd7d362506a5f5f7700590e0bb98f17c2'
                     }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-definition-page': {
+                        table: 'sys_aix_page'
+                        id: '44dc0717cf93d3ba468e0f09b943ecf7'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-definitions-page': {
+                        table: 'sys_aix_page'
+                        id: '6fb8c28bd734a17ef65cd7e635278dc4'
+                    }
                     'aiux-page|x-2356682-conflu-0-confluence-publisher-home-page': {
                         table: 'sys_aix_page'
                         id: 'b4e219e3d36897c290d999f75442fe5f'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-new-definition-page': {
+                        table: 'sys_aix_page'
+                        id: '78fea3eb27a6fa74d8845da4bf940b69'
                     }
                     'aiux-project|x-2356682-conflu-0-confluence-publisher': {
                         table: 'sys_aix_project'
@@ -2661,6 +2777,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '340d184d1e0b47b795b9c38c79c3176e'
+                        key: {
+                            sys_security_acl: '8d10e782c9ab496ca2e0091a3b9c24d8'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: '3439d326215f41fb86901321eec9d34d'
                         key: {
@@ -3076,6 +3205,19 @@ declare global {
                         key: {
                             model: '92ab7f50224162530d3ae1b644c674f7'
                             element: 'operation'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '3ce7cf7be93745d1a80a4f709e5bb80a'
+                        key: {
+                            sys_security_acl: 'c8fc7d4bf64341cc927eb8eeaaffad4b'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -10437,6 +10579,19 @@ declare global {
                             name: 'x_2356682_conflu_0_content_block'
                             element: 'code_language'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'fb01edbe56c448a4a1c718653a246f4a'
+                        key: {
+                            sys_security_acl: 'df740a2c30684ae7b74417fdec482ac8'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {

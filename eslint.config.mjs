@@ -84,6 +84,13 @@ export default [
       }
     }
   },
+  // Automated Test Framework steps
+  {
+    files: ['src/fluent/tests/**/*.js'],
+    languageOptions: {
+      globals: {steps: 'readonly', params: 'readonly', stepResult: 'readonly', assertEqual: 'readonly'}
+    }
+  },
   // Classic UI scripts that run in the browser. Their functions are called from onClick attributes.
   {
     files: ['src/fluent/**/*.client.js'],

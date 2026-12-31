@@ -21,7 +21,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>1</position>
+            <position>8</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -36,7 +36,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>2</position>
+            <position>9</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -51,7 +51,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>3</position>
+            <position>6</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -66,7 +66,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>4</position>
+            <position>5</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -81,7 +81,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>5</position>
+            <position>7</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -96,7 +96,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>6</position>
+            <position>3</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -107,11 +107,11 @@
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>script</element>
+            <element>type</element>
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>7</position>
+            <position>2</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -122,11 +122,11 @@
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>source_query</element>
+            <element>order</element>
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>8</position>
+            <position>1</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>
@@ -141,7 +141,7 @@
             <list_id display_value="x_2356682_conflu_0_content_block" element="NULL" name="x_2356682_conflu_0_content_block" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">2ab08fae301e349c04434ef8067dd1d8</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
-            <position>9</position>
+            <position>4</position>
             <sum>false</sum>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-16 13:44:42</sys_created_on>

@@ -289,7 +289,7 @@ ContentBuilder.prototype = {
     // =====================================================================
 
     /**
-     * Read all content blocks for a publishing definition, ordered by creation.
+     * Read all content blocks for a publishing definition, by Order and then by creation.
      * @param {string} definitionSysId
      * @returns {Array} array of block objects
      */
@@ -297,6 +297,7 @@ ContentBuilder.prototype = {
         var blocks = [];
         var gr = new GlideRecord('x_2356682_conflu_0_content_block');
         gr.addQuery('publishing_definition', definitionSysId);
+        gr.orderBy('order');
         gr.orderBy('sys_created_on');
         gr.query();
 
@@ -312,7 +313,9 @@ ContentBuilder.prototype = {
                 static_value: gr.getValue('static_value') || '',
                 script: gr.getValue('script') || '',
                 code_source_field: gr.getValue('code_source_field') || '',
-                code_language: gr.getValue('code_language') || ''
+                code_language: gr.getValue('code_language') || '',
+                panel_type: gr.getValue('panel_type') || 'info',
+                status_color: gr.getValue('status_color') || 'neutral'
             });
         }
 
@@ -511,11 +514,10 @@ ContentBuilder.prototype = {
      */
     _buildPanelNode: function(block, sourceRecord) {
         var text = this._resolveTemplate(block.static_value, sourceRecord) || '';
-        var panelType = block.code_language || 'info'; // reuse code_language for panel type
 
         return [{
             type: 'panel',
-            attrs: { panelType: panelType },
+            attrs: { panelType: block.panel_type },
             content: [this._paragraph(text)]
         }];
     },
@@ -525,13 +527,12 @@ ContentBuilder.prototype = {
      */
     _buildStatusNode: function(block, sourceRecord) {
         var text = this._resolveTemplate(block.static_value, sourceRecord) || 'Status';
-        var color = block.code_language || 'neutral'; // reuse code_language for status color
 
         return [{
             type: 'paragraph',
             content: [{
                 type: 'status',
-                attrs: { text: text, color: color }
+                attrs: { text: text, color: block.status_color }
             }]
         }];
     },

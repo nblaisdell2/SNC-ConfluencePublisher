@@ -645,6 +645,12 @@ npm run deploy -- --auth <alias>
 
 Then complete the [Setup](#setup) steps. Changes made directly on the instance are not in this repo until they are pulled back with `now-sdk transform`.
 
+### AIUX interface status
+
+On dev524275 (Australia patch 7) the AIUX page installs but does not open: the platform's own files under `/sncapps/aix/assets/` return 404. ServiceNow's built-in `/aiux/ui/home` fails the same way, so this is an instance limitation, not a fault in this project. The classic forms and lists are unaffected.
+
+`npm run dev` serves the interface locally at `http://localhost/aiux/confluence-publisher/home`, using the instance for sign-in and data.
+
 ### Installing under another company's vendor code
 
 A scope is tied to a company's vendor code (`glide.appcreator.company.code`), and an instance rejects apps with another company's code. `tools/rescope.py` creates a copy with a new scope and new record IDs. It currently works on the original XML export, kept under the `xml-export` tag, so changes made since then are not included:

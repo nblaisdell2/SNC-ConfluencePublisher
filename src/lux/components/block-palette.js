@@ -16,6 +16,11 @@ export class BlockPalette extends withPublisher(AIUXElement) {
     :host {
       display: block;
     }
+    ul {
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+    }
     button {
       cursor: grab;
     }
@@ -54,7 +59,7 @@ export class BlockPalette extends withPublisher(AIUXElement) {
           ? i18n.getMessage('Click to add to: {0}', [this.place])
           : i18n.getMessage('Click, or drag onto the page')}
       </p>
-      <ul class="grid grid-cols-2 gap-2">
+      <ul>
         ${types.map(
           type => html`<li>
             <button

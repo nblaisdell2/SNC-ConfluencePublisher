@@ -8,7 +8,7 @@ import {blockLabel, placeLabel} from '../designer/block-types.js';
 import {CODE_LANGUAGES} from '../designer/choices.js';
 import {hasPlaceholder, joinCondition, splitCondition} from '../designer/condition.js';
 import {isPlainList} from '../designer/list-source.js';
-import {checkboxField, numberField, radioField, selectField, textField} from '../utils/fields.js';
+import {FIELD_LAYOUT, checkboxField, numberField, radioField, selectField, textField} from '../utils/fields.js';
 import {panelLabel} from '../utils/labels.js';
 import {withPublisher} from '../utils/publisher-element.js';
 import './field-inserter.js';
@@ -77,7 +77,7 @@ export class BlockSettings extends withPublisher(AIUXElement) {
     ].filter(Boolean);
     return html`
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-text-primary" for="static_value">${label}</label>
+        <label class="text-sm text-text-primary" for="static_value">${label}</label>
         <textarea
           id="static_value"
           class="aiux-textarea w-full"
@@ -165,8 +165,10 @@ export class BlockSettings extends withPublisher(AIUXElement) {
     }
     return html`
       <aiux-control-fieldname-connected
+        .fieldLayout=${FIELD_LAYOUT}
         name="link"
-        label=${i18n.getMessage('Only records linked to the record of the page, by this field')}
+        label=${i18n.getMessage('Field that links to this page')}
+        helper-content=${i18n.getMessage('Shows only records where this field is the record of the page')}
         .value=${link}
         .displayValue=${link}
         .dependentValue=${table}
@@ -174,6 +176,7 @@ export class BlockSettings extends withPublisher(AIUXElement) {
         @AIUX_CONTROL_FIELDNAME_CONNECTED#VALUE_CHANGED=${this._onLink}
       ></aiux-control-fieldname-connected>
       <aiux-control-conditions-connected
+        .fieldLayout=${FIELD_LAYOUT}
         name="rest"
         label=${i18n.getMessage('Which records')}
         .dependentValue=${table}
@@ -194,6 +197,7 @@ export class BlockSettings extends withPublisher(AIUXElement) {
     const table = block.source_table || (block.type === 'table' ? this.table : '');
     return html`
       <aiux-control-tablename-connected
+        .fieldLayout=${FIELD_LAYOUT}
         name="source_table"
         label=${i18n.getMessage('Records from table')}
         helper-content=${block.type === 'table'
@@ -223,6 +227,7 @@ export class BlockSettings extends withPublisher(AIUXElement) {
     return this._renderRecords(
       table => html`
         <aiux-control-field-list-connected
+          .fieldLayout=${FIELD_LAYOUT}
           name="columns"
           label=${i18n.getMessage('Columns')}
           required
@@ -269,6 +274,7 @@ export class BlockSettings extends withPublisher(AIUXElement) {
       ${this._fromRecords
         ? this._renderRecords(
             table => html`<aiux-control-fieldname-connected
+              .fieldLayout=${FIELD_LAYOUT}
               name="columns"
               label=${i18n.getMessage('Field to show')}
               required
@@ -339,7 +345,7 @@ export class BlockSettings extends withPublisher(AIUXElement) {
               ${i18n.getMessage('Type the code instead')}
             </button>`
         : html`<div class="flex flex-col gap-1">
-              <label class="text-sm font-medium text-text-primary" for="static_value"
+              <label class="text-sm text-text-primary" for="static_value"
                 >${i18n.getMessage('Code')}</label
               >
               <textarea

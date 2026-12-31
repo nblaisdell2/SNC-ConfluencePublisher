@@ -32,7 +32,7 @@ export default class DefinitionsPage extends withPublisher(AIUXElement) {
   @state() _show = '';
 
   firstUpdated() {
-    setDocumentTitle(i18n.getMessage('Definitions - Confluence Publisher'));
+    setDocumentTitle(this, i18n.getMessage('Definitions - Confluence Publisher'));
     this._load();
   }
 
@@ -79,9 +79,9 @@ export default class DefinitionsPage extends withPublisher(AIUXElement) {
 
   _renderFilters(count) {
     return html`
-      <div class="flex flex-wrap items-end gap-4">
+      <div class="flex flex-wrap items-start gap-4">
         <div class="flex min-w-0 flex-1 basis-64 flex-col gap-1">
-          <label class="text-sm font-medium text-text-primary" for="search"
+          <label class="text-sm text-text-primary" for="search"
             >${i18n.getMessage('Search')}</label
           >
           <input

@@ -83,7 +83,7 @@ export default class DefinitionPage extends withPublisher(AIUXElement) {
 
   _show(definition) {
     this._definition = definition;
-    setDocumentTitle(i18n.getMessage('{0} - Confluence Publisher', [definition.name]));
+    setDocumentTitle(this, i18n.getMessage('{0} - Confluence Publisher', [definition.name]));
   }
 
   _onSaved = e => this._show(e.detail);

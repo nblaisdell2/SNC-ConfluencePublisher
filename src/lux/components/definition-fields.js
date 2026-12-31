@@ -6,13 +6,13 @@ import '@servicenow/aiux/aiux-components-control';
 import {api} from '../api.js';
 import {SECTIONS, matchOptions, modeOptions} from '../utils/definition.js';
 import {
+  FIELD_LAYOUT,
   checkboxField,
   focusFirstError,
   numberField,
   radioField,
   selectField,
-  textField
-} from '../utils/fields.js';
+  textField} from '../utils/fields.js';
 import {parsePageId} from '../utils/page-id.js';
 import {withPublisher} from '../utils/publisher-element.js';
 import {errorAlert} from '../utils/templates.js';
@@ -159,6 +159,7 @@ export class DefinitionFields extends withPublisher(AIUXElement) {
         help: i18n.getMessage('Only used in ServiceNow, to recognize this definition')
       })}
       <aiux-control-tablename-connected
+        .fieldLayout=${FIELD_LAYOUT}
         data-field="source_table"
         name="source_table"
         label=${i18n.getMessage('Table')}
@@ -172,6 +173,7 @@ export class DefinitionFields extends withPublisher(AIUXElement) {
       ></aiux-control-tablename-connected>
       ${table
         ? html`<aiux-control-conditions-connected
+            .fieldLayout=${FIELD_LAYOUT}
             data-field="condition"
             name="condition"
             label=${i18n.getMessage('Which records')}

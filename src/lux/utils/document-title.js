@@ -1,7 +1,6 @@
-import {isServer} from 'lit';
+import {setHorizontalNavTitle} from '@servicenow/aiux/aiux-components-nav';
 
-export function setDocumentTitle(title) {
-  if (!isServer) {
-    document.title = title;
-  }
+/** Set the title of the browser tab. The app shell would otherwise replace it with the menu item's name. */
+export function setDocumentTitle(host, title) {
+  setHorizontalNavTitle(host, title);
 }

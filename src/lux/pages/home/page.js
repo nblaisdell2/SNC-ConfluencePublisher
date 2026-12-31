@@ -34,7 +34,7 @@ export default class HomePage extends withPublisher(AIUXElement) {
   _request = 0;
 
   firstUpdated() {
-    setDocumentTitle(i18n.getMessage('Overview - Confluence Publisher'));
+    setDocumentTitle(this, i18n.getMessage('Overview - Confluence Publisher'));
     this._load();
   }
 

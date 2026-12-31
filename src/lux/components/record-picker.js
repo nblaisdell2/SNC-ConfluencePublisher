@@ -4,6 +4,7 @@ import {AIUXElement} from '@servicenow/aiux/aiux-components-core';
 import '@servicenow/aiux/aiux-components-control';
 import {TABLES} from '../constants.js';
 import {withPublisher} from '../utils/publisher-element.js';
+import {FIELD_LAYOUT} from '../utils/fields.js';
 
 /**
  * Choose a record of any table. Fires publisher:record-picked with {value, displayValue}.
@@ -43,6 +44,7 @@ export class RecordPicker extends withPublisher(AIUXElement) {
   render() {
     return html`
       <aiux-control-reference-connected
+        .fieldLayout=${FIELD_LAYOUT}
         name="record"
         label=${this.label}
         .value=${this.value}

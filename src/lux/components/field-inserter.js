@@ -69,7 +69,7 @@ export class FieldInserter extends withPublisher(AIUXElement) {
         </button>
         <div
           id="fields"
-          class="mt-2 h-80 max-w-md overflow-hidden rounded border border-base-300 bg-base-100 px-3"
+          class="mt-2 h-[21.5rem] max-w-md overflow-clip rounded border border-base-300 bg-base-100 px-3"
           ?hidden=${!this._open}
         >
           ${this._open

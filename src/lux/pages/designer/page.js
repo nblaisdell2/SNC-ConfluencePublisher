@@ -25,7 +25,7 @@ export default class DesignerPage extends withPublisher(AIUXElement) {
   @state() _error = '';
 
   firstUpdated() {
-    setDocumentTitle(i18n.getMessage('Page Designer - Confluence Publisher'));
+    setDocumentTitle(this, i18n.getMessage('Page Designer - Confluence Publisher'));
     this._load();
   }
 

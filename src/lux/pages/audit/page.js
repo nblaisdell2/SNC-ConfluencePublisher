@@ -9,7 +9,7 @@ import {api} from '../../api.js';
 import {setDocumentTitle} from '../../utils/document-title.js';
 import {withPublisher} from '../../utils/publisher-element.js';
 import {errorAlert, loadingPanel, pageHeader} from '../../utils/templates.js';
-import {selectField} from '../../utils/fields.js';
+import {FIELD_LAYOUT, selectField} from '../../utils/fields.js';
 import {statusLabel} from '../../utils/labels.js';
 import '../../components/run-table.js';
 import '../../components/record-picker.js';
@@ -57,7 +57,7 @@ export default class AuditPage extends withPublisher(AIUXElement) {
   _applied = null;
 
   firstUpdated() {
-    setDocumentTitle(i18n.getMessage('Audit - Confluence Publisher'));
+    setDocumentTitle(this, i18n.getMessage('Audit - Confluence Publisher'));
     api.definitions().then(
       result => {
         this._definitions = result.definitions;
@@ -130,6 +130,7 @@ export default class AuditPage extends withPublisher(AIUXElement) {
         <div class="aiux-card-body gap-4 p-4">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <aiux-control-tablename-connected
+              .fieldLayout=${FIELD_LAYOUT}
               name="table"
               label=${i18n.getMessage('Table')}
               .value=${filters.table}

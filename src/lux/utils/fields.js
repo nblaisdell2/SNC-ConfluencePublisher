@@ -2,6 +2,9 @@ import {html, nothing} from 'lit';
 import {i18n} from '@servicenow/aiux/aiux-services';
 import '@servicenow/aiux/aiux-components-control';
 
+/** Labels go above their fields, so that they are never cut off. */
+export const FIELD_LAYOUT = {layout: 'vertical'};
+
 const messages = error => (error ? [{status: 'error', message: error}] : []);
 
 /**
@@ -9,6 +12,7 @@ const messages = error => (error ? [{status: 'error', message: error}] : []);
  */
 export function textField({name, label, value, error, help, required, maxlength, readonly, type, onChange}) {
   return html`<aiux-control-input
+    .fieldLayout=${FIELD_LAYOUT}
     data-field=${name}
     name=${name}
     label=${label}
@@ -26,6 +30,7 @@ export function textField({name, label, value, error, help, required, maxlength,
 
 export function numberField({name, label, value, error, help, required, readonly, locale, onChange}) {
   return html`<aiux-control-number
+    .fieldLayout=${FIELD_LAYOUT}
     data-field=${name}
     name=${name}
     label=${label}
@@ -43,6 +48,7 @@ export function numberField({name, label, value, error, help, required, readonly
 
 export function checkboxField({name, label, value, description, readonly, onChange}) {
   return html`<aiux-control-checkbox
+    .fieldLayout=${FIELD_LAYOUT}
     data-field=${name}
     name=${name}
     label=${label}
@@ -55,6 +61,7 @@ export function checkboxField({name, label, value, description, readonly, onChan
 
 export function radioField({name, label, value, options, required, readonly, onChange}) {
   return html`<aiux-control-radio-group
+    .fieldLayout=${FIELD_LAYOUT}
     data-field=${name}
     name=${name}
     label=${label}
@@ -72,8 +79,8 @@ export function selectField({name, label, value, options, error, help, required,
   const helpId = `${name}-help`;
   const errorId = `${name}-error`;
   return html`<div class="flex flex-col gap-1">
-    <label class="text-sm font-medium text-text-primary" for=${name}>
-      ${label} ${required ? html`<span aria-hidden="true">*</span>` : nothing}
+    <label class="text-sm text-text-primary" for=${name}>
+      ${required ? html`<span class="text-error" aria-hidden="true">*</span>` : nothing} ${label}
     </label>
     <select
       id=${name}
@@ -93,7 +100,7 @@ export function selectField({name, label, value, options, error, help, required,
           html`<option value=${option.value} ?selected=${option.value === value}>${option.label}</option>`
       )}
     </select>
-    <p id=${helpId} class="text-xs text-text-secondary">${help || nothing}</p>
+    <p id=${helpId} class="text-xs text-text-secondary" ?hidden=${!help}>${help || nothing}</p>
     <p id=${errorId} role="alert" class="text-xs text-error">${error || nothing}</p>
   </div>`;
 }

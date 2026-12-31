@@ -52,7 +52,7 @@ export default class NewDefinitionPage extends withPublisher(AIUXElement) {
   @state() _record = {value: '', displayValue: ''};
 
   firstUpdated() {
-    setDocumentTitle(i18n.getMessage('New definition - Confluence Publisher'));
+    setDocumentTitle(this, i18n.getMessage('New definition - Confluence Publisher'));
     api.definitions().then(
       result => {
         this._definitions = result.definitions.filter(item => item.blocks > 0);

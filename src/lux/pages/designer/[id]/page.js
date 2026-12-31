@@ -125,7 +125,7 @@ export default class DesignPage extends withPublisher(AIUXElement) {
       this._selected = '';
       this._place = null;
       this._start(design);
-      setDocumentTitle(i18n.getMessage('Design of {0} - Confluence Publisher', [definition.name]));
+      setDocumentTitle(this, i18n.getMessage('Design of {0} - Confluence Publisher', [definition.name]));
     } catch (e) {
       if (id === this._loadedId) {
         this._error = e.message;

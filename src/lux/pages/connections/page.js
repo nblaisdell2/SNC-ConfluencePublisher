@@ -36,7 +36,7 @@ export default class ConnectionsPage extends withPublisher(AIUXElement) {
   _trigger = null;
 
   firstUpdated() {
-    setDocumentTitle(i18n.getMessage('Connections - Confluence Publisher'));
+    setDocumentTitle(this, i18n.getMessage('Connections - Confluence Publisher'));
     this._load();
   }
 

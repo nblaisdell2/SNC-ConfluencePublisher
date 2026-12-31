@@ -51,6 +51,8 @@ export default {
     const path = ctx.pagePath || ctx.app?.routes?.find(r => r.active)?.route || '';
     const items = getItems().map(item => ({
       ...item,
+      // The pages have their own headings
+      hideToolbar: true,
       ...((path === item.action.path || path.startsWith(`${item.action.path}/`)) && {active: true})
     }));
 

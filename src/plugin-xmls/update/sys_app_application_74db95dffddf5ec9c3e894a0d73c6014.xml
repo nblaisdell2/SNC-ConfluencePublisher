@@ -7,7 +7,7 @@
         <hint>Manage publishing definitions, content blocks, and Confluence integrations</hint>
         <name/>
         <order>100</order>
-        <roles/>
+        <roles>x_2356682_conflu_0.user</roles>
         <sys_class_name>sys_app_application</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-08-16 13:29:25</sys_created_on>

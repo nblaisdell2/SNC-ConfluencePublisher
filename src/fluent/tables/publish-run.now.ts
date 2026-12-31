@@ -1,4 +1,4 @@
-import { ChoiceColumn, IntegerColumn, ReferenceColumn, StringColumn, Table, UrlColumn } from '@servicenow/sdk/core'
+import { ChoiceColumn, DateTimeColumn, IntegerColumn, ReferenceColumn, StringColumn, Table, UrlColumn } from '@servicenow/sdk/core'
 
 export const x_2356682_conflu_0_publish_run = Table({
     index: [
@@ -103,6 +103,22 @@ export const x_2356682_conflu_0_publish_run = Table({
             ],
             maxLength: 1024,
         }),
+        retry_count: IntegerColumn({
+            label: [
+                {
+                    label: 'Retries',
+                    hint: 'How many times this run was put back in the queue because Confluence was busy or unavailable',
+                },
+            ],
+        }),
+        next_attempt: DateTimeColumn({
+            label: [
+                {
+                    label: 'Next Attempt',
+                    hint: 'Earliest time a queued run is tried again. Empty means as soon as possible.',
+                },
+            ],
+        }),
         status: ChoiceColumn({
             choices: {
                 success: {
@@ -120,6 +136,14 @@ export const x_2356682_conflu_0_publish_run = Table({
                 error: {
                     label: 'Error',
                     sequence: 2,
+                },
+                queued: {
+                    label: 'Queued',
+                    sequence: 5,
+                },
+                in_progress: {
+                    label: 'In Progress',
+                    sequence: 6,
                 },
             },
             label: [

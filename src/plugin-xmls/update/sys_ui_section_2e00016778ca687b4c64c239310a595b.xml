@@ -16,7 +16,7 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>1</position>
+            <position>2</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 15:37:13</sys_created_on>
             <sys_id>68fda484cedf4a84d3417125e8ed2b1a</sys_id>
@@ -30,10 +30,24 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>mode</element>
-            <position>2</position>
+            <position>3</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 15:37:13</sys_created_on>
             <sys_id>7336c94ffe4097723ee44ebc1f0154f9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Strategy" display_value="Strategy" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">2e00016778ca687b4c64c239310a595b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:37:13</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>take_over_pages</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:37:13</sys_created_on>
+            <sys_id>8d3d3d4d95fc1102b5802778b77beeba</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Strategy" display_value="Strategy" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">2e00016778ca687b4c64c239310a595b</sys_ui_section>

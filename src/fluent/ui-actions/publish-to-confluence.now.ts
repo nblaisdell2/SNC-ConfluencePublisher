@@ -1,4 +1,5 @@
 import { UiAction } from '@servicenow/sdk/core'
+import { userRole } from '../security/roles.now'
 
 UiAction({
     $id: Now.ID['5ebe8f216b518f8ab444431975a75ccb'],
@@ -11,9 +12,14 @@ UiAction({
     },
     messages: [],
     condition: 'current.active == true',
-    script: `var publisher = new ConfluencePublisher();
-publisher.publish(current.getUniqueValue());
-action.setRedirectURL(current);`,
+    client: {
+        isClient: true,
+        isUi11Compatible: true,
+        isUi16Compatible: true,
+        onClick: 'confirmPublishToConfluence()',
+    },
+    script: Now.include('./publish-to-confluence.client.js'),
+    roles: [userRole],
     showUpdate: true,
-    showInsert: true,
+    showInsert: false,
 })

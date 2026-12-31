@@ -18,7 +18,7 @@
         <query/>
         <report/>
         <require_confirmation>false</require_confirmation>
-        <roles/>
+        <roles>x_2356682_conflu_0.admin</roles>
         <route/>
         <screen/>
         <sys_class_name>sys_app_module</sys_class_name>

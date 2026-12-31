@@ -84,6 +84,14 @@ export default [
       }
     }
   },
+  // Classic UI scripts that run in the browser. Their functions are called from onClick attributes.
+  {
+    files: ['src/fluent/**/*.client.js'],
+    languageOptions: {
+      globals: {g_form: 'readonly', gsftSubmit: 'readonly', GlideAjax: 'readonly'}
+    },
+    rules: {'no-unused-vars': 'off'}
+  },
   ...aiuxStyle.recommended,
   ...aiuxApp.recommended,
   ...aiuxA11y.recommended,

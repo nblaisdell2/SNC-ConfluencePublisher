@@ -9,6 +9,7 @@ const CONFIG = 'x_2356682_conflu_0_connection_config';
 const BLOCKS = 'x_2356682_conflu_0_content_block';
 
 const block = values => ({sys_id: `b-${values.type}`, publishing_definition: 'def1', name: 'Block', ...values});
+const link = [{sys_id: 'l1', source_table: 'incident', source_id: 'inc1', publishing_definition: 'def1', confluence_page_id: '7'}];
 const label = block({type: 'label', static_value: 'Number ${number}'});
 
 function data({definition = {}, config = {}, blocks = [label], links = []} = {}) {
@@ -54,11 +55,13 @@ function confluence(overrides = {}) {
 }
 const writes = env => env.requests.filter(r => /pages/.test(r.url) && r.method !== 'GET');
 const runs = env => env.tables[RUNS];
+// What the button does, including the background work
+const publish = env => { env.publisher().publish('def1'); env.runQueue(); };
 
 describe('unchanged behavior', () => {
   test('creates a page for each matching record and records the link and run', () => {
     const env = load(data(), confluence());
-    env.publisher().publish('def1');
+    publish(env);
     assert.equal(writes(env).length, 1);
     const {body, method} = writes(env)[0];
     assert.equal(method, 'POST');
@@ -71,8 +74,8 @@ describe('unchanged behavior', () => {
   });
 
   test('updates the page found by title with the next version', () => {
-    const env = load(data(), confluence({'GET /pages?title=': {status: 200, body: {results: [{id: '7', version: {number: 4}}]}}}));
-    env.publisher().publish('def1');
+    const env = load(data({links: link}), confluence({'GET /pages?title=': {status: 200, body: {results: [{id: '7', version: {number: 4}}]}}}));
+    publish(env);
     assert.equal(writes(env)[0].method, 'PUT');
     assert.equal(writes(env)[0].body.version.number, 5);
   });
@@ -84,7 +87,7 @@ describe('unchanged behavior', () => {
     ]};
     const env = load(data({definition: {template_page_id: '77'}}),
       confluence({'GET /pages/77': {status: 200, body: {body: {atlas_doc_format: {value: JSON.stringify(template)}}}}}));
-    env.publisher().publish('def1');
+    publish(env);
     assert.deepEqual(textNodes(JSON.parse(writes(env)[0].body.body.value)).map(n => n.text), ['P: Critical', 'Number INC1']);
   });
 
@@ -159,14 +162,13 @@ describe('fix 3: no empty text nodes', () => {
 });
 
 describe('fixes 4-6: failures never create or overwrite pages', () => {
-  const link = [{sys_id: 'l1', source_table: 'incident', source_id: 'inc1', publishing_definition: 'def1', confluence_page_id: '7'}];
-  const down = {status: 503, body: 'unavailable'};
+  const down = {status: 500, body: 'unavailable'};
   const stored = {definition: {match_strategy: 'by_stored_page_id'}, links: link};
 
   const failures = {
     'template cannot be fetched': [{definition: {template_page_id: '77'}}, {'GET /pages/77': down}, /template/i],
-    'title search fails': [{}, {'GET /pages?title=': down}, /503/],
-    'stored page lookup fails': [stored, {'GET /pages/7': down}, /503/],
+    'title search fails': [{}, {'GET /pages?title=': down}, /500/],
+    'stored page lookup fails': [stored, {'GET /pages/7': down}, /500/],
     'definition is inactive': [{definition: {active: '0'}}, {}, /not active/i],
     'connection has no Cloud ID': [{config: {cloud_id: ''}}, {}, /Cloud ID/],
     'connection has no OAuth credentials': [{config: {oauth_entity: ''}}, {}, /OAuth/],
@@ -176,9 +178,8 @@ describe('fixes 4-6: failures never create or overwrite pages', () => {
   for (const [name, [tables, http, message]] of Object.entries(failures)) {
     test(`button: ${name}`, () => {
       const env = load(data(tables), confluence(http));
-      env.publisher().publish('def1');
+      publish(env);
       assert.equal(writes(env).length, 0);
-      assert.equal(env.messages.error.length, 1);
       assert.equal(runs(env).length, 1);
       assert.equal(runs(env)[0].status, 'error');
       assert.match(runs(env)[0].error_message, message);
@@ -200,10 +201,193 @@ describe('fixes 4-6: failures never create or overwrite pages', () => {
   })) {
     test(`a stored page that is ${name} is created again`, () => {
       const env = load(data(stored), confluence({'GET /pages/7': reply}));
-      env.publisher().publish('def1');
+      publish(env);
       assert.equal(writes(env)[0]?.method, 'POST');
     });
   }
+});
+
+describe('bulk publish limits', () => {
+  const refusals = {
+    'no condition': [{condition: ''}, /Set a Condition/],
+    'an empty condition from the condition builder': [{condition: '^EQ'}, /Set a Condition/],
+    'an invalid condition': [{condition: 'active=1^nonsense'}, /not valid/],
+    'more records than Max Records': [{condition: 'sys_scope=', max_records: '1'}, /more than 1 records/],
+    'no source table': [{source_table: ''}, /Source Table/]
+  };
+  for (const [name, [definition, message]] of Object.entries(refusals)) {
+    test(`refuses ${name}`, () => {
+      const env = load(data({definition}), confluence());
+      publish(env);
+      assert.equal(env.requests.length, 0);
+      assert.match(env.messages.error[0], message);
+      assert.deepEqual(runs(env).map(r => r.status), ['error']);
+      assert.throws(() => env.publisher().countRecords('def1'), message);
+    });
+  }
+  test('Max Records is inclusive and defaults to 100', () => {
+    const tables = data({definition: {condition: 'active=1'}});
+    tables.incident = Array.from({length: 100}, (_, i) => ({sys_id: `i${i}`, number: `N${i}`, active: '1'}));
+    const env = load(tables, confluence());
+    assert.equal(env.publisher().countRecords('def1'), 100);
+    tables.incident.push({sys_id: 'extra', number: 'X', active: '1'});
+    assert.throws(() => env.publisher().countRecords('def1'), /more than 100/);
+  });
+  test('an invalid content block condition stops the page', () => {
+    const env = load(data({blocks: [block({type: 'table', source_table: 'incident_task', columns: 'number', condition: 'nonsense'})]}), confluence());
+    assert.match(env.publisher().publishRecord('def1', 'incident', 'inc1').error_message, /content block "Block"/);
+    assert.equal(writes(env).length, 0);
+  });
+});
+
+describe('background publishing', () => {
+  const many = n => {
+    const tables = data();
+    tables.incident = Array.from({length: n}, (_, i) => ({sys_id: `i${i}`, number: `N${i}`, active: '1'}));
+    return tables;
+  };
+  test('the button only queues runs', () => {
+    const env = load(data(), confluence());
+    env.publisher().publish('def1');
+    assert.equal(env.requests.length, 0);
+    assert.deepEqual(runs(env).map(r => r.status), ['queued']);
+    assert.deepEqual([...env.events], ['def1']);
+  });
+  test('works through several batches, publishing each record once', () => {
+    const env = load(many(45), confluence());
+    publish(env);
+    assert.equal(writes(env).length, 45);
+    assert.equal(new Set(writes(env).map(w => w.body.title)).size, 45);
+    assert.equal(runs(env).length, 45);
+    assert.ok(runs(env).every(r => r.status === 'success'));
+  });
+  test('pressing the button twice does not publish twice', () => {
+    const env = load(data(), confluence());
+    env.publisher().publish('def1');
+    publish(env);
+    assert.equal(writes(env).length, 1);
+    assert.equal(runs(env).length, 1);
+  });
+  test('a lost event is picked up by the scheduled job', () => {
+    const env = load(data(), confluence());
+    env.publisher().publish('def1');
+    env.events.length = 0;
+    env.later(5);
+    assert.equal(runs(env)[0].status, 'success');
+  });
+  test('an interrupted run becomes an error, but a recent one is left alone', () => {
+    const env = load(data(), confluence());
+    const run = (sys_id, sys_updated_on) => ({sys_id, publishing_definition: 'def1', status: 'in_progress', sys_updated_on});
+    runs(env).push(run('old', '2025-12-31 23:00:00'), run('new', '2026-01-01 00:00:00'));
+    env.later(1);
+    assert.deepEqual(runs(env).map(r => r.status), ['error', 'in_progress']);
+  });
+  test('a definition turned off after queueing publishes nothing', () => {
+    const env = load(data(), confluence());
+    env.publisher().publish('def1');
+    env.tables[DEF][0].active = '0';
+    env.runQueue();
+    assert.equal(writes(env).length, 0);
+    assert.match(runs(env)[0].error_message, /not active/);
+  });
+  test('custom ADF runs immediately', () => {
+    const env = load(data(), confluence());
+    env.publisher().publish('def1', {type: 'doc', content: [{type: 'paragraph', content: [{type: 'text', text: 'Hi ${number}'}]}]});
+    assert.deepEqual(textNodes(JSON.parse(writes(env)[0].body.body.value)).map(n => n.text), ['Hi INC1']);
+    assert.equal(env.events.length, 0);
+  });
+
+  test('stops at the first busy reply, then finishes later', () => {
+    let busy = true;
+    const healthy = confluence();
+    const env = load(many(3), r => (busy && r.method === 'POST' && r.url.includes('/pages') ? {status: 429, body: ''} : healthy(r)));
+    publish(env);
+    assert.equal(writes(env).length, 1);
+    assert.deepEqual(runs(env).map(r => [r.status, r.retry_count ?? '']), [['queued', '1'], ['queued', ''], ['queued', '']]);
+    busy = false;
+    env.later(5);
+    assert.ok(runs(env).every(r => r.status === 'success' && !r.error_message && !r.next_attempt));
+    assert.equal(writes(env).length, 4);
+  });
+  test('gives up after three retries', () => {
+    const env = load(data(), confluence({'POST /pages': {status: 503, body: ''}}));
+    publish(env);
+    for (let i = 0; i < 6; i++) env.later(10);
+    assert.equal(writes(env).length, 4);
+    assert.equal(runs(env)[0].status, 'error');
+    assert.match(runs(env)[0].error_message, /503/);
+  });
+  test('waits as long as Confluence asks, up to an hour', () => {
+    const env = load(data(), confluence({'POST /pages': {status: 429, body: '', headers: {'Retry-After': '1200'}}}));
+    publish(env);
+    assert.equal(runs(env)[0].next_attempt, '2026-01-01 00:20:00');
+    env.later(10);
+    assert.equal(writes(env).length, 1);
+    env.later(11);
+    assert.equal(writes(env).length, 2);
+  });
+  for (const [name, http] of Object.entries({
+    'the token service': {'POST /token': {status: 503, body: ''}},
+    'the page lookup': {'GET /pages?title=': {status: 429, body: ''}}
+  })) {
+    test(`a flow is queued for a retry when ${name} is busy`, () => {
+      const env = load(data(), confluence(http));
+      assert.equal(env.publisher().publishRecord('def1', 'incident', 'inc1').status, 'queued');
+      assert.equal(writes(env).length, 0);
+      delete http[Object.keys(http)[0]];
+      env.later(5);
+      assert.equal(runs(env).length, 1);
+      assert.equal(runs(env)[0].status, 'success');
+    });
+  }
+});
+
+describe('expired tokens', () => {
+  test('a rejected token is replaced once', () => {
+    let issued = 0;
+    const healthy = confluence();
+    const env = load(data(), r => {
+      if (r.url.includes('/token')) issued++;
+      return issued === 1 && r.method === 'POST' && r.url.includes('/pages') ? {status: 401, body: ''} : healthy(r);
+    });
+    assert.equal(env.publisher().publishRecord('def1', 'incident', 'inc1').status, 'success');
+    assert.equal(issued, 2);
+  });
+  test('a second rejection is an error, not a loop', () => {
+    const env = load(data(), confluence({'POST /pages': {status: 401, body: ''}}));
+    assert.equal(env.publisher().publishRecord('def1', 'incident', 'inc1').status, 'error');
+    assert.equal(writes(env).length, 2);
+  });
+});
+
+describe('pages the app did not create', () => {
+  const found = {'GET /pages?title=': {status: 200, body: {results: [{id: '7', version: {number: 4}}]}}};
+  const attempt = tables => {
+    const env = load(data(tables), confluence(found));
+    return {env, result: env.publisher().publishRecord('def1', 'incident', 'inc1')};
+  };
+  test('are not overwritten', () => {
+    const {env, result} = attempt({});
+    assert.equal(writes(env).length, 0);
+    assert.match(result.error_message, /was not published by this definition/);
+  });
+  test('are replaced when the definition allows it', () => {
+    const {env} = attempt({definition: {take_over_pages: '1'}});
+    assert.equal(writes(env)[0].method, 'PUT');
+  });
+  test("another record's page is never replaced", () => {
+    const {env, result} = attempt({definition: {take_over_pages: '1'}, links: [{...link[0], source_id: 'inc2'}]});
+    assert.equal(writes(env).length, 0);
+    assert.match(result.error_message, /another published record/);
+  });
+  test('are skipped in Create mode', () => {
+    assert.equal(attempt({definition: {mode: 'create'}}).result.status, 'skipped');
+  });
+  test('stored page ID is the default way to match', () => {
+    const {env} = attempt({definition: {match_strategy: ''}});
+    assert.ok(!env.requests.some(r => r.url.includes('title=')));
+    assert.equal(writes(env)[0].method, 'POST');
+  });
 });
 
 describe('publishRecord', () => {

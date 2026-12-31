@@ -5,8 +5,8 @@ import vm from 'node:vm';
 
 const SRC = process.env.SCRIPT_DIR || path.join(import.meta.dirname, '../src/fluent/script-includes');
 
-const raw = v => (v !== null && typeof v === 'object' ? v.value : (v ?? null));
-const shown = v => (v !== null && typeof v === 'object' ? v.display : (v ?? null));
+const raw = v => typeof v === 'boolean' ? String(Number(v)) : (v !== null && typeof v === 'object' ? v.value : (v ?? null));
+const shown = v => typeof v === 'boolean' ? String(v) : (v !== null && typeof v === 'object' ? v.display : (v ?? null));
 
 /**
  * Load the script includes against fake tables and a fake Confluence.
@@ -77,7 +77,8 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'}), {
     updateMultiple() { this.found.forEach(r => Object.assign(r, this.changes)); }
     getElement(field) {
       const v = this.row[field];
-      return v === undefined ? null : {canRead: () => !(this.row.unreadable || []).includes(field), getDisplayValue: () => shown(v), getDecryptedValue: () => v.secret};
+      // An unknown field gives an object that only looks like null
+      return v === undefined ? {toString: () => 'null'} : {canRead: () => !(this.row.unreadable || []).includes(field), getDisplayValue: () => shown(v), getDecryptedValue: () => v.secret};
     }
     initialize() { this.row = {sys_id: `new${nextId++}`}; }
     setValue(field, value) {
@@ -119,7 +120,8 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'}), {
     setEndpoint(url) { this.url = url; }
     setHttpMethod(method) { this.method = method; }
     setRequestHeader() {}
-    setRequestBody(body) { this.body = JSON.parse(body); }
+    // ServiceNow takes ${...} for a variable of the message, and blanks it
+    setRequestBody(body) { this.body = JSON.parse(body.replace(/\$\{[^}]*\}/g, '')); }
     execute() {
       requests.push(this);
       const {status, body, headers = {}} = respond(this);

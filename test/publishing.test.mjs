@@ -513,3 +513,9 @@ describe('connections', () => {
     assert.deepEqual(plain(env.publisher().listSpaces('cfg1')), [{key: 'A', name: 'Alpha'}, {key: 'B', name: 'Beta'}]);
   });
 });
+
+test('${...} in code reaches Confluence unchanged', () => {
+  const env = load(data({blocks: [block({type: 'code', static_value: 'gs.info("${number}")'})]}), confluence());
+  assert.equal(env.publisher().publishRecord('def1', 'incident', 'inc1').status, 'success');
+  assert.match(JSON.stringify(env.requests.map(r => r.body?.body?.value ?? '')), /\$\{number\}/);
+});

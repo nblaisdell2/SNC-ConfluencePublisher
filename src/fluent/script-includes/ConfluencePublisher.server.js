@@ -799,7 +799,8 @@ ConfluencePublisher.prototype = {
             rm.setRequestHeader('Accept', 'application/json')
 
             if (body) {
-                rm.setRequestBody(JSON.stringify(body))
+                // ServiceNow would take ${...} in the page for a variable of the message, and blank it
+                rm.setRequestBody(JSON.stringify(body).replace(/\$\{/g, '\\u0024{'))
             }
 
             var response = rm.execute()

@@ -1,6 +1,7 @@
 // The block types, formatting and read checks added for the Lux interface.
 import {test, describe} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {load, textNodes, plain} from './glide.mjs';
 
 const BLOCKS = 'x_2356682_conflu_0_content_block';
@@ -94,6 +95,31 @@ describe('formatting', () => {
     assert.equal(inline('[a](${bad})')[0].marks, undefined);
   });
   test('line breaks are kept', () => assert.deepEqual(inline('${lines}').map(n => n.text ?? n.type), ['one', 'hardBreak', 'two']));
+});
+
+describe('true/false fields', () => {
+  test('false is shown and an empty field stays empty, in text and in tables', () => {
+    const table = block('table', {source_table: 'incident', columns: 'number,open,none', column_labels: 'A,B,C'});
+    const {content} = build([block('label', {static_value: '[${open}] [${done}] [${none}]'}), table], {record: {open: false, done: true, none: null}});
+    assert.deepEqual(textNodes({content}).map(n => n.text), ['[false] [true] []', 'A', 'B', 'C', 'INC1', 'false']);
+  });
+  test('no script tests an element itself, because the element of a false field counts as false in ServiceNow', () => {
+    // JavaScript here has no such object, so look at the source instead
+    for (const name of ['ContentBuilder', 'ConfluencePublisher', 'LuxService']) {
+      const source = readFileSync(new URL(`../src/fluent/script-includes/${name}.server.js`, import.meta.url), 'utf8');
+      assert.doesNotMatch(source, /!element\b(?!\.)|\belement (&&|\|\||\?)|if \(element\)|getElement\([^)]*\) (&&|\|\||\?)/, name);
+    }
+  });
+  test('an unknown field is left empty, in previews and when publishing', () => {
+    const blocks = [block('label', {static_value: '[${nope}]'}), block('table', {source_table: 'incident', columns: 'number,nope'})];
+    for (const readChecked of [true, false]) {
+      assert.deepEqual(textNodes({content: build(blocks, {options: {readChecked}}).content}).map(n => n.text), ['[]', 'number', 'nope', 'INC1']);
+    }
+  });
+  test('false is shown in page titles', () => {
+    const env = load(tables({open: false, none: null}));
+    assert.equal(env.publisher()._resolveTemplate('${number} ${open}${none}', env.record('incident', 'inc1')), 'INC1 false');
+  });
 });
 
 describe('read checks', () => {

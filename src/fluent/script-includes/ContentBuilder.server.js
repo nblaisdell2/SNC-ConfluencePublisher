@@ -274,12 +274,21 @@ ContentBuilder.prototype = {
         return sourceRecord.getDisplayValue(fieldName) || sourceRecord.getValue(fieldName) || '';
     },
 
+    /**
+     * Whether getElement() found the field. Do not test the element itself: in ServiceNow the element of
+     * a field that is false or 0 counts as false in a condition. For an unknown field it can give an object
+     * that is not null but has none of the functions of an element.
+     */
+    _exists: function(element) {
+        return element !== null && element !== undefined && typeof element.canRead !== 'undefined';
+    },
+
     _canRead: function(gr, fieldName) {
         if (!this.readChecked) {
             return true;
         }
         var element = gr.getElement(fieldName);
-        if (!element) {
+        if (!this._exists(element)) {
             return false;
         }
         if (!element.canRead()) {
@@ -607,7 +616,7 @@ ContentBuilder.prototype = {
         if (!this._canRead(gr, column)) {
             return '';
         }
-        return (element && element.getDisplayValue()) || '';
+        return (this._exists(element) && element.getDisplayValue()) || '';
     },
 
     /**

@@ -12,7 +12,7 @@ function confirmPublishToConfluence() {
         if (result.error) {
             g_form.addErrorMessage(result.error)
         } else if (result.count === 0) {
-            g_form.addInfoMessage('No source records match the condition. Nothing to publish.')
+            g_form.addInfoMessage('No records that you can see match the condition. Nothing to publish.')
         } else if (confirm('Publish ' + result.count + ' record(s) to Confluence?')) {
             gsftSubmit(null, g_form.getFormElement(), 'publish_to_confluence')
         }

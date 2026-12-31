@@ -50,7 +50,7 @@ ConfluencePublisher.prototype = {
         }
 
         if (sourceIds.length === 0) {
-            gs.addInfoMessage('No source records matched the condition. Nothing to publish.')
+            gs.addInfoMessage('No records that you can see match the condition. Nothing to publish.')
             return
         }
         if (!customAdf) {
@@ -780,7 +780,8 @@ ConfluencePublisher.prototype = {
     },
 
     /**
-     * sys_ids of the records a bulk publish covers. Throws rather than publish more than intended.
+     * sys_ids of the records a bulk publish covers. Runs as the current user, so records hidden from them
+     * by a query business rule are left out, but access rules (ACLs) are not checked. Throws rather than publish more than intended.
      */
     _getSourceIds: function (definition) {
         var gr = new GlideRecord(definition.source_table)

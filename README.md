@@ -176,7 +176,7 @@ Click **Publish to Confluence** on the definition form and confirm the number of
 | `x_2356682_conflu_0.user` | View all of the app's records and publish with existing definitions |
 | `x_2356682_conflu_0.admin` | Also manage Connection Configs, Publishing Definitions and Content Blocks, and delete Publish Runs and Page Links |
 
-Publishing reads source records **without checking the user's own access** to them, so anyone who can edit a definition can publish any table. Give the admin role only to people you trust with that. Creating the OAuth record in step 3 needs a ServiceNow administrator.
+Publishing reads source records **without checking access rules (ACLs)**, so anyone who can edit a definition can publish almost any table. Give the admin role only to people you trust with that. The button does leave out records that a query business rule hides from the user. For example, ServiceNow hides most incidents from people without the `itil` role, so they may see "No records that you can see match the condition". Creating the OAuth record in step 3 needs a ServiceNow administrator.
 
 ### 9. Cross-scope privileges
 

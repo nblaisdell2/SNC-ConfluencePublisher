@@ -434,3 +434,88 @@ describe('publishRecord', () => {
     assert.equal(env.requests[0].body.client_id, 'id2');
   });
 });
+
+describe('retry', () => {
+  const failed = values => ({sys_id: 'r1', publishing_definition: 'def1', source_table: 'incident', source_id: 'inc1', status: 'error', retry_count: '3', error_message: 'x', ...values});
+  const retry = (run, options) => {
+    const env = load(data(options), confluence());
+    env.tables[RUNS].push(...[run].flat());
+    return {env, result: plain(env.publisher().retryRuns(['r1']))};
+  };
+  test('publishes a failed run again and updates the same run', () => {
+    const {env, result} = retry(failed());
+    assert.deepEqual(result, {queued: 1, refused: []});
+    env.runQueue();
+    assert.equal(runs(env).length, 1);
+    assert.equal(runs(env)[0].status, 'success');
+    assert.equal(runs(env)[0].error_message, '');
+  });
+  for (const [name, run, reason, options] of [
+    ['a successful run', failed({status: 'success'}), /Only failed/],
+    ['custom content', failed({custom_content: '1'}), /came from a script/],
+    ['a run without a record', failed({source_id: ''}), /before it reached a record/],
+    ['an inactive definition', failed(), /not active/, {definition: {active: '0'}}],
+    ['a record that is already waiting', [failed(), failed({sys_id: 'r2', status: 'queued'})], /already waiting/]
+  ]) {
+    test(`refuses ${name}`, () => {
+      const {env, result} = retry(run, options);
+      assert.equal(result.queued, 0);
+      assert.match(result.refused[0].reason, reason);
+      assert.equal(env.events.length, 0);
+    });
+  }
+  test('runs with custom content are marked', () => {
+    const env = load(data(), confluence({'POST /pages': {status: 400, body: {}}}));
+    env.publisher().publish('def1', {type: 'doc', version: 1, content: []});
+    assert.equal(runs(env)[0].custom_content, 'true');
+    publish(env);
+    assert.ok(!runs(env)[1].custom_content);
+  });
+});
+
+describe('test publish', () => {
+  test('publishes one record of an inactive definition', () => {
+    const env = load(data({definition: {active: '0'}}), confluence());
+    assert.equal(env.publisher().testPublish('def1', 'inc1').status, 'success');
+    assert.equal(writes(env).length, 1);
+  });
+  test('refuses a record outside the condition, or one the user cannot read', () => {
+    const env = load(data(), confluence());
+    env.tables.incident[0].secret = true;
+    for (const id of ['inc1', 'inc2']) assert.match(env.publisher().testPublish('def1', id).error_message, /matches the condition/);
+    assert.equal(writes(env).length, 0);
+  });
+  test('reports a busy Confluence instead of queueing', () => {
+    for (const key of ['GET /spaces?keys=', 'POST /pages']) {
+      const env = load(data(), confluence({[key]: {status: 429, body: {}}}));
+      assert.equal(env.publisher().testPublish('def1', 'inc1').status, 'error');
+      assert.equal(runs(env)[0].status, 'error');
+    }
+  });
+});
+
+describe('connections', () => {
+  test('a working connection', () => {
+    const env = load(data({config: {default_space_key: 'CT'}}), confluence({'GET /spaces?limit=1': {status: 200, body: {results: []}}}));
+    assert.deepEqual(plain(env.publisher().testConnection('cfg1')), {ok: true, message: 'Connected. Space "CT" was found.'});
+  });
+  test('refused credentials', () => {
+    const env = load(data(), confluence({'POST /token': {status: 401, body: {}}}));
+    const result = env.publisher().testConnection('cfg1');
+    assert.equal(result.ok, false);
+    assert.match(result.message, /refused the OAuth credentials/);
+  });
+  test('lists the spaces on every page', () => {
+    const env = load(data(), confluence({
+      'GET cursor=2': {status: 200, body: {results: [{key: 'B', name: 'Beta', id: '2'}]}},
+      'GET /spaces?limit=250': {status: 200, body: {results: [{key: 'A', name: 'Alpha', id: '1'}], _links: {next: '/wiki/api/v2/spaces?cursor=2'}}}
+    }));
+    assert.deepEqual(plain(env.publisher().listSpaces('cfg1')), [{key: 'A', name: 'Alpha'}, {key: 'B', name: 'Beta'}]);
+  });
+});
+
+test('${...} in code reaches Confluence unchanged', () => {
+  const env = load(data({blocks: [block({type: 'code', static_value: 'log(`${number} ${name}`)'})]}), confluence());
+  assert.equal(env.publisher().publishRecord('def1', 'incident', 'inc1').status, 'success');
+  assert.match(JSON.stringify(env.requests.map(r => r.body?.body?.value ?? '')), /log\(`INC1 \$\{name\}`\)/);
+});

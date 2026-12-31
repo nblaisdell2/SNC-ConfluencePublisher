@@ -43,8 +43,50 @@
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>.end_split</element>
+            <element>order</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>2522a3f1b53b660ce173283c883e883d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>parent_block</element>
             <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>5e2864c98284a32bcae2ce745b3f5f19</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>column_index</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>29216845d13bb842b5d151788bd7d3b3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>6</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 16:03:01</sys_created_on>
             <sys_id>ad5c0057f39a24e4f9e6e35bc3885265</sys_id>
@@ -58,24 +100,10 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>type</element>
-            <position>5</position>
+            <position>7</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 16:03:01</sys_created_on>
             <sys_id>e1625d1b0d03769753e898042ef2c547</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>order</element>
-            <position>3</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
-            <sys_id>2522a3f1b53b660ce173283c883e883d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>

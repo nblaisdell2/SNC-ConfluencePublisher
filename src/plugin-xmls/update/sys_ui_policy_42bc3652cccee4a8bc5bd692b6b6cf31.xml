@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_policy">
     <sys_ui_policy action="INSERT_OR_UPDATE">
         <active>true</active>
-        <conditions table="x_2356682_conflu_0_content_block">typeINtable,bullet_list<item display_value="table,bullet_list" endquery="false" field="type" goto="false" newquery="false" operator="IN" or="false" value="table,bullet_list"/>
+        <conditions table="x_2356682_conflu_0_content_block">typeINtable,bullet_list,numbered_list<item display_value="table,bullet_list,numbered_list" endquery="false" field="type" goto="false" newquery="false" operator="IN" or="false" value="table,bullet_list,numbered_list"/>
         </conditions>
         <description/>
         <global>true</global>

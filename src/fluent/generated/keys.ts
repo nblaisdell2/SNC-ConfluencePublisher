@@ -98,6 +98,14 @@ declare global {
                         table: 'sys_security_acl'
                         id: '6902b52171554105846add6c0c1f4b0b'
                     }
+                    acl_lux_admin: {
+                        table: 'sys_security_acl'
+                        id: '9b4223262594482b891ffaed578ecc1a'
+                    }
+                    acl_lux_user: {
+                        table: 'sys_security_acl'
+                        id: '8b04e6b6980240339d8178ee1a0e2722'
+                    }
                     acl_page_link_create: {
                         table: 'sys_security_acl'
                         id: 'ff70bff6af8e4c33bddbaf3125d77772'
@@ -149,18 +157,116 @@ declare global {
                     'aiux-acl|experience:confluence-publisher|read|allow_if|admin': {
                         table: 'sys_security_acl'
                         id: '1001f66ae6924cbdba540e14a267d5ec'
+                        deleted: true
+                    }
+                    'aiux-acl|experience:confluence-publisher|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'afa74a5514a249d3a2162e342a280b83'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-audit-page|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'ac0af21b21ca470dab40d8385478bf27'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-connections-page|read|allow_if|x_2356682_conflu_0.admin': {
+                        table: 'sys_security_acl'
+                        id: 'ac5126e969f74b1db838f62a2e0078d7'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-definition-page|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'df740a2c30684ae7b74417fdec482ac8'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-definitions-page|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'c8fc7d4bf64341cc927eb8eeaaffad4b'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-design-page|read|allow_if|x_2356682_conflu_0.admin': {
+                        table: 'sys_security_acl'
+                        id: '9cb6b5075d62408f9f1371cff263481f'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-designer-page|read|allow_if|x_2356682_conflu_0.admin': {
+                        table: 'sys_security_acl'
+                        id: '39eaf797d7b44a68b3024c2a73f040ac'
                     }
                     'aiux-acl|x-2356682-conflu-0-confluence-publisher-home-page|read|allow_if|admin': {
                         table: 'sys_security_acl'
                         id: 'a3b6dd621fe64e849955f633c802a66d'
+                        deleted: true
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-home-page|read|allow_if|x_2356682_conflu_0.user': {
+                        table: 'sys_security_acl'
+                        id: 'd203a24775fc435bb357e050baed0f22'
+                    }
+                    'aiux-acl|x-2356682-conflu-0-confluence-publisher-new-definition-page|read|allow_if|x_2356682_conflu_0.admin': {
+                        table: 'sys_security_acl'
+                        id: '8d10e782c9ab496ca2e0091a3b9c24d8'
                     }
                     'aiux-color-swatch|confluence-publisher': {
                         table: 'sys_aix_color_swatch'
                         id: '354830d2e3c4e979e4d2687ea1d44a6e'
                     }
+                    'aiux-dependency|definition-actions.js': {
+                        table: 'sys_aix_dependency'
+                        id: '06c93d466505dc65c0b7a515e1b51de4'
+                    }
+                    'aiux-dependency|fields.js': {
+                        table: 'sys_aix_dependency'
+                        id: 'e8af36bb6907b1d71925ea9b4972d5c4'
+                    }
+                    'aiux-dependency|matching-records.js': {
+                        table: 'sys_aix_dependency'
+                        id: '8095868fcc1ec71720db40520a189cdd'
+                    }
+                    'aiux-dependency|page-preview.js': {
+                        table: 'sys_aix_dependency'
+                        id: '6023c52ca60f087765878f6d3f9124de'
+                    }
+                    'aiux-dependency|publish-progress.js': {
+                        table: 'sys_aix_dependency'
+                        id: 'dc32485ea700a7fe9bf02b19c50ea1c0'
+                    }
+                    'aiux-dependency|record-picker.js': {
+                        table: 'sys_aix_dependency'
+                        id: '4d48552658d71343d3d84cadb70ce130'
+                    }
+                    'aiux-dependency|starters.js': {
+                        table: 'sys_aix_dependency'
+                        id: 'a2781c5d902057c1a69c32bd7f097394'
+                    }
+                    'aiux-dependency|templates.js': {
+                        table: 'sys_aix_dependency'
+                        id: '19cd016622de62a2d6f9abebd8a52bdb'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-audit-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: 'cb72a091658479bc9be51bea24c4c408'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-connections-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: 'a93bd5251a645878e67001fcb2db7d2c'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-definition-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: '9894a95720b6b6aefd3b8f7aaabc3af5'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-definitions-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: '8de25da371f3436b4cd208a61b279764'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-design-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: 'bcfef6020b6a7775338a71b113390167'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-designer-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: 'b9a48768bd96e38504f18fe30859c60c'
+                    }
                     'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-home-page': {
                         table: 'sys_aix_experience_page_rel'
                         id: '7a74801c236133d8bc5d4d5681e7a880'
+                    }
+                    'aiux-experience-page-rel|x-2356682-conflu-0-confluence-publisher-new-definition-page': {
+                        table: 'sys_aix_experience_page_rel'
+                        id: '733f2021b4161b4b07a23775bbbbb4f0'
                     }
                     'aiux-experience-prop|appHeadCss': {
                         table: 'sys_aix_experience_properties'
@@ -182,13 +288,189 @@ declare global {
                         table: 'sys_aix_widget'
                         id: 'e8feabb8a9c9181e6bb389f835f89d00'
                     }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-audit-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'fd187e43685bed183eb71e4fb5944db8'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-audit-page|publish-progress.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'b26dda23d8c0429b15fb12d1f4ca45da'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-audit-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'c992aae86e69f015719f783ab3f8c31a'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-audit-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'b8e6df31b2fb43271ae45480c3edda74'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-connections-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '7639cd53361868c048778f5381f5fa73'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-connections-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '7bfe3b5a5ebed348e51eaf88bb671930'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|definition-actions.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '8700beb8640ad7090b49be10601b8f50'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '794e88e04e469d77e631c7a9b2b3ebfb'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|matching-records.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '7fda8f0618746c159f0565fa5ef3d93b'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|page-preview.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '6c5cd041c01152ecda4e7a0dda440c55'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|publish-progress.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '051c26724eea37c9a7965568b3f9dd30'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'c98d890467c47976b443f380a17106b3'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definition-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'ece04227eee50e7bfcbd625aad6135c0'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definitions-page|definition-actions.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '6e00cd768493bc9994a527ff4da35863'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definitions-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '05a2bcf7046a50eeb20f6070b8184f6e'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-definitions-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '632e872013b6d162f2ab8237019d2d70'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-design-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '1dd8e6b21647bfd01de245abadc34911'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-design-page|page-preview.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '496feaa496ae33d9a4ee9dc37c71cb14'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-design-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '8fc1f554c647cd006aec9d9a97bb945f'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-design-page|starters.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '5e56bd26ad61633dd902b896251a7e9a'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-design-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '8f1538b3e2f06cc3214aad90d4d2f406'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-designer-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '08e2f7344d1fa4aeba4ef6bb0c887999'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-home-page|publish-progress.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '703c5a7d4f78613db4c9605d18bd4dd8'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-home-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '35832f1b712d2a3a16dcd184899ed3e4'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|fields.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '3079b7c6bc8aa4d59c3ab6dd9a7eeea9'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|matching-records.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: 'cc155e2cca511d273703a03c93f236b6'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|page-preview.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '7806d3f62a7676aa2dd2a05ea8e91f0d'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|record-picker.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '1c71e9c52db56e7fd9abf492f13e1817'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|starters.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '0920663e30bc78f2e510160a096829a1'
+                    }
+                    'aiux-m2m-widget-dep|x-2356682-conflu-0-confluence-publisher-new-definition-page|templates.js': {
+                        table: 'sys_aix_m2m_widget_dependency'
+                        id: '758b6b20be5ea046856f0ea19c0bf877'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-audit-page': {
+                        table: 'sys_aix_widget'
+                        id: 'ef0dc0f0d000a138daab1e8877f2b8b1'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-connections-page': {
+                        table: 'sys_aix_widget'
+                        id: 'de05f0a7dc8d247799575174afe29de6'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-definition-page': {
+                        table: 'sys_aix_widget'
+                        id: 'acf9614e597ee9aa6eed6c75ec365a59'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-definitions-page': {
+                        table: 'sys_aix_widget'
+                        id: '31742250833a5ac0e0e53d4d1206846a'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-design-page': {
+                        table: 'sys_aix_widget'
+                        id: 'f2ae99744ce9624d0127c76a9656170d'
+                    }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-designer-page': {
+                        table: 'sys_aix_widget'
+                        id: 'c5d919bf3c550ab744c8190ef220ef0e'
+                    }
                     'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-home-page': {
                         table: 'sys_aix_widget'
                         id: 'b550b1deb45ffe4ad26098963e621fcd'
                     }
+                    'aiux-page-widget|x-2356682-conflu-0-confluence-publisher-new-definition-page': {
+                        table: 'sys_aix_widget'
+                        id: '87ab945d6c738a7c4809440d436dc5ca'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-audit-page': {
+                        table: 'sys_aix_page'
+                        id: '50cf68806f26048f0f74761b53f8bd64'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-connections-page': {
+                        table: 'sys_aix_page'
+                        id: 'd7d362506a5f5f7700590e0bb98f17c2'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-definition-page': {
+                        table: 'sys_aix_page'
+                        id: '44dc0717cf93d3ba468e0f09b943ecf7'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-definitions-page': {
+                        table: 'sys_aix_page'
+                        id: '6fb8c28bd734a17ef65cd7e635278dc4'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-design-page': {
+                        table: 'sys_aix_page'
+                        id: 'f5f109a64afaa7e9767575d3a0def907'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-designer-page': {
+                        table: 'sys_aix_page'
+                        id: '371e37333b9d9000524267e20ce9916d'
+                    }
                     'aiux-page|x-2356682-conflu-0-confluence-publisher-home-page': {
                         table: 'sys_aix_page'
                         id: 'b4e219e3d36897c290d999f75442fe5f'
+                    }
+                    'aiux-page|x-2356682-conflu-0-confluence-publisher-new-definition-page': {
+                        table: 'sys_aix_page'
+                        id: '78fea3eb27a6fa74d8845da4bf940b69'
                     }
                     'aiux-project|x-2356682-conflu-0-confluence-publisher': {
                         table: 'sys_aix_project'
@@ -233,6 +515,54 @@ declare global {
                     atf_limits_user: {
                         table: 'sys_atf_step'
                         id: 'd1f1ec5367214b9fb538f19c2a4fae74'
+                    }
+                    atf_lux_admin: {
+                        table: 'sys_atf_test'
+                        id: '5a1286c0360b4f8a9e2c9b5fde8aa8ea'
+                    }
+                    atf_lux_admin_script: {
+                        table: 'sys_atf_step'
+                        id: '1c413329bca44c5188f07148018b35c4'
+                    }
+                    atf_lux_admin_user: {
+                        table: 'sys_atf_step'
+                        id: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                    }
+                    atf_lux_definition: {
+                        table: 'sys_atf_test'
+                        id: 'fd2de1beafa44f7ba4bf6a7fc34fb0c3'
+                    }
+                    atf_lux_definition_script: {
+                        table: 'sys_atf_step'
+                        id: 'b7c9ff72dd064102b8a054cce236aa6f'
+                    }
+                    atf_lux_definition_user: {
+                        table: 'sys_atf_step'
+                        id: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                    }
+                    atf_lux_nobody: {
+                        table: 'sys_atf_test'
+                        id: '6f0b3a820c984faba5a41f86c7282db4'
+                    }
+                    atf_lux_nobody_script: {
+                        table: 'sys_atf_step'
+                        id: '86a88d2032f04cd294e2007137a5270b'
+                    }
+                    atf_lux_nobody_user: {
+                        table: 'sys_atf_step'
+                        id: 'cd283f9edcb44f4aa16402acc688f1fb'
+                    }
+                    atf_lux_user: {
+                        table: 'sys_atf_test'
+                        id: '0da070763f124f1aa1780ccc09083096'
+                    }
+                    atf_lux_user_script: {
+                        table: 'sys_atf_step'
+                        id: '43c9c6e896a64d4fa4b2a055f853351a'
+                    }
+                    atf_lux_user_user: {
+                        table: 'sys_atf_step'
+                        id: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
                     }
                     atf_suite: {
                         table: 'sys_atf_test_suite'
@@ -299,6 +629,110 @@ declare global {
                         table: 'sys_hub_flow_logic_instance_v2'
                         id: 'fffdeeea6ee269a711af36b8a31c71cd'
                         deleted: true
+                    }
+                    lux_api: {
+                        table: 'sys_ws_definition'
+                        id: '7b642d8ebc514f2fa2a85a5555d0de1d'
+                    }
+                    lux_blocks: {
+                        table: 'sys_ws_operation'
+                        id: '57e38b11fde64db2887243b4cd7d227f'
+                    }
+                    lux_blocks_save: {
+                        table: 'sys_ws_operation'
+                        id: '1302ae7458604af2a8429f37fa399db4'
+                    }
+                    lux_connection_create: {
+                        table: 'sys_ws_operation'
+                        id: '9961831dd03a4b31935ad602716b6433'
+                    }
+                    lux_connection_delete: {
+                        table: 'sys_ws_operation'
+                        id: 'e636e082e453453c95a942731375b899'
+                    }
+                    lux_connection_spaces: {
+                        table: 'sys_ws_operation'
+                        id: '9bb8505064e64bebacc3739cd8e1d7d9'
+                    }
+                    lux_connection_test: {
+                        table: 'sys_ws_operation'
+                        id: 'b866d1ab6c564b299619c6e13cfca35d'
+                    }
+                    lux_connection_update: {
+                        table: 'sys_ws_operation'
+                        id: 'ba9620894d3648b2b22ecec8bbb836b1'
+                    }
+                    lux_connections: {
+                        table: 'sys_ws_operation'
+                        id: '3c928d73c42e4f539c45ba548e16c0a6'
+                    }
+                    lux_credentials: {
+                        table: 'sys_ws_operation'
+                        id: 'bd8241f05cf343719604122fac656d4a'
+                    }
+                    lux_definition: {
+                        table: 'sys_ws_operation'
+                        id: 'f0c46aceab3b48e7ae1501b2a20725a2'
+                    }
+                    lux_definition_count: {
+                        table: 'sys_ws_operation'
+                        id: '534c12ece00e4190ae691b6c376a7d7a'
+                    }
+                    lux_definition_create: {
+                        table: 'sys_ws_operation'
+                        id: '159ab51bb40546deb623590de22026e1'
+                    }
+                    lux_definition_delete: {
+                        table: 'sys_ws_operation'
+                        id: '336a2988b9034a74b17bceda5e9071d0'
+                    }
+                    lux_definition_duplicate: {
+                        table: 'sys_ws_operation'
+                        id: '9bd81768d5cf48ef90d60f385a31223a'
+                    }
+                    lux_definition_publish: {
+                        table: 'sys_ws_operation'
+                        id: 'dc5ea4a288f944be92540e2a97e67322'
+                    }
+                    lux_definition_test: {
+                        table: 'sys_ws_operation'
+                        id: '451d9c0526cf4d9aaf3f519ebf5dd116'
+                    }
+                    lux_definition_update: {
+                        table: 'sys_ws_operation'
+                        id: '625d6aa508a945f2832f9461094fe67e'
+                    }
+                    lux_definitions: {
+                        table: 'sys_ws_operation'
+                        id: 'cac0939552e14c36a8e1f9528a8427c6'
+                    }
+                    lux_overview: {
+                        table: 'sys_ws_operation'
+                        id: 'cdeb4f809b564fe1a2f9e0470027f74d'
+                    }
+                    lux_preview: {
+                        table: 'sys_ws_operation'
+                        id: 'e2c2448e19df4b6384b0c1ff239b8420'
+                    }
+                    lux_progress: {
+                        table: 'sys_ws_operation'
+                        id: 'df29b7f95fcb4635b1ca26a2c851908d'
+                    }
+                    lux_run: {
+                        table: 'sys_ws_operation'
+                        id: 'dcba6073629d4292840c78d73189e66d'
+                    }
+                    lux_runs: {
+                        table: 'sys_ws_operation'
+                        id: '0863a4ac5e9546119d03002515de487e'
+                    }
+                    lux_runs_retry: {
+                        table: 'sys_ws_operation'
+                        id: '15fbadd25d514818952e8169e2b6367a'
+                    }
+                    lux_service: {
+                        table: 'sys_script_include'
+                        id: 'f186629a28bc44ababa0d517273902f5'
                     }
                     package_json: {
                         table: 'sys_module'
@@ -409,6 +843,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '019e051436bf4a32bd0b9f0e8144ebbd'
+                        key: {
+                            document_key: '43c9c6e896a64d4fa4b2a055f853351a'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '019fe0e091c4b0a49d442ca7ba9d10ac'
                         deleted: true
@@ -497,6 +939,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '0465d74be0e44b45a7f46c8146f188e9'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'custom_content'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '0569a6d66a4d2e5e7e96018941182b98'
                         key: {
                             name: 'var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960'
@@ -539,6 +990,14 @@ declare global {
                         key: {
                             model: '795b189b96b34868ebfae23fe841facf'
                             element: 'existing_page_id'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: '064c9769a98b4a059088b272d67dfc93'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: '5a1286c0360b4f8a9e2c9b5fde8aa8ea'
                         }
                     },
                     {
@@ -702,6 +1161,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: '0b722d5bdeab420a9946036df134a8af'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'definition_name'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: '0b771e6f27054f06b72ada18694f4180'
                         key: {
                             name: 'x_2356682_conflu_0_publish_run'
@@ -715,6 +1182,14 @@ declare global {
                             name: 'var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960'
                             element: 'source_table'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0b8b97d32a4a40b19cf1e09c0934fa9e'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -881,6 +1356,19 @@ declare global {
                         key: {
                             model: '0b53be6e6f9b09265682638007d9aab5'
                             element: 'changed_fields'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '0f3252446d4f4b069f15afe299c436f3'
+                        key: {
+                            sys_security_acl: '39eaf797d7b44a68b3024c2a73f040ac'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -1082,6 +1570,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '16f4eaaf45234d1b820d8409309a0460'
+                        key: {
+                            sys_security_acl: '9b4223262594482b891ffaed578ecc1a'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '172214103393fd1bd42c7861fb818bd4'
                         key: {
@@ -1155,6 +1656,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '188b473ed30541a6830e30908947fee8'
+                        deleted: true
                         key: {
                             sys_security_acl: 'a3b6dd621fe64e849955f633c802a66d'
                             sys_user_role: {
@@ -1400,6 +1902,14 @@ declare global {
                         key: {
                             model: '795b189b96b34868ebfae23fe841facf'
                             element: 'adf_content'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1d614eb055524ba6b629ff8e7fb0ab42'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'use_formatting'
                         }
                     },
                     {
@@ -1683,6 +2193,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy'
+                        id: '235954e9f0234fd88b4a8cabfb2fb381'
+                        key: {
+                            table: 'x_2356682_conflu_0_content_block'
+                            short_description: 'Show column layout'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '23707b90abe14dc22b2f3aafe92e4fb4'
                         deleted: true
@@ -1706,6 +2224,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '23938f825e6a46aaa404116c497386f2'
+                        deleted: true
                         key: {
                             sys_security_acl: '1001f66ae6924cbdba540e14a267d5ec'
                             sys_user_role: {
@@ -1813,6 +2332,14 @@ declare global {
                             }
                             element: 'order'
                             position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '25923d5b692743a1a81cc6881a66a2a9'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
                         }
                     },
                     {
@@ -1943,6 +2470,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '29216845d13bb842b5d151788bd7d3b3'
+                        key: {
+                            sys_ui_section: {
+                                id: '36334430d76fb8e7731f696952303b09'
+                                key: {
+                                    name: 'x_2356682_conflu_0_content_block'
+                                    caption: 'Content Block'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'column_index'
+                            position: '5'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: '29fedfd42afa9488ea168c2300f3aa47'
                         deleted: true
@@ -2017,6 +2561,14 @@ declare global {
                         key: {
                             model: '2932fc5590cb1e44fefdb11ee5b40126'
                             element: 'insert_position'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2b1fcee698214aceb96705e478afc2cc'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -2384,6 +2936,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '33700f8de4b248e190044cb1eb50a351'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '33a016fd65d044e5bab5289e299ab61b'
                         key: {
@@ -2399,6 +2959,19 @@ declare global {
                             name: 'var__m_sys_hub_action_output_63bcad98b9347be9bde4e932f9222cf5'
                             element: '__action_status__'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '340d184d1e0b47b795b9c38c79c3176e'
+                        key: {
+                            sys_security_acl: '8d10e782c9ab496ca2e0091a3b9c24d8'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -2820,6 +3393,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '3ce7cf7be93745d1a80a4f709e5bb80a'
+                        key: {
+                            sys_security_acl: 'c8fc7d4bf64341cc927eb8eeaaffad4b'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '3d30d3eedff54b97b4ef55ef39d0b8ce'
                         key: {
@@ -2864,6 +3450,14 @@ declare global {
                             value: 'shell-session'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3df412e094c14dd494a179a755c18565'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -2987,6 +3581,34 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '4212bb2870a54979a2a7c22264139556'
+                        key: {
+                            ui_policy: {
+                                id: '74d187157fd54caca7a58f49e28a593c'
+                                key: {
+                                    table: 'x_2356682_conflu_0_content_block'
+                                    short_description: 'Show heading level'
+                                }
+                            }
+                            field: 'heading_level'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '4216b64270904131a499b0c321dcb3d9'
+                        key: {
+                            ui_policy: {
+                                id: '973bcc266208418181269644ac84b735'
+                                key: {
+                                    table: 'x_2356682_conflu_0_content_block'
+                                    short_description: 'Show use formatting'
+                                }
+                            }
+                            field: 'use_formatting'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '4273da69c6944697b49afd29782bc0a2'
                         key: {
@@ -3033,6 +3655,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '4444da3c0e33494dbb2e3fab16972609'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
+                            value: 'three_equal'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_output'
                         id: '44721107be4eba6fe03cc7f6cc40f4d8'
                         deleted: true
@@ -3049,6 +3682,14 @@ declare global {
                             name: 'var__m_sys_hub_action_output_3d3342eac1cbc770b1f30cb421866ad2'
                             element: '__action_status__'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '44b851361c4f47618a2fa91fd3695b54'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -3412,6 +4053,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_atf_test_suite_test'
+                        id: '4dad0d4c15fa46f995747f78e3dbf13a'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: 'fd2de1beafa44f7ba4bf6a7fc34fb0c3'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '4e4298dfe6ba4d1f963384edb5fd2f40'
                         key: {
@@ -3622,6 +4271,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '53dbb2f7b1624d5e9a3e03d068dbd50f'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '54448fdc633b57d65e27c44f038108a5'
                         deleted: true
@@ -3651,6 +4308,14 @@ declare global {
                             value: 'scala'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: '54d7d6731eae4961b0dbab6f9353e9f3'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: '0da070763f124f1aa1780ccc09083096'
                         }
                     },
                     {
@@ -3735,6 +4400,19 @@ declare global {
                                     caption: 'Value'
                                     view: 'Default view'
                                     sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '56880adc10f2492aa88911c969bf71ed'
+                        key: {
+                            sys_security_acl: 'ac5126e969f74b1db838f62a2e0078d7'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
                                 }
                             }
                         }
@@ -3914,6 +4592,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '59da68877426454795200dd0a32ca417'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'type'
+                            value: 'layout'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '5a7e9b3ffde62102844d191edec8dbce'
                         deleted: true
@@ -3964,6 +4653,15 @@ declare global {
                         key: {
                             name: 'x_2356682_conflu_0_page_link'
                             element: 'publishing_definition'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '5bb0959875ae4f70bb2a7de011354368'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'heading_level'
+                            language: 'en'
                         }
                     },
                     {
@@ -4052,6 +4750,23 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '5e2864c98284a32bcae2ce745b3f5f19'
+                        key: {
+                            sys_ui_section: {
+                                id: '36334430d76fb8e7731f696952303b09'
+                                key: {
+                                    name: 'x_2356682_conflu_0_content_block'
+                                    caption: 'Content Block'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'parent_block'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '5e30b630fd0ad5a6312d0f1a7c10dedc'
                         key: {
                             sys_ui_section: {
@@ -4131,6 +4846,14 @@ declare global {
                         key: {
                             model: '795b189b96b34868ebfae23fe841facf'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '5fcf63c5db074995a875bd051f3ae1ff'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
                         }
                     },
                     {
@@ -4220,6 +4943,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '628901042b8741ddac62b187fbfaf0ff'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '62a107db336e6bf21f0ed58c497fa234'
                         key: {
@@ -4242,6 +4973,15 @@ declare global {
                         key: {
                             model: 'ffa683e8b9ac41438890eeb30cdd8960'
                             element: 'publishing_definition'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '62f0d508f3ca40748111637390ee41da'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'use_formatting'
+                            language: 'en'
                         }
                     },
                     {
@@ -4405,12 +5145,35 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '681d0d1e0e314324b8b3cbb98e8697a3'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'parent_block'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '68473b056680d018d26821778194c613'
                         deleted: true
                         key: {
                             name: 'var__m_sys_hub_action_output_3d3342eac1cbc770b1f30cb421866ad2'
                             element: 'existing_page_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '68486c09da104e1391ac00be392ac8d7'
+                        key: {
+                            ui_policy: {
+                                id: '235954e9f0234fd88b4a8cabfb2fb381'
+                                key: {
+                                    table: 'x_2356682_conflu_0_content_block'
+                                    short_description: 'Show column layout'
+                                }
+                            }
+                            field: 'layout_type'
                         }
                     },
                     {
@@ -4574,6 +5337,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '6c3ff29dfb154577aca57460ad4aea7e'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '6c555283bd8d865275625d2bcab625b9'
                         key: {
@@ -4613,6 +5384,14 @@ declare global {
                             }
                             element: 'page_url'
                             position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6ce8310a3598463eadb3f51c61b6f979'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
                         }
                     },
                     {
@@ -4882,6 +5661,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy'
+                        id: '74d187157fd54caca7a58f49e28a593c'
+                        key: {
+                            table: 'x_2356682_conflu_0_content_block'
+                            short_description: 'Show heading level'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list'
                         id: '7535c7e6d5a9e866428ff2d013a0bcb1'
                         key: {
@@ -4896,6 +5683,14 @@ declare global {
                             element: 'NULL'
                             relationship: 'NULL'
                             parent: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '755c534777c14ec9b950b9dfd7ded5ce'
+                        key: {
+                            document_key: 'b7c9ff72dd064102b8a054cce236aa6f'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -5099,6 +5894,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '7a8db95105a4454fb7356c12ff8a1181'
+                        key: {
+                            sys_security_acl: 'afa74a5514a249d3a2162e342a280b83'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: '7acbd6f7da328e345b8d275a7c3418cc'
                         deleted: true
@@ -5239,6 +6047,14 @@ declare global {
                         key: {
                             model: '3d3342eac1cbc770b1f30cb421866ad2'
                             element: '__action_status__'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '7fe212fd60ad442793ee55bb8dbfcce9'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
                         }
                     },
                     {
@@ -5388,6 +6204,14 @@ declare global {
                             name: 'x_2356682_conflu_0_publish_run'
                             element: 'retry_count'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8433849b12a749a8aaee3285efca3162'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -5607,6 +6431,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '8925626e7a2543e483b3527fcbbdc3f9'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '89483216c14c4bdd8c3e75b769cf65f2'
                         key: {
@@ -5700,6 +6532,17 @@ declare global {
                             id: 'f6f7bf973ff14f88b4afafa9d64f02bb'
                             table: 'var__m_sys_hub_step_ext_input_f6f7bf973ff14f88b4afafa9d64f02bb'
                             field: 'source_record_id'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '8cc26eb7f5ef4eea91937fa5d1199714'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
+                            value: 'wide_left'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5874,6 +6717,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '917bcdffe79946f98465eca6817b1f30'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'column_index'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '91c024328f0f4ac5bdde0bbc7015f30a'
                         key: {
@@ -5954,6 +6805,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '938c5a425902493b9d0db476953cfb67'
+                        key: {
+                            document_key: '1c413329bca44c5188f07148018b35c4'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '93949066ab384df2a9d55aa9b0fa5777'
                         key: {
@@ -6006,6 +6865,14 @@ declare global {
                                 }
                             }
                             element: 'publishing_definition'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '94e9e9a2582949adaa0b5f1b7cfd1e8f'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -6080,6 +6947,14 @@ declare global {
                             id: 'e92e2fc56b35a70eee6263be5ba6b634'
                             table: 'var__m_sys_hub_step_ext_input_e92e2fc56b35a70eee6263be5ba6b634'
                             field: 'adf_document'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: '973bcc266208418181269644ac84b735'
+                        key: {
+                            table: 'x_2356682_conflu_0_content_block'
+                            short_description: 'Show use formatting'
                         }
                     },
                     {
@@ -6383,6 +7258,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '9ec2aab989ed445889b976d14376854d'
+                        key: {
+                            sys_security_acl: 'd203a24775fc435bb357e050baed0f22'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '9f14f310b8341e68eb84cd7bac5f66fa'
                         key: {
@@ -6476,6 +7364,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'a135b07bf1524bccaf284f34a1988dd2'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'type'
+                            value: 'heading'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sn_glider_source_artifact'
                         id: 'a14e3a047e5045d6b628076653d9a4fe'
                         key: {
@@ -6539,6 +7438,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'a49b96c937574987a6fc51a1185cc589'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'parent_block'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'a4b41fa53dc4426eba27b05465fc02d9'
                         key: {
@@ -6570,6 +7477,14 @@ declare global {
                             }
                             element: 'version'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a5358b233df542c28ad71f461b4aab57'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -6626,6 +7541,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'a698f710a7ff44d1a962cf12721663b6'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'a6be5447b3ec47179290512734525c2e'
                         key: {
@@ -6669,6 +7592,14 @@ declare global {
                         key: {
                             name: 'x_2356682_conflu_0_publishing_definition'
                             element: 'condition'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a86b5d7a263c4015965216a4f8ba420f'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -6823,6 +7754,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'ac3a4758af3fcd622f2b7b8020981a86'
+                        key: {
+                            sys_ui_section: {
+                                id: '9cb3f4381f6e62e65dcbefa1372231cf'
+                                key: {
+                                    name: 'x_2356682_conflu_0_content_block'
+                                    caption: 'Value'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'layout_type'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ac56a940897e4040bec9385906e61057'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'ad46a8f4e5d24535afe79596ba4b311a'
                         key: {
@@ -6950,6 +7906,14 @@ declare global {
                         key: {
                             document_key: 'c5003376f7d5e3d5b7b88c7431163f03'
                             variable: '71aa7f6647032200b4fad7527c9a719b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'afb26fbd00e34566b879a1a2f39dad32'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -7439,6 +8403,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'bcaca91b4a7f45ec9fe01ec1a96b7adb'
+                        key: {
+                            document_key: 'b7c9ff72dd064102b8a054cce236aa6f'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_output'
                         id: 'bd076972fbc308aa3fd6f8d901c75be0'
                         deleted: true
@@ -7540,6 +8512,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'be6bc5bfc80046b0b74f3d54facb3f15'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'bec88fc3c87241dd8c41b27daafb9479'
                         key: {
@@ -7602,6 +8582,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'c0c84dffeaad449893d028901de35854'
+                        key: {
+                            document_key: '86a88d2032f04cd294e2007137a5270b'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c151c48952e34ffd84c921ad6e12f4f4'
                         key: {
@@ -7626,6 +8614,17 @@ declare global {
                         key: {
                             model: '9a7b15e10a5af4aa639f889ee5ac7567'
                             element: '__action_status__'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'c1e45d9e99094010ab5f1edd8becc795'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'type'
+                            value: 'numbered_list'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -7687,6 +8686,15 @@ declare global {
                                 }
                             }
                             element: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'c2e198d4109c43e29cb7e23b4663bb82'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
+                            language: 'en'
                         }
                     },
                     {
@@ -7874,6 +8882,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'c5b0d1bc730448c3a244a5d219cf3e36'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'column_index'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_output'
                         id: 'c61c57aca98748b2a023744680c9b265'
                         key: {
@@ -7892,6 +8909,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'c6d0587c58d5400fb555a10339332c54'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_output'
                         id: 'c7115202e6168f84093185e0c7d2e913'
                         deleted: true
@@ -7906,6 +8931,19 @@ declare global {
                         key: {
                             name: 'x_2356682_conflu_0_publishing_definition'
                             element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'c7fcebb9f8eb4efebe3e34eb6c7cb748'
+                        key: {
+                            sys_security_acl: '9cb6b5075d62408f9f1371cff263481f'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -7934,6 +8972,14 @@ declare global {
                             name: 'x_2356682_conflu_0_publish_run'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c8bbdedc147447b486fc5f32690176c1'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'heading_level'
                         }
                     },
                     {
@@ -8085,6 +9131,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'cbf7935e8e6140c1940948a7e2147ad3'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_output'
                         id: 'cbfc06f379e0de85466cc0b3841b8e2d'
                         deleted: true
@@ -8193,6 +9247,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'cfbea4e64515e8537c9c81266af30cd5'
+                        key: {
+                            sys_ui_section: {
+                                id: '9cb3f4381f6e62e65dcbefa1372231cf'
+                                key: {
+                                    name: 'x_2356682_conflu_0_content_block'
+                                    caption: 'Value'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'heading_level'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'd0214fd86d144291b2dbef60b5ee4b69'
                         key: {
@@ -8244,6 +9315,14 @@ declare global {
                                     name: 'x_2356682_conflu_0.user'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'd214ac643879442fbb26eb21be5bd031'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -8646,6 +9725,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'd9cc718aa0384750bd79d6c084dc2d87'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'custom_content'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'da851fea404f4398b600f3fcdf329493'
+                        key: {
+                            sys_security_acl: 'ac0af21b21ca470dab40d8385478bf27'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'dc9fe2a73fdd44f8acdd1676fa5e8aab'
                         key: {
@@ -8865,6 +9965,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'e196ada8c3bb4b15b32b1dac911ea8f4'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
+                            value: 'wide_right'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: 'e1978ba82b9f14cb044b66e6f350e024'
                         key: {
@@ -8993,6 +10104,22 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'e4c5c4d8e7ac465c9aeac1ef2e60c3d8'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e50b35e3bee044279c8776f7246b1b18'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'e5162fb9eca54093ae2704b32076a349'
                         key: {
@@ -9004,12 +10131,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'e526e10be8f54718b7f8fbbd933e1296'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'type'
+                            value: 'divider'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'e56cea8aef7bf94a35a4f15456b19dfd'
                         deleted: true
                         key: {
                             document_key: 'e92e2fc56b35a70eee6263be5ba6b634'
                             variable: '71aa7f6647032200b4fad7527c9a719b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e578f2a273fe4c66be9a80a0211ede36'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -9191,6 +10337,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'eaf8272ee200461e8030c0e2adff056f'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'eb0e798cd0e94c09bac4ac44095b3971'
                         key: {
@@ -9209,6 +10363,17 @@ declare global {
                             id: '3d3342eac1cbc770b1f30cb421866ad2'
                             table: 'var__m_sys_hub_action_output_3d3342eac1cbc770b1f30cb421866ad2'
                             field: 'cloud_id'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'ebda4bd5f8e94720855fbc0a92c1c086'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'type'
+                            value: 'expand'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -9368,6 +10533,15 @@ declare global {
                                 }
                             }
                             element: 'site_url'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f05d28992cd84b4c940e13321380a53c'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'definition_name'
+                            language: 'en'
                         }
                     },
                     {
@@ -9749,6 +10923,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'f8b63904f7fe4d249d6f52851fac063f'
+                        key: {
+                            document_key: '1c413329bca44c5188f07148018b35c4'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f8e296dca5f8775de2d51ce8a6460508'
                         deleted: true
@@ -9756,6 +10938,14 @@ declare global {
                             name: 'var__m_sys_hub_action_input_92ab7f50224162530d3ae1b644c674f7'
                             element: 'source_record_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f9152ec3d8014a419903fa1817b1d482'
+                        key: {
+                            document_key: '43c9c6e896a64d4fa4b2a055f853351a'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -9830,11 +11020,32 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'fb01edbe56c448a4a1c718653a246f4a'
+                        key: {
+                            sys_security_acl: 'df740a2c30684ae7b74417fdec482ac8'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'fb6b54f876c44dfc95a4bc5d3d6c699f'
                         key: {
                             name: 'x_2356682_conflu_0_content_block'
                             element: 'publishing_definition'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: 'fb7f32f430f64f73b1dfaf328e3b2f81'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: '6f0b3a820c984faba5a41f86c7282db4'
                         }
                     },
                     {
@@ -9883,6 +11094,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'fce2b38d57e4444cb44254edcabee3cf'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: 'fd09aa076b73fe6fa9c31cd8e219d4e3'
                         key: {
@@ -9901,6 +11120,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'fd276a2797a04d78aff3743710b09e78'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'fd50b1f395504354a997811bca283dc9'
                         key: {
@@ -9909,6 +11136,14 @@ declare global {
                             value: 'red'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fd5203a1729347d79760547351e22e18'
+                        key: {
+                            document_key: '86a88d2032f04cd294e2007137a5270b'
+                            variable: '42f2564b73031300440211d8faf6a777'
                         }
                     },
                     {
@@ -9932,6 +11167,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'fe86b194d2fe4fe6a16d1790f4e178cc'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'layout_type'
+                            value: 'two_equal'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: 'fece09d552f437ee1fe1387576891d57'
                         deleted: true
@@ -9946,6 +11192,19 @@ declare global {
                         key: {
                             name: 'x_2356682_conflu_0_publish_run'
                             element: 'page_id'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'ff425f57e65a48dba27527f8cb7342bb'
+                        key: {
+                            sys_security_acl: '8b04e6b6980240339d8178ee1a0e2722'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -9985,6 +11244,23 @@ declare global {
                             name: 'var__m_sys_hub_action_output_795b189b96b34868ebfae23fe841facf'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fffc8699dc0a06af86bfd4749ddccc04'
+                        key: {
+                            sys_ui_section: {
+                                id: '9cb3f4381f6e62e65dcbefa1372231cf'
+                                key: {
+                                    name: 'x_2356682_conflu_0_content_block'
+                                    caption: 'Value'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'use_formatting'
+                            position: '1'
                         }
                     },
                 ]

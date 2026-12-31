@@ -53,9 +53,7 @@ flowchart TD
         UIA["UI Action:<br/>Publish to Confluence"]
         FLOW["Flow Designer flow<br/>(trigger of your choice)"]
         SUB["Subflow:<br/>Publish Record to Confluence"]
-        A1["Action:<br/>Get Publishing Context"]
-        A2["Action:<br/>Build Page Content"]
-        A3["Action:<br/>Publish Page to Confluence"]
+        ACT["Action:<br/>Publish Record"]
         CP["Script Include:<br/>ConfluencePublisher"]
         CB["Script Include:<br/>ContentBuilder"]
         T1[("Publishing Definition")]
@@ -70,10 +68,7 @@ flowchart TD
 
     UIA --> CP
     FLOW --> SUB
-    SUB --> A1 --> A2 --> A3
-    A1 --> CP
-    A2 --> CB
-    A3 --> CP
+    SUB --> ACT --> CP
     CP --> CB
     CP --> AUTH
     CP <--> CONF
@@ -89,9 +84,9 @@ There are two entry points into the same engine:
 | Entry point                                  | Scope of work                                       | Implementation                                                            |
 | -------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
 | **UI Action** (`Publish to Confluence`)      | **All** records matching the definition's condition | `ConfluencePublisher.publish(definitionSysId)` — loops records internally |
-| **Subflow** (`Publish Record to Confluence`) | **One** record                                      | Three Flow Actions, each calling into the same Script Includes            |
+| **Subflow** (`Publish Record to Confluence`) | **One** record                                      | `ConfluencePublisher.publishRecord(...)`, called by the **Publish Record** action |
 
-Both paths share `ConfluencePublisher` and `ContentBuilder`, so behaviour is consistent.
+Both paths use the same publishing code, so behaviour is consistent.
 
 ---
 
@@ -342,7 +337,7 @@ The central configuration record.
 | `version_message_template` | String                        | 200  |           |                     | Supports `${field}`                       |
 | `mode`                     | Choice                        | 40   |           | `upsert`            | `create` / `update` / `upsert`            |
 | `match_strategy`           | Choice                        | 40   |           | `by_title_in_space` | `by_title_in_space` / `by_stored_page_id` |
-| `active`                   | Boolean                       |      |           | `true`              | Gates the UI Action and `publish()`       |
+| `active`                   | Boolean                       |      |           | `true`              | Inactive definitions cannot be published  |
 
 **Related lists:** Content Blocks, Publish Runs, Page Links.
 
@@ -388,14 +383,14 @@ Append-only audit log. One row per attempt, success or failure.
 | ---------------------------- | ------------------ | ------- | ---------------------------------------------- |
 | `publishing_definition`      | Reference          |         |                                                |
 | `source_table` / `source_id` | String             | 80 / 32 |                                                |
-| `operation`                  | Choice             | 40      | `create` / `update`                            |
+| `operation`                  | Choice             | 40      | `create` / `update`; blank if skipped or failed before a page was sent |
 | `status`                     | Choice (mandatory) | 40      | `success` / `error` / `skipped` / `retried`    |
-| `http_status`                | Integer            |         | `0` when an exception fired before the call    |
+| `http_status`                | Integer            |         | Blank when no page request was answered        |
 | `page_id`                    | String             | 40      |                                                |
 | `page_url`                   | URL                | 1024    | `_links.base` + `_links.webui`                 |
 | `version`                    | Integer            |         |                                                |
-| `error_message`              | String             | 4000    | Prefers `message`, then `title`, then raw body |
-| `request_payload`            | String             | 65000   | Captured on failures only                      |
+| `error_message`              | String             | 4000    | Confluence's own error text where available    |
+| `request_payload`            | String             | 65000   | Page title and IDs, when Confluence rejects a page |
 
 ---
 
@@ -562,7 +557,7 @@ In **Template mode**, `${name}` first tries to match a **Content Block name**; o
 
 ## Troubleshooting
 
-Everything is instrumented with `gs.info` / `gs.warn` / `gs.error`. Filter **System Logs → All** on `ConfluencePublisher` or your source name.
+Start with the **Publish Runs** list: failures are saved there with a readable message. Requests that never got a response are also in **System Logs → All**; filter on `ConfluencePublisher`.
 
 | Symptom                                                  | Likely cause                                                                                                                                                                                            |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -575,8 +570,6 @@ Everything is instrumented with `gs.info` / `gs.warn` / `gs.error`. Filter **Sys
 | Update returns HTTP 409                                  | Version conflict — the page changed in Confluence between the version read and the write                                                                                                                |
 | Nothing publishes, no errors                             | Definition inactive, condition matches nothing, or every record resolved to `skip` under the current Mode                                                                                               |
 | `[Block: name]` shows up on the page                     | A complex block was referenced inside a text run in a template. Put the placeholder in its own paragraph so it expands as a block                                                                       |
-
-The **Publish Runs** list is the fastest first stop: `status`, `http_status`, `error_message`, and `request_payload` together usually identify the problem without touching the logs.
 
 ---
 
@@ -594,17 +587,20 @@ Documented so they're deliberate choices rather than surprises.
 6. **`by_title_in_space` costs one API call per record.** On a bulk run over hundreds of records this is the dominant cost. `by_stored_page_id` avoids the lookup when a Page Link already exists.
 7. **No retry logic.** The `retried` status choice exists on Publish Run but nothing sets it.
 
+8. **`by_title_in_space` can overwrite pages the app did not create.** It updates any page in the space with a matching title. Until this is restricted, use a dedicated space or `by_stored_page_id`.
+9. **Bulk publishing has no record limit or confirmation.** An empty condition publishes every record in the source table.
+
 **Artifacts to remove**
 
-8. _(Resolved)_ `OAuthConfluenceUtil` was deleted from the app.
-9. **`Test Confluence Action`** — development scratch action with a single `space_list` output.
-10. **`Problem Reviews to Confluence`** — draft/inactive flow with only a trigger.
+10. _(Resolved)_ `OAuthConfluenceUtil` was deleted from the app.
+11. **`Test Confluence Action`** — development scratch action with a single `space_list` output.
+12. **`Problem Reviews to Confluence`** — draft/inactive flow with only a trigger.
 
 **Security**
 
-11. _(Resolved)_ Credentials are no longer part of the app. Earlier commits in this public repository contain an old Client ID and encrypted secret, which were rotated on 2026-12-30.
-12. _(Resolved)_ The hardcoded scope sys_id lookups were removed.
-13. **All five tables are `public` access with no ACLs in the app.** Publish Runs store request payloads and error bodies; Connection Config stores the Cloud ID. Add scoped ACLs before this reaches a production instance.
+13. _(Resolved)_ Credentials are no longer part of the app. Earlier commits in this public repository contain an old Client ID and encrypted secret, which were rotated on 2026-12-30.
+14. _(Resolved)_ The hardcoded scope sys_id lookups were removed.
+15. **All five tables are `public` access with no ACLs in the app.** Publish Runs store request payloads and error bodies; Connection Config stores the Cloud ID. Add scoped ACLs before this reaches a production instance.
 
 ---
 
@@ -652,10 +648,10 @@ On dev524275 (Australia patch 7) the AIUX page installs but does not open: the p
 
 ### Installing under another company's vendor code
 
-A scope is tied to a company's vendor code (`glide.appcreator.company.code`), and an instance rejects apps with another company's code. `tools/rescope.py` creates a copy with a new scope and new record IDs. It currently works on the original XML export, kept under the `xml-export` tag, so changes made since then are not included:
+A scope is tied to a company's vendor code (`glide.appcreator.company.code`), and an instance rejects apps with another company's code. `tools/rescope.py` creates a copy with a new scope and new record IDs. It currently works on the original XML export, kept in commit `dcc7451`, so changes made since then are not included:
 
 ```bash
-git worktree add ../confluence-export xml-export
+git worktree add ../confluence-export dcc7451
 python ../confluence-export/tools/rescope.py --scope x_<code>_conflu --out <new folder>
 ```
 

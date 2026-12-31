@@ -4,7 +4,6 @@ import {
     FieldListColumn,
     IntegerColumn,
     ReferenceColumn,
-    ScriptColumn,
     StringColumn,
     Table,
     TableNameColumn,
@@ -22,14 +21,6 @@ export const x_2356682_conflu_0_content_block = Table({
     label: 'Content Block',
     name: 'x_2356682_conflu_0_content_block',
     schema: {
-        script: ScriptColumn({
-            label: [
-                {
-                    hint: 'Server-side script for generating dynamic content programmatically',
-                },
-            ],
-            maxLength: 8000,
-        }),
         columns: FieldListColumn({
             dependent: 'source_table',
             label: [
@@ -74,9 +65,6 @@ export const x_2356682_conflu_0_content_block = Table({
                 label: {
                     label: 'Label',
                     sequence: 4,
-                },
-                script: {
-                    label: 'Script',
                 },
                 link: {
                     label: 'Link',

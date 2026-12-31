@@ -85,22 +85,8 @@
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>script</element>
-            <position>8</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>ca0917fd26a71194724bff6ac0bbef4f</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.begin_split</element>
-            <position>9</position>
+            <position>8</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
             <sys_id>587100e958e9e5aaa406d6b5f0eb2fa0</sys_id>
@@ -114,7 +100,7 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>code_language</element>
-            <position>10</position>
+            <position>9</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
             <sys_id>4048b28edc02d6245e2e57d99bcf05f1</sys_id>
@@ -128,7 +114,7 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>11</position>
+            <position>10</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
             <sys_id>172214103393fd1bd42c7861fb818bd4</sys_id>
@@ -142,7 +128,7 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>code_source_field</element>
-            <position>12</position>
+            <position>11</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
             <sys_id>6440e59ea740a1b64ca835476e7ac722</sys_id>

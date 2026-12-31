@@ -311,7 +311,6 @@ ContentBuilder.prototype = {
                 column_labels: gr.getValue('column_labels') || '',
                 max_rows: parseInt(gr.getValue('max_rows') || '50', 10),
                 static_value: gr.getValue('static_value') || '',
-                script: gr.getValue('script') || '',
                 code_source_field: gr.getValue('code_source_field') || '',
                 code_language: gr.getValue('code_language') || '',
                 panel_type: gr.getValue('panel_type') || 'info',

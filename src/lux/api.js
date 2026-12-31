@@ -20,6 +20,27 @@ function buildQuery(values = {}) {
   return text ? `?${text}` : '';
 }
 
+function parse(data) {
+  if (typeof data !== 'string') {
+    return data;
+  }
+  try {
+    return JSON.parse(data);
+  } catch {
+    return null;
+  }
+}
+
+function toApiError(status, data) {
+  // Our own errors are in result.error. ServiceNow's are in error.message.
+  return new ApiError(
+    data?.result?.error ||
+      data?.error?.message ||
+      i18n.getMessage('Something went wrong (HTTP {0}).', [String(status)]),
+    status
+  );
+}
+
 async function request(method, path, {query, body} = {}) {
   let response;
   try {
@@ -31,7 +52,11 @@ async function request(method, path, {query, body} = {}) {
       },
       ...(body && {body: JSON.stringify(body)})
     });
-  } catch {
+  } catch (e) {
+    // aiuxFetch also throws when ServiceNow answers with an error
+    if (e?.response?.status) {
+      throw toApiError(e.response.status, parse(e.response.data));
+    }
     throw new ApiError(
       i18n.getMessage('ServiceNow could not be reached. Check your connection and try again.'),
       0
@@ -39,13 +64,7 @@ async function request(method, path, {query, body} = {}) {
   }
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    // Our own errors are in result.error. ServiceNow's are in error.message.
-    throw new ApiError(
-      data?.result?.error ||
-        data?.error?.message ||
-        i18n.getMessage('Something went wrong (HTTP {0}).', [String(response.status)]),
-      response.status
-    );
+    throw toApiError(response.status, data);
   }
   return data?.result ?? {};
 }

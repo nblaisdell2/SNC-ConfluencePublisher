@@ -24,6 +24,9 @@ LuxService.prototype = {
     MAX_BLOCKS: 200,
     MAX_OVERVIEW_RUNS: 10000,
 
+    // ServiceNow fails, in a way that cannot be caught, if a script reads the body of a request without one
+    BODY_METHODS: ['saveDefinition', 'duplicateDefinition', 'testPublish', 'saveBlocks', 'getPreview', 'retryRuns', 'saveConnection'],
+
     initialize: function () {},
 
     /**
@@ -36,7 +39,7 @@ LuxService.prototype = {
             for (var key in request.queryParams) {
                 query[key] = String([].concat(request.queryParams[key])[0])
             }
-            var body = request.body && request.body.data
+            var body = this.BODY_METHODS.indexOf(method) > -1 && request.body.data
             return this[method]({ id: request.pathParams && request.pathParams.id ? String(request.pathParams.id) : '', query: query, body: body || {} })
         } catch (e) {
             response.setStatus((e && e.status) || 400)
@@ -213,7 +216,7 @@ LuxService.prototype = {
                 id: id,
                 name: gr.getValue('name') || '',
                 source_table: gr.getValue('source_table') || '',
-                source_table_label: gr.getDisplayValue('source_table') || '',
+                source_table_label: this._tableLabel(gr.getValue('source_table')),
                 space: gr.getValue('target_space_key') || '',
                 template: Boolean(gr.getValue('template_page_id')),
                 active: this._isTrue(gr.getValue('active')),
@@ -224,6 +227,12 @@ LuxService.prototype = {
             })
         }
         return { definitions: definitions }
+    },
+
+    /** The label of a table, or its name if the table does not exist. */
+    _tableLabel: function (table) {
+        var gr = new GlideRecord(table || '')
+        return (table && gr.isValid() && gr.getClassDisplayValue()) || table || ''
     },
 
     _countBy: function (table, field) {
@@ -245,7 +254,7 @@ LuxService.prototype = {
         values.take_over_pages = this._isTrue(values.take_over_pages)
         values.version = gr.getValue('sys_mod_count') || '0'
         values.connection_name = gr.getDisplayValue('connection_config') || ''
-        values.source_table_label = gr.getDisplayValue('source_table') || ''
+        values.source_table_label = this._tableLabel(gr.getValue('source_table'))
         values.blocks = this._count(this.BLOCK, { publishing_definition: values.id })
         values.pages = this._count(this.LINK, { publishing_definition: values.id })
         values.runs = this._count(this.RUN, { publishing_definition: values.id })

@@ -30,6 +30,7 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'}), {
       this.row = null;
     }
     getTableName() { return this.table; }
+    getClassDisplayValue() { return this.table[0].toUpperCase() + this.table.slice(1).replaceAll('_', ' '); }
     isValid() { return this.table in tables; }
     addQuery(field, operator, value) {
       if (value === undefined) [operator, value] = ['=', operator];
@@ -163,8 +164,11 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'}), {
     /** Call the REST API: api('getRuns', {id, query, body}) -> {status, ...result}. */
     api(method, {id, query = {}, body} = {}) {
       let status = 200;
-      const request = {pathParams: {id}, queryParams: Object.fromEntries(Object.entries(query).map(([k, v]) => [k, [v]])), body: {data: body}};
+      // ServiceNow fails when this happens, and the script cannot catch it
+      let missingBodyRead = false;
+      const request = {pathParams: {id}, queryParams: Object.fromEntries(Object.entries(query).map(([k, v]) => [k, [v]])), get body() { missingBodyRead ||= body === undefined; return {data: body}; }};
       const result = vm.runInContext('new LuxService()', context).handle(method, request, {setStatus: s => { status = s; }});
+      if (missingBodyRead) throw new Error(`${method} read the body of a request without one`);
       return {status, ...plain(result)};
     },
     events,

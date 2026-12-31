@@ -516,6 +516,54 @@ declare global {
                         table: 'sys_atf_step'
                         id: 'd1f1ec5367214b9fb538f19c2a4fae74'
                     }
+                    atf_lux_admin: {
+                        table: 'sys_atf_test'
+                        id: '5a1286c0360b4f8a9e2c9b5fde8aa8ea'
+                    }
+                    atf_lux_admin_script: {
+                        table: 'sys_atf_step'
+                        id: '1c413329bca44c5188f07148018b35c4'
+                    }
+                    atf_lux_admin_user: {
+                        table: 'sys_atf_step'
+                        id: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                    }
+                    atf_lux_definition: {
+                        table: 'sys_atf_test'
+                        id: 'fd2de1beafa44f7ba4bf6a7fc34fb0c3'
+                    }
+                    atf_lux_definition_script: {
+                        table: 'sys_atf_step'
+                        id: 'b7c9ff72dd064102b8a054cce236aa6f'
+                    }
+                    atf_lux_definition_user: {
+                        table: 'sys_atf_step'
+                        id: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                    }
+                    atf_lux_nobody: {
+                        table: 'sys_atf_test'
+                        id: '6f0b3a820c984faba5a41f86c7282db4'
+                    }
+                    atf_lux_nobody_script: {
+                        table: 'sys_atf_step'
+                        id: '86a88d2032f04cd294e2007137a5270b'
+                    }
+                    atf_lux_nobody_user: {
+                        table: 'sys_atf_step'
+                        id: 'cd283f9edcb44f4aa16402acc688f1fb'
+                    }
+                    atf_lux_user: {
+                        table: 'sys_atf_test'
+                        id: '0da070763f124f1aa1780ccc09083096'
+                    }
+                    atf_lux_user_script: {
+                        table: 'sys_atf_step'
+                        id: '43c9c6e896a64d4fa4b2a055f853351a'
+                    }
+                    atf_lux_user_user: {
+                        table: 'sys_atf_step'
+                        id: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                    }
                     atf_suite: {
                         table: 'sys_atf_test_suite'
                         id: 'a53b9123110542058504d773465908f1'
@@ -795,6 +843,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '019e051436bf4a32bd0b9f0e8144ebbd'
+                        key: {
+                            document_key: '43c9c6e896a64d4fa4b2a055f853351a'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '019fe0e091c4b0a49d442ca7ba9d10ac'
                         deleted: true
@@ -934,6 +990,14 @@ declare global {
                         key: {
                             model: '795b189b96b34868ebfae23fe841facf'
                             element: 'existing_page_id'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: '064c9769a98b4a059088b272d67dfc93'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: '5a1286c0360b4f8a9e2c9b5fde8aa8ea'
                         }
                     },
                     {
@@ -1118,6 +1182,14 @@ declare global {
                             name: 'var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960'
                             element: 'source_table'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0b8b97d32a4a40b19cf1e09c0934fa9e'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -2263,6 +2335,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '25923d5b692743a1a81cc6881a66a2a9'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
                         table: 'sys_atf_test_suite_test'
                         id: '25c99ee71f94422e8f276b05c71fd242'
                         key: {
@@ -2481,6 +2561,14 @@ declare global {
                         key: {
                             model: '2932fc5590cb1e44fefdb11ee5b40126'
                             element: 'insert_position'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2b1fcee698214aceb96705e478afc2cc'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -2845,6 +2933,14 @@ declare global {
                             id: 'a0b4259563a34e057fbc4b24b068e24a'
                             table: 'var__m_sys_hub_action_output_a0b4259563a34e057fbc4b24b068e24a'
                             field: '__action_status__'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '33700f8de4b248e190044cb1eb50a351'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
                         }
                     },
                     {
@@ -3357,6 +3453,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '3df412e094c14dd494a179a755c18565'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_input'
                         id: '3df7735845aa675ed3cc32faa1b67267'
                         deleted: true
@@ -3578,6 +3682,14 @@ declare global {
                             name: 'var__m_sys_hub_action_output_3d3342eac1cbc770b1f30cb421866ad2'
                             element: '__action_status__'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '44b851361c4f47618a2fa91fd3695b54'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -3941,6 +4053,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_atf_test_suite_test'
+                        id: '4dad0d4c15fa46f995747f78e3dbf13a'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: 'fd2de1beafa44f7ba4bf6a7fc34fb0c3'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '4e4298dfe6ba4d1f963384edb5fd2f40'
                         key: {
@@ -4151,6 +4271,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '53dbb2f7b1624d5e9a3e03d068dbd50f'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '54448fdc633b57d65e27c44f038108a5'
                         deleted: true
@@ -4180,6 +4308,14 @@ declare global {
                             value: 'scala'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: '54d7d6731eae4961b0dbab6f9353e9f3'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: '0da070763f124f1aa1780ccc09083096'
                         }
                     },
                     {
@@ -4714,6 +4850,14 @@ declare global {
                     },
                     {
                         table: 'sys_variable_value'
+                        id: '5fcf63c5db074995a875bd051f3ae1ff'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
                         id: '5fecc20595e3409886901262171e34a8'
                         key: {
                             document_key: 'cad2375d5f9a4c6c893463ccf84aa55f'
@@ -4796,6 +4940,14 @@ declare global {
                             name: 'var__m_sys_hub_action_input_795b189b96b34868ebfae23fe841facf'
                             element: 'cloud_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '628901042b8741ddac62b187fbfaf0ff'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -5185,6 +5337,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '6c3ff29dfb154577aca57460ad4aea7e'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '6c555283bd8d865275625d2bcab625b9'
                         key: {
@@ -5224,6 +5384,14 @@ declare global {
                             }
                             element: 'page_url'
                             position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6ce8310a3598463eadb3f51c61b6f979'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
                         }
                     },
                     {
@@ -5515,6 +5683,14 @@ declare global {
                             element: 'NULL'
                             relationship: 'NULL'
                             parent: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '755c534777c14ec9b950b9dfd7ded5ce'
+                        key: {
+                            document_key: 'b7c9ff72dd064102b8a054cce236aa6f'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -6031,6 +6207,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '8433849b12a749a8aaee3285efca3162'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
                         table: 'sys_hub_flow_input'
                         id: '846be6b135a6fa18ce6a8e08d0f3650c'
                         key: {
@@ -6244,6 +6428,14 @@ declare global {
                             name: 'x_2356682_conflu_0_publishing_definition'
                             element: 'mode'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8925626e7a2543e483b3527fcbbdc3f9'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
                         }
                     },
                     {
@@ -6613,6 +6805,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '938c5a425902493b9d0db476953cfb67'
+                        key: {
+                            document_key: '1c413329bca44c5188f07148018b35c4'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '93949066ab384df2a9d55aa9b0fa5777'
                         key: {
@@ -6665,6 +6865,14 @@ declare global {
                                 }
                             }
                             element: 'publishing_definition'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '94e9e9a2582949adaa0b5f1b7cfd1e8f'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -7272,6 +7480,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'a5358b233df542c28ad71f461b4aab57'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'ua_table_licensing_config'
                         id: 'a549d35e05df6527c24021b96c8128ef'
                         key: {
@@ -7325,6 +7541,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'a698f710a7ff44d1a962cf12721663b6'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'a6be5447b3ec47179290512734525c2e'
                         key: {
@@ -7368,6 +7592,14 @@ declare global {
                         key: {
                             name: 'x_2356682_conflu_0_publishing_definition'
                             element: 'condition'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a86b5d7a263c4015965216a4f8ba420f'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -7539,6 +7771,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'ac56a940897e4040bec9385906e61057'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'ad46a8f4e5d24535afe79596ba4b311a'
                         key: {
@@ -7666,6 +7906,14 @@ declare global {
                         key: {
                             document_key: 'c5003376f7d5e3d5b7b88c7431163f03'
                             variable: '71aa7f6647032200b4fad7527c9a719b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'afb26fbd00e34566b879a1a2f39dad32'
+                        key: {
+                            document_key: 'cd283f9edcb44f4aa16402acc688f1fb'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -8155,6 +8403,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'bcaca91b4a7f45ec9fe01ec1a96b7adb'
+                        key: {
+                            document_key: 'b7c9ff72dd064102b8a054cce236aa6f'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_output'
                         id: 'bd076972fbc308aa3fd6f8d901c75be0'
                         deleted: true
@@ -8256,6 +8512,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'be6bc5bfc80046b0b74f3d54facb3f15'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'bec88fc3c87241dd8c41b27daafb9479'
                         key: {
@@ -8315,6 +8579,14 @@ declare global {
                             name: 'x_2356682_conflu_0_connection_config'
                             element: 'oauth_entity'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c0c84dffeaad449893d028901de35854'
+                        key: {
+                            document_key: '86a88d2032f04cd294e2007137a5270b'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -8637,6 +8909,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'c6d0587c58d5400fb555a10339332c54'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_output'
                         id: 'c7115202e6168f84093185e0c7d2e913'
                         deleted: true
@@ -8851,6 +9131,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'cbf7935e8e6140c1940948a7e2147ad3'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_output'
                         id: 'cbfc06f379e0de85466cc0b3841b8e2d'
                         deleted: true
@@ -9027,6 +9315,14 @@ declare global {
                                     name: 'x_2356682_conflu_0.user'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'd214ac643879442fbb26eb21be5bd031'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -9816,6 +10112,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'e50b35e3bee044279c8776f7246b1b18'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'e5162fb9eca54093ae2704b32076a349'
                         key: {
@@ -9844,6 +10148,14 @@ declare global {
                         key: {
                             document_key: 'e92e2fc56b35a70eee6263be5ba6b634'
                             variable: '71aa7f6647032200b4fad7527c9a719b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e578f2a273fe4c66be9a80a0211ede36'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -10022,6 +10334,14 @@ declare global {
                         key: {
                             model: 'c5003376f7d5e3d5b7b88c7431163f03'
                             element: 'adf_content'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'eaf8272ee200461e8030c0e2adff056f'
+                        key: {
+                            document_key: 'c6de8c390b6c4f719e9d51d89b77f18d'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
                         }
                     },
                     {
@@ -10603,6 +10923,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'f8b63904f7fe4d249d6f52851fac063f'
+                        key: {
+                            document_key: '1c413329bca44c5188f07148018b35c4'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f8e296dca5f8775de2d51ce8a6460508'
                         deleted: true
@@ -10610,6 +10938,14 @@ declare global {
                             name: 'var__m_sys_hub_action_input_92ab7f50224162530d3ae1b644c674f7'
                             element: 'source_record_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f9152ec3d8014a419903fa1817b1d482'
+                        key: {
+                            document_key: '43c9c6e896a64d4fa4b2a055f853351a'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -10705,6 +11041,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_atf_test_suite_test'
+                        id: 'fb7f32f430f64f73b1dfaf328e3b2f81'
+                        key: {
+                            test_suite: 'a53b9123110542058504d773465908f1'
+                            test: '6f0b3a820c984faba5a41f86c7282db4'
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_input'
                         id: 'fc6abe2b388dedac25de371bc70c42c9'
                         deleted: true
@@ -10750,6 +11094,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'fce2b38d57e4444cb44254edcabee3cf'
+                        key: {
+                            document_key: 'cbdc0c71ad444539bd771bd1558a1bfd'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: 'fd09aa076b73fe6fa9c31cd8e219d4e3'
                         key: {
@@ -10768,6 +11120,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'fd276a2797a04d78aff3743710b09e78'
+                        key: {
+                            document_key: 'cfb240f6a3064bd3bf9e9df3cb5ae9d1'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'fd50b1f395504354a997811bca283dc9'
                         key: {
@@ -10776,6 +11136,14 @@ declare global {
                             value: 'red'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fd5203a1729347d79760547351e22e18'
+                        key: {
+                            document_key: '86a88d2032f04cd294e2007137a5270b'
+                            variable: '42f2564b73031300440211d8faf6a777'
                         }
                     },
                     {

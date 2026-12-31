@@ -39,6 +39,12 @@ describe('permissions', () => {
       assert.deepEqual(env.tables, before);
     });
   }
+  test('definitions show the label of their table', () => {
+    const env = load(data());
+    const {source_table: table, source_table_label: label} = env.api('getDefinitions', {}).definitions[0];
+    assert.equal(table, 'incident');
+    assert.equal(label, 'Incident');
+  });
   for (const method of everyone) {
     test(`${method} needs the user role`, () => {
       assert.equal(load(data(), undefined, {roles: []}).api(method, {id: 'def1'}).status, 403);

@@ -488,7 +488,7 @@ The reusable unit — call this from your own flows rather than the actions indi
 | 4       | **If** subflow `status = error`                                                                                             |
 | 5       | **Log** at `error`: `Confluence publish failed for incident {{number}}: {{error_message}}`                                  |
 
-A working reference implementation — copy it as the starting point for a real flow.
+A working reference implementation — copy it as the starting point for a real flow. **Its trigger is set to run once per incident**, so later updates to the same incident are not published. Change **Run Trigger** in your copy to publish every update.
 
 **`Problem Reviews to Confluence`** _(draft, inactive)_
 

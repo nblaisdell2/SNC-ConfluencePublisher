@@ -65,6 +65,10 @@ export default [
     ],
     languageOptions: {
       globals: {
+        Class: 'readonly',
+        ConfluencePublisher: 'writable',
+        ContentBuilder: 'writable',
+        sn_ws: 'readonly',
         GlideRecord: 'readonly',
         GlideAggregate: 'readonly',
         GlideDateTime: 'readonly',

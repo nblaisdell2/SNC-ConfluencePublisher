@@ -1,15 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
-    <sys_script_include action="INSERT_OR_UPDATE">
-        <access>package_private</access>
-        <active>true</active>
-        <api_name>x_2356682_conflu_0.ContentBuilder</api_name>
-        <caller_access/>
-        <client_callable>false</client_callable>
-        <description>Builds ADF page content using three strategies: (1) Template mode — fetches a Confluence template page and resolves ${placeholder} tokens with matching content block output or source record field values; (2) Content Blocks mode — assembles blocks sequentially into a full ADF document; (3) Provides buildBlockMap() for named block lookup used by template resolution. Supports block types: table, code, link, label, bullet_list, panel, status.</description>
-        <mobile_callable>false</mobile_callable>
-        <name>ContentBuilder</name>
-        <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[var ContentBuilder = Class.create();
+var ContentBuilder = Class.create();
 ContentBuilder.prototype = {
     initialize: function() {},
 
@@ -544,18 +533,3 @@ ContentBuilder.prototype = {
 
     type: 'ContentBuilder'
 };
-]]></script>
-        <sys_class_name>sys_script_include</sys_class_name>
-        <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-08-16 15:18:41</sys_created_on>
-        <sys_id>fd225583130c17ab8f7a5d9a044937ae</sys_id>
-        <sys_mod_count>0</sys_mod_count>
-        <sys_name>ContentBuilder</sys_name>
-        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
-        <sys_policy/>
-        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
-        <sys_update_name>sys_script_include_fd225583130c17ab8f7a5d9a044937ae</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-08-16 15:18:41</sys_updated_on>
-    </sys_script_include>
-</record_update>

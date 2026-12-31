@@ -1,15 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
-    <sys_script_include action="INSERT_OR_UPDATE">
-        <access>package_private</access>
-        <active>true</active>
-        <api_name>x_2356682_conflu_0.ConfluencePublisher</api_name>
-        <caller_access/>
-        <client_callable>false</client_callable>
-        <description>Main orchestrator for publishing ServiceNow records to Confluence Cloud. Supports three content strategies: (1) Template mode — fetches a Confluence template page and resolves ${placeholder} tokens with content block output or record field values; (2) Content Blocks mode — assembles blocks sequentially into a full page; (3) Custom ADF mode — accepts a programmatic ADF document for direct publishing. Routes via publish(definitionSysId, [customAdf]).</description>
-        <mobile_callable>false</mobile_callable>
-        <name>ConfluencePublisher</name>
-        <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[var ConfluencePublisher = Class.create()
+var ConfluencePublisher = Class.create()
 ConfluencePublisher.prototype = {
     initialize: function () {
         this.ALIAS_NAME = 'x_2356682_conflu_0.Confluence'
@@ -668,18 +657,3 @@ ConfluencePublisher.prototype = {
 
     type: 'ConfluencePublisher'
 }
-]]></script>
-        <sys_class_name>sys_script_include</sys_class_name>
-        <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-08-16 15:18:42</sys_created_on>
-        <sys_id>8e3dc5403ea61e9aa9884c504699ea3f</sys_id>
-        <sys_mod_count>1</sys_mod_count>
-        <sys_name>ConfluencePublisher</sys_name>
-        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
-        <sys_policy/>
-        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
-        <sys_update_name>sys_script_include_8e3dc5403ea61e9aa9884c504699ea3f</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-08-16 16:04:47</sys_updated_on>
-    </sys_script_include>
-</record_update>

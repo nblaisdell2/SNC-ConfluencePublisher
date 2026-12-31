@@ -5,6 +5,54 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    '0cc529bffe4702442d8a4e9d4a1d1f65': {
+                        table: 'sys_flow_cat_variable_model'
+                        id: '0cc529bffe4702442d8a4e9d4a1d1f65'
+                    }
+                    '2aedf075089378657667b721b137106e': {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '2aedf075089378657667b721b137106e'
+                    }
+                    '43c3ebe62a42d9f1daf4fa2d9d46d446': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '43c3ebe62a42d9f1daf4fa2d9d46d446'
+                    }
+                    '583850d28d89e5c1c54b1bea94fa18d1': {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '583850d28d89e5c1c54b1bea94fa18d1'
+                    }
+                    '5e1e35d64f9cc37938310685fd5a9e4a': {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '5e1e35d64f9cc37938310685fd5a9e4a'
+                    }
+                    '5ebe8f216b518f8ab444431975a75ccb': {
+                        table: 'sys_ui_action'
+                        id: '5ebe8f216b518f8ab444431975a75ccb'
+                    }
+                    '60f679c1bd9a8e23b9c4a2f50b7287ba': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '60f679c1bd9a8e23b9c4a2f50b7287ba'
+                    }
+                    '7a7183a04c798a80dee8f757f89a5c40': {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '7a7183a04c798a80dee8f757f89a5c40'
+                    }
+                    '81866944246c631e975a07e2f3f26612': {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '81866944246c631e975a07e2f3f26612'
+                    }
+                    '87ddfd23a2644d1093c8a78378926ff0': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '87ddfd23a2644d1093c8a78378926ff0'
+                    }
+                    '8e3dc5403ea61e9aa9884c504699ea3f': {
+                        table: 'sys_script_include'
+                        id: '8e3dc5403ea61e9aa9884c504699ea3f'
+                    }
+                    '952ffcde9f1af452a3ed6576a1e27154': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '952ffcde9f1af452a3ed6576a1e27154'
+                    }
                     'aiux-acl|experience:confluence-publisher|read|allow_if|admin': {
                         table: 'sys_security_acl'
                         id: '1001f66ae6924cbdba540e14a267d5ec'
@@ -60,6 +108,42 @@ declare global {
                     bom_json: {
                         table: 'sys_module'
                         id: '9e37d5871b304cbbab95d65ef4190212'
+                    }
+                    c010bb93f5d08c3cf5c058c85f304513: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: 'c010bb93f5d08c3cf5c058c85f304513'
+                    }
+                    c182bfabbc32f727f00bae267163c8cf: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'c182bfabbc32f727f00bae267163c8cf'
+                    }
+                    d33d16b24012717f8b71d986ba20fc88: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: 'd33d16b24012717f8b71d986ba20fc88'
+                    }
+                    e83aeba02ac94546aba8e06c52e7f06d: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'e83aeba02ac94546aba8e06c52e7f06d'
+                    }
+                    ebc351e8aaf6bf72e2d9d876858c8fe6: {
+                        table: 'sys_flow_subflow_plan'
+                        id: 'ebc351e8aaf6bf72e2d9d876858c8fe6'
+                    }
+                    fd225583130c17ab8f7a5d9a044937ae: {
+                        table: 'sys_script_include'
+                        id: 'fd225583130c17ab8f7a5d9a044937ae'
+                    }
+                    fe3987e01beb648098a9aecb74ae57dc: {
+                        table: 'sys_hub_flow'
+                        id: 'fe3987e01beb648098a9aecb74ae57dc'
+                    }
+                    ffa683e8b9ac41438890eeb30cdd8960: {
+                        table: 'sys_hub_flow_snapshot'
+                        id: 'ffa683e8b9ac41438890eeb30cdd8960'
+                    }
+                    fffdeeea6ee269a711af36b8a31c71cd: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: 'fffdeeea6ee269a711af36b8a31c71cd'
                     }
                     package_json: {
                         table: 'sys_module'
@@ -1291,6 +1375,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '2474d7248b3140cb9a3d194d35d99c84'
+                        key: {
+                            name: 'x_2356682_conflu_0_publishing_definition'
+                            element: 'mode'
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_status_metadata'
                         id: '2504eff78166bd580501e85600051e0a'
                         key: {
@@ -1809,6 +1901,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '3439d326215f41fb86901321eec9d34d'
+                        key: {
+                            name: 'x_2356682_conflu_0_publishing_definition'
+                            element: 'match_strategy'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: '34977331b6cfaa16b0525b39fd4488d0'
                         key: {
@@ -2192,6 +2292,14 @@ declare global {
                         key: {
                             document_key: '2130e6ea6fc9f5a571bb746cba9ddf7c'
                             variable: '71aa7f6647032200b4fad7527c9a719b'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '3f1961fb3d854c558569a11468d5a47d'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'operation'
                         }
                     },
                     {
@@ -4615,6 +4723,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '9422cafe1f974a7cb168ff420d2fde8b'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'code_language'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: '9485fc93f1f31f56dcc1cef40bf41f32'
                         key: {
@@ -6394,6 +6510,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: 'cf99de70f49f42389ced160c613d7f97'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'status'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'd06ad1fbfc414aed983e801000cd2af7'
                         key: {
@@ -7523,6 +7647,14 @@ declare global {
                             name: 'var__m_sys_hub_action_input_f64a47997869d047cd8efd0424148add'
                             element: 'publishing_definition'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'f44d5761304a44de9555a2d315a6beee'
+                        key: {
+                            name: 'x_2356682_conflu_0_content_block'
+                            element: 'type'
                         }
                     },
                     {

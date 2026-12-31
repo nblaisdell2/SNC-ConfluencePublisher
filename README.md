@@ -83,7 +83,7 @@ There are two entry points into the same engine:
 
 | Entry point                                  | Scope of work                                       | Implementation                                                            |
 | -------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
-| **UI Action** (`Publish to Confluence`)      | **All** records matching the definition's condition | `ConfluencePublisher.publish(definitionSysId)` — loops records internally |
+| **UI Action** (`Publish to Confluence`)      | **All** records matching the definition's condition | `ConfluencePublisher.publish(definitionSysId)` — queues one Publish Run per record, published in the background |
 | **Subflow** (`Publish Record to Confluence`) | **One** record                                      | `ConfluencePublisher.publishRecord(...)`, called by the **Publish Record** action |
 
 Both paths use the same publishing code, so behaviour is consistent.
@@ -147,14 +147,16 @@ The credentials belong to the instance and are never part of the app, so each in
 | Name                     | Label for the definition                                                                          |
 | Connection Config        | **Mandatory** reference to the record above                                                       |
 | Source Table             | The ServiceNow table to publish from                                                              |
-| Condition                | Encoded query used **only** by the bulk (UI Action) path to select records                        |
+| Condition                | **Mandatory**. Selects the records the **Publish to Confluence** button publishes. Flows ignore it |
 | Target Space Key         | **Mandatory**; overrides the Connection Config default                                            |
 | Parent Page ID           | Optional; new pages are nested under it. Also used as a fallback for space ID resolution          |
 | Template Page ID         | Optional; if set, switches to **Template mode**                                                   |
 | Title Template           | **Mandatory**; supports `${field}` placeholders, e.g. `Incident ${number} — ${short_description}` |
 | Version Message Template | Optional; supports `${field}`. Defaults to `Updated from ServiceNow`                              |
 | Mode                     | `create` / `update` / `upsert` (default `upsert`)                                                 |
-| Match Strategy           | `by_title_in_space` (default) or `by_stored_page_id`                                              |
+| Max Records              | Default `100`. The button publishes nothing if the condition matches more than this |
+| Match Strategy           | `by_stored_page_id` (default) or `by_title_in_space`                                              |
+| Take Over Existing Pages | Only for `by_title_in_space`. Allows replacing a page this app didn't publish. Default off        |
 | Active                   | Must be `true` — the UI Action is hidden and `publish()` aborts otherwise                         |
 
 Selecting a Connection Config auto-fills **Target Space Key** from its default (client script).
@@ -165,9 +167,18 @@ Selecting a Connection Config auto-fills **Target Space Key** from its default (
 
 ### 7. Publish
 
-Click **Publish to Confluence** on the definition form, or wire the subflow into a flow.
+Click **Publish to Confluence** on the definition form and confirm the number of records. They are published in the background; follow progress under **Publish Runs**. Or wire the subflow into a flow.
 
-### 8. Cross-scope privileges
+### 8. Give people access
+
+| Role | Can do |
+| ---- | ------ |
+| `x_2356682_conflu_0.user` | View all of the app's records and publish with existing definitions |
+| `x_2356682_conflu_0.admin` | Also manage Connection Configs, Publishing Definitions and Content Blocks, and delete Publish Runs and Page Links |
+
+Publishing reads source records **without checking the user's own access** to them, so anyone who can edit a definition can publish any table. Give the admin role only to people you trust with that. Creating the OAuth record in step 3 needs a ServiceNow administrator.
+
+### 9. Cross-scope privileges
 
 The app ships with `sys_scope_privilege` records granting read on `oauth_entity`, `oauth_entity_profile`, `problem`, and `sc_task`, plus execute on the `RESTMessageV2`, `GlideOAuthClient`, and `GlideRecord` scriptables it uses. **Publishing from a source table not already covered will prompt for a new cross-scope privilege on first run** — approve it in _System Applications → Application Restricted Caller Access_.
 
@@ -184,38 +195,33 @@ sequenceDiagram
     participant B as ContentBuilder
     participant C as Confluence Cloud
 
+    U->>P: click Publish to Confluence
+    P-->>U: confirm the number of records
     U->>P: publish(definitionSysId)
-    P->>P: load definition + connection config
-    P->>P: validate active, cloud_id, credentials, space key
-    P->>C: GET /spaces?keys=KEY  (resolve space ID)
-    Note over P,C: falls back to parent page lookup, then v1 API
-    P->>P: determine content strategy
-    opt Template mode
-        P->>C: GET /pages/{templateId}?body-format=atlas_doc_format
-    end
-    P->>P: query source records via definition condition
-    loop each record
+    P->>P: check definition, condition and Max Records
+    P->>P: save one "queued" Publish Run per record
+    P-->>U: "Publishing N record(s) in the background"
+    Note over P: event queue, one batch of 20 at a time
+    P->>C: resolve space ID, read template page
+    loop each queued run
+        P->>C: find existing page (stored ID or title)
         P->>B: build ADF body
-        P->>C: find existing page (title or stored ID)
-        alt create
-            P->>C: POST /pages
-        else update
-            P->>C: PUT /pages/{id}  (version + 1)
-        else skip
-            P->>P: log Publish Run as "skipped"
-        end
-        P->>P: upsert Page Link, insert Publish Run
+        P->>C: create, update or skip
+        P->>P: save Page Link, update Publish Run
     end
-    P-->>U: info/error messages with success + failure counts
 ```
+
+The app has its own event queue, which handles one event at a time across the whole instance, so two background jobs never publish the same record. A scheduled job runs every 5 minutes to start retries that are due and to close runs that were interrupted for more than 30 minutes.
 
 ### Single-record path (Flow Designer)
 
-The `Publish Record to Confluence` subflow has one step, the **Publish Record** action. It calls `ConfluencePublisher.publishRecord()`, which uses the same code as the button. Its `status` output is `success`, `skipped` or `error`.
+The `Publish Record to Confluence` subflow has one step, the **Publish Record** action. It calls `ConfluencePublisher.publishRecord()`, which uses the same code as the button. Its `status` output is `success`, `skipped`, `queued` or `error`. `queued` means Confluence was busy and the record will be retried in the background.
 
 ### When something fails
 
 - Setup problems (inactive definition, missing Cloud ID or credentials, unknown space, unreadable template) stop the publish and save one Publish Run with status `error`.
+- If Confluence replies 429 (too many requests) or 503 (unavailable), the run goes back to `queued` and is retried up to three times, waiting at least 1, 2, then 4 minutes, or as long as Confluence asks (up to an hour). Custom ADF runs are not retried.
+- An expired access token is replaced once per request.
 - A failed page lookup is an error for that record. Only a 404, an empty search result, or a trashed or archived page counts as "no existing page", so an outage never creates duplicates.
 
 ### Create vs. update vs. skip
@@ -230,8 +236,8 @@ The `Publish Record to Confluence` subflow has one step, the **Publish Record** 
 
 **Match strategies:**
 
-- `by_title_in_space` — queries `GET /spaces/{spaceId}/pages?title=...&status=current`. Resilient if the Page Link table is wiped, but does one API call per record and will collide with same-titled pages created by hand.
-- `by_stored_page_id` — reads the **Page Link** record for `(source_table, source_id, publishing_definition)` and verifies the page still exists. Faster and title-change safe, but a deleted Page Link means a duplicate page gets created.
+- `by_title_in_space` — queries `GET /spaces/{spaceId}/pages?title=...&status=current`. It only updates a page this definition already published for the same record. Any other page is an error, unless no record is linked to it and **Take Over Existing Pages** is selected.
+- `by_stored_page_id` (default) — reads the **Page Link** record for `(source_table, source_id, publishing_definition)` and verifies the page still exists. Titles can change safely. If the Page Link is deleted, the app tries to create a new page, which Confluence refuses when the title is still in use.
 
 ### Space ID resolution
 
@@ -329,14 +335,16 @@ The central configuration record.
 | `name`                     | String                        | 100  | ✅        |                     | Display value                             |
 | `connection_config`        | Reference → Connection Config |      | ✅        |                     |                                           |
 | `source_table`             | Table Name                    | 80   |           |                     | Table to publish from                     |
-| `condition`                | Conditions                    | 4000 |           |                     | Encoded query — **bulk path only**        |
+| `condition`                | Conditions                    | 4000 | ✅        |                     | Encoded query — **bulk path only**        |
 | `target_space_key`         | String                        | 40   | ✅        |                     | Overrides config default                  |
 | `parent_page_id`           | String                        | 40   |           |                     | Nests new pages; also a space-ID fallback |
 | `template_page_id`         | String                        | 40   |           |                     | Presence switches on Template mode        |
 | `title_template`           | String                        | 200  | ✅        |                     | Supports `${field}`                       |
 | `version_message_template` | String                        | 200  |           |                     | Supports `${field}`                       |
 | `mode`                     | Choice                        | 40   |           | `upsert`            | `create` / `update` / `upsert`            |
-| `match_strategy`           | Choice                        | 40   |           | `by_title_in_space` | `by_title_in_space` / `by_stored_page_id` |
+| `match_strategy`           | Choice                        | 40   |           | `by_stored_page_id` | `by_stored_page_id` / `by_title_in_space` |
+| `max_records`              | Integer                       |      |           | `100`               | Limit for the button                      |
+| `take_over_pages`          | True/False                    |      |           | `false`             | Allows replacing unlinked pages by title  |
 | `active`                   | Boolean                       |      |           | `true`              | Inactive definitions cannot be published  |
 
 **Related lists:** Content Blocks, Publish Runs, Page Links.
@@ -377,14 +385,16 @@ The uniqueness key is the triple `(source_table, source_id, publishing_definitio
 
 ### `x_2356682_conflu_0_publish_run` — Publish Run
 
-Append-only audit log. One row per attempt, success or failure.
+Audit log and work queue. One row per publish of a record; retries update the same row.
 
 | Field                        | Type               | Len     | Notes                                          |
 | ---------------------------- | ------------------ | ------- | ---------------------------------------------- |
 | `publishing_definition`      | Reference          |         |                                                |
 | `source_table` / `source_id` | String             | 80 / 32 |                                                |
 | `operation`                  | Choice             | 40      | `create` / `update`; blank if skipped or failed before a page was sent |
-| `status`                     | Choice (mandatory) | 40      | `success` / `error` / `skipped` / `retried`    |
+| `status`                     | Choice (mandatory) | 40      | `queued` / `in_progress` / `success` / `error` / `skipped` (`retried` is unused) |
+| `retry_count`                | Integer            |         | Times the run was put back in the queue        |
+| `next_attempt`               | Date/Time          |         | Earliest time of the next retry                |
 | `http_status`                | Integer            |         | Blank when no page request was answered        |
 | `page_id`                    | String             | 40      |                                                |
 | `page_url`                   | URL                | 1024    | `_links.base` + `_links.webui`                 |
@@ -404,7 +414,10 @@ Append-only audit log. One row per attempt, success or failure.
 
 | Method                                  | Purpose                                                                                                                                                |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `publish(definitionSysId, [customAdf])` | Bulk entry point. Validates config, resolves the space, picks a strategy, loops records, reports counts via `gs.addInfoMessage` / `gs.addErrorMessage` |
+| `publish(definitionSysId, [customAdf])` | Bulk entry point. Checks the definition and queues a Publish Run per record. With custom ADF it publishes immediately |
+| `countRecords(definitionSysId)` | Number of records `publish()` would publish; throws if it would refuse |
+| `processQueue(definitionSysId)` | Publishes a batch of queued runs. Called by the script action |
+| `resumeQueue()` | Restarts due runs and closes interrupted ones. Called by the scheduled job |
 | `publishRecord(definitionSysId, sourceTable, sourceSysId)` | Publishes one record and returns `{ status, page_id, page_url, error_message }`. Never throws |
 
 **Internal (also called directly by the Flow Actions):**
@@ -413,7 +426,7 @@ Append-only audit log. One row per attempt, success or failure.
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `_getDefinition(sysId)`                            | Returns a plain object of definition fields                                                      |
 | `_getConnectionConfig(sysId)`                      | Returns `{ name, site_url, default_space_key, cloud_id }`; throws if incomplete                                      |
-| `_getSourceRecords(definition)`                    | Queries the source table with the definition condition                                           |
+| `_getSourceIds(definition)`                        | IDs of the records matching the condition. Throws if it is empty, invalid or over Max Records    |
 | `_determineContentStrategy(definition, customAdf)` | `template` / `content_blocks` / `custom_adf`                                                     |
 | `_buildAdfBody(...)`                               | Dispatches to `ContentBuilder` per strategy                                                      |
 | `_determineOperation(...)`                         | `create` / `update` / `skip` + existing page ID and version                                      |
@@ -422,12 +435,16 @@ Append-only audit log. One row per attempt, success or failure.
 | `_getPageDetails(cloudId, pageId)`                 | Fetch a page (used to verify a stored ID)                                                        |
 | `_fetchTemplateBody(cloudId, templatePageId)`      | Fetch + parse `body.atlas_doc_format.value`                                                      |
 | `_createPage(...)` / `_updatePage(...)`            | `POST` / `PUT` against v2 pages                                                                  |
-| `_makeRequest(method, cloudId, path, body)`        | `RESTMessageV2` wrapper. Returns `{ statusCode, body }`; throws only if there is no access token |
-| `_getAccessToken(cloudId)`                         | Manual `client_credentials` token request with `audience=api.atlassian.com`; cached per instance |
+| `_makeRequest(method, cloudId, path, body)`        | Sends a request, replacing a rejected token once. Throws if there is no token or Confluence is busy |
+| `_getAccessToken(cloudId)`                         | Manual `client_credentials` token request with `audience=api.atlassian.com`; cached until rejected |
 | `_upsertPageLink(...)` / `_logPublishRun(...)`     | Tracking writes                                                                                  |
 | `_resolveTemplate(template, sourceGr)`             | `${field}` substitution, display value preferred                                                 |
 
 **Error handling:** the internal methods throw an `Error` with a readable message. `publish()` and `publishRecord()` catch it and save it as a Publish Run, and one bad record doesn't stop a bulk run.
+
+### `ConfluencePublisherAjax`
+
+Tells the button how many records would be published. Requires the user role.
 
 ### `ContentBuilder`
 
@@ -495,7 +512,7 @@ Work in progress. Uses a custom **trigger template** (`Problem Reviews`) that pr
 
 | Artifact                                                                 | Table                 | Behaviour                                                                                                                   |
 | ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **UI Action** `Publish to Confluence`                                    | Publishing Definition | Form button, order 100, condition `current.active == true`. Server-side; calls `publish()` and redirects back to the record |
+| **UI Action** `Publish to Confluence` | Publishing Definition | Form button on saved, active definitions; needs the user role. Shows the record count and asks for confirmation, then calls `publish()` |
 | **Client Script** `Pre-populate Target Space Key from Connection Config` | Publishing Definition | `onChange` on `connection_config` — copies `default_space_key` into `target_space_key` and shows an info message            |
 | **UI Policy** `Show table fields`                                        | Content Block         | `type=table` → shows `source_table`, `condition`, `columns`, `column_labels`, `max_rows`, `condition`                    |
 | **UI Policy** `Show code fields`                                         | Content Block         | `type=code` → shows `code_source_field`, `code_language`                                                                    |
@@ -518,6 +535,8 @@ All four UI policies have `reverse_if_false = true`, so fields hide again when t
 | 600   | Page Links             | List       |
 | 700   | _Configuration_        | Separator  |
 | 800   | Connection Config      | List       |
+
+The menu needs the user role. **Create New Definition** and **Configuration** need the admin role.
 
 ---
 
@@ -566,7 +585,8 @@ Start with the **Publish Runs** list: failures are saved there with a readable m
 | `The OAuth credentials "X" need a Client ID…`            | The Application Registry record chosen on the Connection Config is incomplete |
 | `Atlassian refused the OAuth credentials`                | Client ID/secret mismatch, or the app hasn't been authorized against your Confluence site                                                                                                               |
 | Publish returns HTTP 400                                 | Usually malformed ADF. Inspect `request_payload` on the Publish Run, and validate the ADF against the [Atlassian ADF viewer](https://developer.atlassian.com/cloud/jira/platform/apis/document/viewer/) |
-| Duplicate pages appearing                                | Using `by_stored_page_id` after Page Link records were deleted. Switch to `by_title_in_space` or repair the links                                                                                       |
+| `A page titled "X" already exists...` | The definition matches by title and the app didn't publish that page. Change the title, or select **Take Over Existing Pages** |
+| Runs stay `queued` | Confluence is busy (see **Next Attempt**), or the scheduled job `Confluence Publisher: resume queued runs` is inactive |
 | Update returns HTTP 409                                  | Version conflict — the page changed in Confluence between the version read and the write                                                                                                                |
 | Nothing publishes, no errors                             | Definition inactive, condition matches nothing, or every record resolved to `skip` under the current Mode                                                                                               |
 | `[Block: name]` shows up on the page                     | A complex block was referenced inside a text run in a template. Put the placeholder in its own paragraph so it expands as a block                                                                       |
@@ -583,12 +603,12 @@ Documented so they're deliberate choices rather than surprises.
 2. _(Resolved)_ Table and list blocks now filter by `condition`.
 3. **Block type `script` has no implementation.** The choice, the field, and the UI policy exist; `_buildBlockNodes` has no case, so the block silently renders nothing.
 4. **The connection alias is unused.** Nothing reads `sys_alias` `x_2356682_conflu_0.Confluence`.
-5. **`_getSourceRecords` re-queries per record.** It runs the query, then does a fresh `GlideRecord.get()` for each result to get a detached copy. Correct, but O(2n) queries on large result sets.
-6. **`by_title_in_space` costs one API call per record.** On a bulk run over hundreds of records this is the dominant cost. `by_stored_page_id` avoids the lookup when a Page Link already exists.
-7. **No retry logic.** The `retried` status choice exists on Publish Run but nothing sets it.
+5. _(Resolved)_ Source records are read once, when they are published.
+6. _(Resolved)_ `by_stored_page_id` is the default. Both strategies read the page once per record.
+7. _(Resolved)_ 429 and 503 replies are retried. The `retried` status choice is still unused.
 
-8. **`by_title_in_space` can overwrite pages the app did not create.** It updates any page in the space with a matching title. Until this is restricted, use a dedicated space or `by_stored_page_id`.
-9. **Bulk publishing has no record limit or confirmation.** An empty condition publishes every record in the source table.
+8. _(Resolved)_ Pages the app did not publish are not overwritten unless the definition allows it.
+9. _(Resolved)_ Bulk publishing needs a condition, has a record limit and asks for confirmation.
 
 **Artifacts to remove**
 
@@ -600,7 +620,7 @@ Documented so they're deliberate choices rather than surprises.
 
 13. _(Resolved)_ Credentials are no longer part of the app. Earlier commits in this public repository contain an old Client ID and encrypted secret, which were rotated on 2026-12-30.
 14. _(Resolved)_ The hardcoded scope sys_id lookups were removed.
-15. **All five tables are `public` access with no ACLs in the app.** Publish Runs store request payloads and error bodies; Connection Config stores the Cloud ID. Add scoped ACLs before this reaches a production instance.
+15. _(Resolved)_ All five tables, the menu and the button are protected by the app's two roles.
 
 ---
 
@@ -614,7 +634,7 @@ This is a **ServiceNow SDK project** created from the SDK's AIUX template. Table
 ├── aiux.json              # AIUX app settings and access rules
 ├── package.json           # commands and dependencies
 ├── src/
-│   ├── fluent/            # tables, script includes, publish button, subflow and its action
+│   ├── fluent/            # tables, scripts, roles, access rules, queue, publish button, subflow
 │   ├── plugin-xmls/       # everything else: forms, lists, menu, policies, older flow actions
 │   └── lux/               # AIUX interface (placeholder home page, admins only)
 ├── test/                  # script include tests (run locally with fake ServiceNow and Confluence)

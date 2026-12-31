@@ -34,33 +34,63 @@ ConfluencePublisher.prototype = {
      * @param {object} [customAdf] - optional ADF document object for custom mode
      */
     publish: function (definitionSysId, customAdf) {
-        var context
+        if (customAdf) {
+            this._publishCustomAdf(definitionSysId, customAdf)
+            return
+        }
+        var result = this.startPublish(definitionSysId)
+        if (result.error) {
+            gs.addErrorMessage(result.error)
+        } else if (result.count === 0) {
+            gs.addInfoMessage('No records that you can see match the condition. Nothing to publish.')
+        } else {
+            gs.addInfoMessage('Publishing ' + result.count + ' record(s) in the background. Results appear under Publish Runs.')
+        }
+    },
+
+    /**
+     * Queue every record that matches a definition's condition.
+     * A problem that stops publishing is returned, and saved as an error Publish Run.
+     * @returns {object} { count, error }
+     */
+    startPublish: function (definitionSysId) {
         var definition
         var sourceIds
         try {
             definition = this._getDefinition(definitionSysId)
             this._getConnectionConfig(definition.connection_config)
             sourceIds = this._getSourceIds(definition)
-            if (customAdf) {
-                context = this._prepare(definitionSysId, customAdf)
-            }
         } catch (e) {
-            gs.addErrorMessage(this._finishRun(definitionSysId, '', '', this._failure(e)).error_message)
+            return { count: 0, error: this._finishRun(definitionSysId, '', '', this._failure(e)).error_message }
+        }
+        if (sourceIds.length > 0) {
+            this._queueRecords(definition, sourceIds)
+        }
+        return { count: sourceIds.length, error: '' }
+    },
+
+    _publishCustomAdf: function (definitionSysId, customAdf) {
+        var context
+        var sourceIds
+        try {
+            var definition = this._getDefinition(definitionSysId)
+            this._getConnectionConfig(definition.connection_config)
+            sourceIds = this._getSourceIds(definition)
+            context = this._prepare(definitionSysId, customAdf)
+        } catch (e) {
+            var failure = this._failure(e)
+            failure.custom_content = true
+            gs.addErrorMessage(this._finishRun(definitionSysId, '', '', failure).error_message)
             return
         }
-
         if (sourceIds.length === 0) {
             gs.addInfoMessage('No records that you can see match the condition. Nothing to publish.')
-            return
-        }
-        if (!customAdf) {
-            this._queueRecords(definition, sourceIds)
             return
         }
 
         var counts = { success: 0, skipped: 0, error: 0 }
         for (var i = 0; i < sourceIds.length; i++) {
-            counts[this._publishRecord(context, definition.source_table, sourceIds[i]).status]++
+            counts[this._publishRecord(context, context.definition.source_table, sourceIds[i]).status]++
         }
         if (counts.success > 0) {
             gs.addInfoMessage('Successfully published ' + counts.success + ' page(s) to Confluence.')
@@ -71,6 +101,128 @@ ConfluencePublisher.prototype = {
         if (counts.error > 0) {
             gs.addErrorMessage(counts.error + ' page(s) failed to publish. Check Publish Runs for details.')
         }
+    },
+
+    /**
+     * Put failed runs back in the queue.
+     * @param {Array} runIds
+     * @returns {object} { queued: number, refused: [{ id, reason }] }
+     */
+    retryRuns: function (runIds) {
+        var result = { queued: 0, refused: [] }
+        var definitionIds = {}
+        for (var i = 0; i < runIds.length; i++) {
+            var gr = new GlideRecord('x_2356682_conflu_0_publish_run')
+            var reason = gr.get(runIds[i]) ? this._retryProblem(gr) : 'The run was not found.'
+            if (reason) {
+                result.refused.push({ id: runIds[i], reason: reason })
+                continue
+            }
+            gr.setValue('status', 'queued')
+            gr.setValue('retry_count', 0)
+            gr.setValue('next_attempt', '')
+            gr.setValue('error_message', '')
+            gr.update()
+            definitionIds[gr.getValue('publishing_definition')] = true
+            result.queued++
+        }
+        for (var definitionSysId in definitionIds) {
+            gs.eventQueue(this.QUEUE_EVENT, null, definitionSysId, '')
+        }
+        return result
+    },
+
+    /**
+     * @returns {string} why a run cannot be retried, or an empty string
+     */
+    _retryProblem: function (runGr) {
+        if (runGr.getValue('status') !== 'error') {
+            return 'Only failed runs can be retried.'
+        }
+        if (runGr.getValue('custom_content') === '1' || runGr.getValue('custom_content') === 'true') {
+            return 'The page content came from a script and was not stored.'
+        }
+        if (!runGr.getValue('source_id')) {
+            return 'Publishing stopped before it reached a record. Publish the definition again.'
+        }
+        try {
+            this._getDefinition(runGr.getValue('publishing_definition'))
+        } catch (e) {
+            return e.message
+        }
+        var waitingGr = new GlideRecord('x_2356682_conflu_0_publish_run')
+        waitingGr.addQuery('publishing_definition', runGr.getValue('publishing_definition'))
+        waitingGr.addQuery('source_id', runGr.getValue('source_id'))
+        waitingGr.addQuery('status', 'queued')
+        waitingGr.setLimit(1)
+        waitingGr.query()
+        return waitingGr.next() ? 'This record is already waiting to be published.' : ''
+    },
+
+    /**
+     * Publish one matching record right away, even if the definition is not active yet.
+     * The caller must check that the user may change the definition.
+     * @returns {object} see publishRecord()
+     */
+    testPublish: function (definitionSysId, sourceSysId) {
+        var sourceTable = ''
+        try {
+            var definition = this._getDefinition(definitionSysId, true)
+            sourceTable = definition.source_table
+            var gr = this._getSourceQuery(definition)
+            gr.addQuery('sys_id', sourceSysId)
+            gr.query()
+            if (!gr.next() || !gr.canRead()) {
+                throw new Error('Choose a record that matches the condition and that you can read.')
+            }
+            var context = this._prepare(definitionSysId, null, true)
+            context.noRetry = true
+            return this._publishRecord(context, sourceTable, sourceSysId)
+        } catch (e) {
+            var failure = this._failure(e)
+            failure.retryAfter = null
+            return this._finishRun(definitionSysId, sourceTable, sourceSysId, failure)
+        }
+    },
+
+    /**
+     * Check that a Connection Config can sign in and reach its default space.
+     * @returns {object} { ok, message }
+     */
+    testConnection: function (connectionConfigSysId) {
+        try {
+            var config = this._getConnectionConfig(connectionConfigSysId)
+            var spaces = this._getJson(config.cloud_id, '/api/v2/spaces?limit=1', 'read spaces')
+            if (!spaces) {
+                throw new Error('Confluence has no site with Cloud ID "' + config.cloud_id + '".')
+            }
+            if (config.default_space_key) {
+                this._getSpaceId(config.cloud_id, config.default_space_key)
+                return { ok: true, message: 'Connected. Space "' + config.default_space_key + '" was found.' }
+            }
+            return { ok: true, message: 'Connected.' }
+        } catch (e) {
+            return { ok: false, message: this._failure(e).error_message }
+        }
+    },
+
+    /**
+     * Spaces the connection's credentials can see, up to 1000. Throws if they cannot be read.
+     * @returns {Array} [{ key, name }]
+     */
+    listSpaces: function (connectionConfigSysId) {
+        var config = this._getConnectionConfig(connectionConfigSysId)
+        var spaces = []
+        var path = '/api/v2/spaces?limit=250'
+        for (var i = 0; path && i < 4; i++) {
+            var body = this._getJson(config.cloud_id, path, 'read spaces') || {}
+            var results = body.results || []
+            for (var r = 0; r < results.length; r++) {
+                spaces.push({ key: results[r].key, name: results[r].name })
+            }
+            path = body._links && body._links.next ? body._links.next.replace(/^\/wiki/, '') : ''
+        }
+        return spaces
     },
 
     /**
@@ -102,7 +254,6 @@ ConfluencePublisher.prototype = {
             }
         }
         gs.eventQueue(this.QUEUE_EVENT, null, definition.sys_id, '')
-        gs.addInfoMessage('Publishing ' + sourceIds.length + ' record(s) in the background. Results appear under Publish Runs.')
     },
 
     /**
@@ -230,8 +381,8 @@ ConfluencePublisher.prototype = {
      * Load everything that is shared by all records of a definition.
      * Throws an Error with a user-readable message if publishing cannot start.
      */
-    _prepare: function (definitionSysId, customAdf) {
-        var definition = this._getDefinition(definitionSysId)
+    _prepare: function (definitionSysId, customAdf, allowInactive) {
+        var definition = this._getDefinition(definitionSysId, allowInactive)
         var config = this._getConnectionConfig(definition.connection_config)
 
         var spaceKey = definition.target_space_key || config.default_space_key
@@ -312,11 +463,12 @@ ConfluencePublisher.prototype = {
             outcome = this._sendPage(context, sourceGr)
         } catch (e) {
             outcome = this._failure(e)
-            if (context.customAdf) {
+            if (context.customAdf || context.noRetry) {
                 // Custom ADF is not stored, so it cannot be retried later
                 outcome.retryAfter = null
             }
         }
+        outcome.custom_content = Boolean(context.customAdf)
         return this._finishRun(context.definition.sys_id, sourceTable, sourceSysId, outcome, runGr)
     },
 
@@ -385,6 +537,7 @@ ConfluencePublisher.prototype = {
             publishing_definition: definitionSysId,
             source_table: sourceTable,
             source_id: sourceSysId,
+            custom_content: outcome.custom_content,
             status: status,
             operation: outcome.operation,
             http_status: outcome.http_status,
@@ -702,14 +855,14 @@ ConfluencePublisher.prototype = {
     },
 
     /**
-     * Load an active publishing definition. Throws if it is missing or inactive.
+     * Load a publishing definition. Throws if it is missing, or if it is inactive and that is not allowed.
      */
-    _getDefinition: function (definitionSysId) {
+    _getDefinition: function (definitionSysId, allowInactive) {
         var gr = new GlideRecord('x_2356682_conflu_0_publishing_definition')
         if (!gr.get(definitionSysId)) {
             throw new Error('Publishing definition not found.')
         }
-        if (gr.getValue('active') !== '1' && gr.getValue('active') !== 'true') {
+        if (!allowInactive && gr.getValue('active') !== '1' && gr.getValue('active') !== 'true') {
             throw new Error('Publishing definition "' + gr.getValue('name') + '" is not active.')
         }
         return {
@@ -765,6 +918,24 @@ ConfluencePublisher.prototype = {
      * by a query business rule are left out, but access rules (ACLs) are not checked. Throws rather than publish more than intended.
      */
     _getSourceIds: function (definition) {
+        var gr = this._getSourceQuery(definition)
+        gr.setLimit(definition.max_records + 1)
+        gr.query()
+
+        var ids = []
+        while (gr.next()) {
+            ids.push(gr.getUniqueValue())
+        }
+        if (ids.length > definition.max_records) {
+            throw new Error('The Condition matches more than ' + definition.max_records + ' records. Narrow it, or raise Max Records on the Publishing Definition.')
+        }
+        return ids
+    },
+
+    /**
+     * A query for the records matching a definition's condition, not started yet.
+     */
+    _getSourceQuery: function (definition) {
         var gr = new GlideRecord(definition.source_table)
         if (!definition.source_table || !gr.isValid()) {
             throw new Error('The Publishing Definition has no valid Source Table.')
@@ -777,17 +948,7 @@ ConfluencePublisher.prototype = {
             throw new Error('The Condition on the Publishing Definition is not valid for its Source Table.')
         }
         gr.addEncodedQuery(definition.condition)
-        gr.setLimit(definition.max_records + 1)
-        gr.query()
-
-        var ids = []
-        while (gr.next()) {
-            ids.push(gr.getUniqueValue())
-        }
-        if (ids.length > definition.max_records) {
-            throw new Error('The Condition matches more than ' + definition.max_records + ' records. Narrow it, or raise Max Records on the Publishing Definition.')
-        }
-        return ids
+        return gr
     },
 
     _upsertPageLink: function (sourceTable, sourceSysId, pageId, definitionSysId, version) {

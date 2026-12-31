@@ -1,4 +1,4 @@
-import { ChoiceColumn, DateTimeColumn, IntegerColumn, ReferenceColumn, StringColumn, Table, UrlColumn } from '@servicenow/sdk/core'
+import { BooleanColumn, ChoiceColumn, DateTimeColumn, IntegerColumn, ReferenceColumn, StringColumn, Table, UrlColumn } from '@servicenow/sdk/core'
 
 export const x_2356682_conflu_0_publish_run = Table({
     index: [
@@ -102,6 +102,24 @@ export const x_2356682_conflu_0_publish_run = Table({
                 },
             ],
             maxLength: 1024,
+        }),
+        custom_content: BooleanColumn({
+            default: false,
+            label: [
+                {
+                    label: 'Custom Content',
+                    hint: 'The page content came from a script. It is not stored, so this run cannot be retried',
+                },
+            ],
+        }),
+        definition_name: StringColumn({
+            label: [
+                {
+                    label: 'Deleted Definition',
+                    hint: 'Name of the Publishing Definition, saved when the definition is deleted',
+                },
+            ],
+            maxLength: 100,
         }),
         retry_count: IntegerColumn({
             label: [

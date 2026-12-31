@@ -15,123 +15,39 @@
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>source_table</element>
+            <element>use_formatting</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>fffc8699dc0a06af86bfd4749ddccc04</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>heading_level</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>cfbea4e64515e8537c9c81266af30cd5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>layout_type</element>
             <position>3</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>6a8aa3f888276b4e35219c4a20db6850</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>condition</element>
-            <position>4</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>4d9d6816ed6639ae1236fb4072c04b4c</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>columns</element>
-            <position>5</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>d2aaae939a168b49e381e29dc374679c</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>column_labels</element>
-            <position>6</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>e02a717a46fe0a455f7b4ab99638eebd</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>max_rows</element>
-            <position>7</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>11cbdf8aad343f935bec95f44c05dbfe</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>.begin_split</element>
-            <position>8</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>587100e958e9e5aaa406d6b5f0eb2fa0</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type>.begin_split</type>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>code_language</element>
-            <position>9</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>4048b28edc02d6245e2e57d99bcf05f1</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>.split</element>
-            <position>10</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>172214103393fd1bd42c7861fb818bd4</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
-            <sys_user/>
-            <type>.split</type>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>code_source_field</element>
-            <position>11</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
-            <sys_id>6440e59ea740a1b64ca835476e7ac722</sys_id>
+            <sys_id>ac3a4758af3fcd622f2b7b8020981a86</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
@@ -142,7 +58,7 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>panel_type</element>
-            <position>1</position>
+            <position>4</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
             <sys_id>83ba156c92079f5889d79efcf2fe59ae</sys_id>
@@ -156,10 +72,136 @@
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>status_color</element>
-            <position>2</position>
+            <position>5</position>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-08-17 18:10:07</sys_created_on>
             <sys_id>52252c11a105ff686d7d546485a8d8cd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>source_table</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>6a8aa3f888276b4e35219c4a20db6850</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>condition</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>4d9d6816ed6639ae1236fb4072c04b4c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>columns</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>d2aaae939a168b49e381e29dc374679c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>column_labels</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>e02a717a46fe0a455f7b4ab99638eebd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>max_rows</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>11cbdf8aad343f935bec95f44c05dbfe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>587100e958e9e5aaa406d6b5f0eb2fa0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>code_language</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>4048b28edc02d6245e2e57d99bcf05f1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>172214103393fd1bd42c7861fb818bd4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 18:10:07</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>code_source_field</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 18:10:07</sys_created_on>
+            <sys_id>6440e59ea740a1b64ca835476e7ac722</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Value" display_value="Value" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">9cb3f4381f6e62e65dcbefa1372231cf</sys_ui_section>

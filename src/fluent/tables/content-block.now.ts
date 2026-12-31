@@ -1,4 +1,5 @@
 import {
+    BooleanColumn,
     ChoiceColumn,
     ConditionsColumn,
     FieldListColumn,
@@ -90,11 +91,31 @@ export const x_2356682_conflu_0_content_block = Table({
                     label: 'Table',
                     sequence: 1,
                 },
+                heading: {
+                    label: 'Heading',
+                    sequence: 8,
+                },
+                divider: {
+                    label: 'Divider',
+                    sequence: 9,
+                },
+                numbered_list: {
+                    label: 'Numbered List',
+                    sequence: 10,
+                },
+                expand: {
+                    label: 'Expandable Section',
+                    sequence: 11,
+                },
+                layout: {
+                    label: 'Columns',
+                    sequence: 12,
+                },
             },
             dropdown: 'dropdown_without_none',
             label: [
                 {
-                    hint: 'The Confluence rendering format: table, code, link, label, list, panel, or status',
+                    hint: 'What this block looks like on the Confluence page',
                 },
             ],
             mandatory: true,
@@ -208,10 +229,76 @@ export const x_2356682_conflu_0_content_block = Table({
         static_value: StringColumn({
             label: [
                 {
-                    hint: 'Fixed text for label, link URL, or status badge value',
+                    hint: 'Fixed text, list items (one per line), link ("text|url"), status, or the title of an expandable section',
                 },
             ],
-            maxLength: 1000,
+            maxLength: 4000,
+        }),
+        use_formatting: BooleanColumn({
+            default: false,
+            label: [
+                {
+                    label: 'Use Formatting',
+                    hint: 'Turns **bold**, *italic* and [text](https://address) in the Static Value into formatted text',
+                },
+            ],
+        }),
+        heading_level: IntegerColumn({
+            default: 2,
+            label: [
+                {
+                    label: 'Heading Level',
+                    hint: '1 is the largest heading and 6 the smallest',
+                },
+            ],
+        }),
+        layout_type: ChoiceColumn({
+            default: 'two_equal',
+            dropdown: 'dropdown_without_none',
+            choices: {
+                two_equal: {
+                    label: 'Two equal columns',
+                    sequence: 1,
+                },
+                wide_left: {
+                    label: 'Two columns, wide left',
+                    sequence: 2,
+                },
+                wide_right: {
+                    label: 'Two columns, wide right',
+                    sequence: 3,
+                },
+                three_equal: {
+                    label: 'Three equal columns',
+                    sequence: 4,
+                },
+            },
+            label: [
+                {
+                    label: 'Column Layout',
+                    hint: 'Number and width of the columns in a Columns block',
+                },
+            ],
+            maxLength: 40,
+        }),
+        parent_block: ReferenceColumn({
+            label: [
+                {
+                    label: 'Parent Block',
+                    hint: 'The Columns or Expandable Section block that contains this block. Leave empty to put it directly on the page',
+                },
+            ],
+            maxLength: 32,
+            referenceTable: 'x_2356682_conflu_0_content_block',
+        }),
+        column_index: IntegerColumn({
+            default: 0,
+            label: [
+                {
+                    label: 'Column',
+                    hint: 'Which column of the parent Columns block contains this block. 0 is the first',
+                },
+            ],
         }),
         code_source_field: StringColumn({
             label: [

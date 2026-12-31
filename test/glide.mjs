@@ -57,12 +57,13 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
       this.row = (tables[this.table] || []).find(r => r.sys_id === id) || null;
       return Boolean(this.row);
     }
+    canRead() { return !this.row.secret; }
     getUniqueValue() { return this.row.sys_id; }
     getValue(field) { return raw(this.row[field]); }
     getDisplayValue(field) { return shown(this.row[field]); }
     getElement(field) {
       const v = this.row[field];
-      return v === undefined ? null : {getDisplayValue: () => shown(v), getDecryptedValue: () => v.secret};
+      return v === undefined ? null : {canRead: () => !(this.row.unreadable || []).includes(field), getDisplayValue: () => shown(v), getDecryptedValue: () => v.secret};
     }
     initialize() { this.row = {sys_id: `new${nextId++}`}; }
     setValue(field, value) { this.row[field] = value !== null && typeof value === 'object' ? value.getValue() : String(value); }
@@ -114,7 +115,7 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
     },
     events,
     publisher: () => vm.runInContext('new ConfluencePublisher()', context),
-    builder: () => vm.runInContext('new ContentBuilder()', context),
+    builder: options => new (vm.runInContext('ContentBuilder', context))(options),
     record: (table, id) => { const gr = new GlideRecord(table); gr.get(id); return gr; },
     tables, requests, messages
   };

@@ -2,7 +2,7 @@
     <sys_hub_flow action="INSERT_OR_UPDATE">
         <access>public</access>
         <acls/>
-        <active>true</active>
+        <active>false</active>
         <allow_high_security_roles>false</allow_high_security_roles>
         <annotation/>
         <attributes>timeFromCreateToActivate=35000</attributes>
@@ -54,7 +54,7 @@
     <sys_translated_text action="delete_multiple" query="documentkey=0b53be6e6f9b09265682638007d9aab5"/>
     <sys_variable_value action="delete_multiple" query="document_key=0b53be6e6f9b09265682638007d9aab5"/>
     <sys_flow_record_trigger action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <active>false</active>
         <condition table="incident">priority=1<item display_value="1 - Critical" endquery="false" field="priority" goto="false" newquery="false" operator="=" or="false" value="1"/>
         </condition>
         <name/>

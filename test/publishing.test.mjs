@@ -107,6 +107,23 @@ describe('unchanged behavior', () => {
   });
 });
 
+describe('block settings', () => {
+  const build = blocks => {
+    const env = load(data({blocks}));
+    return plain(env.builder().buildDocument('def1', env.record('incident', 'inc1'))).content;
+  };
+  test('blocks follow Order, then creation; blocks without an order come first', () => {
+    const at = (text, order, sys_created_on) => block({type: 'label', static_value: text, order, sys_created_on});
+    const content = build([at('d', '100', '2'), at('c', '100', '1'), at('b', '20', '3'), at('a', undefined, '4')]);
+    assert.deepEqual(content.map(n => n.content[0].text), ['a', 'b', 'c', 'd']);
+  });
+  test('panel type and status color have their own fields and defaults', () => {
+    const colors = blocks => build(blocks).map(n => n.attrs?.panelType ?? n.content[0].attrs.color);
+    assert.deepEqual(colors([block({type: 'panel', static_value: 'x', panel_type: 'error'}), block({type: 'status', static_value: 'x', status_color: 'red'})]), ['error', 'red']);
+    assert.deepEqual(colors([block({type: 'panel', static_value: 'x', code_language: 'python'}), block({type: 'status', static_value: 'x', code_language: 'sql'})]), ['info', 'neutral']);
+  });
+});
+
 describe('fix 1: block filters', () => {
   for (const type of ['table', 'bullet_list']) {
     test(`${type} block only includes rows matching its condition`, () => {

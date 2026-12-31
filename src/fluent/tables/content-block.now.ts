@@ -4,7 +4,6 @@ import {
     FieldListColumn,
     IntegerColumn,
     ReferenceColumn,
-    ScriptColumn,
     StringColumn,
     Table,
     TableNameColumn,
@@ -22,14 +21,6 @@ export const x_2356682_conflu_0_content_block = Table({
     label: 'Content Block',
     name: 'x_2356682_conflu_0_content_block',
     schema: {
-        script: ScriptColumn({
-            label: [
-                {
-                    hint: 'Server-side script for generating dynamic content programmatically',
-                },
-            ],
-            maxLength: 8000,
-        }),
         columns: FieldListColumn({
             dependent: 'source_table',
             label: [
@@ -74,9 +65,6 @@ export const x_2356682_conflu_0_content_block = Table({
                 label: {
                     label: 'Label',
                     sequence: 4,
-                },
-                script: {
-                    label: 'Script',
                 },
                 link: {
                     label: 'Link',
@@ -137,6 +125,85 @@ export const x_2356682_conflu_0_content_block = Table({
             ],
             mandatory: true,
             maxLength: 100,
+        }),
+        order: IntegerColumn({
+            default: 100,
+            label: [
+                {
+                    label: 'Order',
+                    hint: 'Blocks appear on the page from the lowest number to the highest',
+                },
+            ],
+        }),
+        panel_type: ChoiceColumn({
+            default: 'info',
+            dropdown: 'dropdown_without_none',
+            choices: {
+                info: {
+                    label: 'Info',
+                    sequence: 1,
+                },
+                note: {
+                    label: 'Note',
+                    sequence: 2,
+                },
+                success: {
+                    label: 'Success',
+                    sequence: 3,
+                },
+                warning: {
+                    label: 'Warning',
+                    sequence: 4,
+                },
+                error: {
+                    label: 'Error',
+                    sequence: 5,
+                },
+            },
+            label: [
+                {
+                    label: 'Panel Type',
+                    hint: 'Color and icon of a panel block',
+                },
+            ],
+            maxLength: 40,
+        }),
+        status_color: ChoiceColumn({
+            default: 'neutral',
+            dropdown: 'dropdown_without_none',
+            choices: {
+                neutral: {
+                    label: 'Neutral',
+                    sequence: 1,
+                },
+                blue: {
+                    label: 'Blue',
+                    sequence: 2,
+                },
+                green: {
+                    label: 'Green',
+                    sequence: 3,
+                },
+                yellow: {
+                    label: 'Yellow',
+                    sequence: 4,
+                },
+                red: {
+                    label: 'Red',
+                    sequence: 5,
+                },
+                purple: {
+                    label: 'Purple',
+                    sequence: 6,
+                },
+            },
+            label: [
+                {
+                    label: 'Status Color',
+                    hint: 'Color of a status block',
+                },
+            ],
+            maxLength: 40,
         }),
         static_value: StringColumn({
             label: [

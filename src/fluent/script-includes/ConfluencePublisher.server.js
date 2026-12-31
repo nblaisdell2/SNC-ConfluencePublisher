@@ -669,7 +669,7 @@ ConfluencePublisher.prototype = {
         }
 
         var entityGr = new GlideRecord('oauth_entity')
-        if (!entityGr.get(this._getOAuthEntityId(cloudId))) {
+        if (!entityGr.get(this._oauthEntityIds[cloudId])) {
             throw new Error('The OAuth credentials record chosen on the Connection Config was not found.')
         }
         var clientId = entityGr.getValue('client_id')
@@ -699,25 +699,6 @@ ConfluencePublisher.prototype = {
         }
         this._accessTokens[cloudId] = token
         return token
-    },
-
-    /**
-     * The OAuth record for a site. Flow actions that call Confluence directly have not loaded a
-     * Connection Config, so fall back to finding one by cloud ID.
-     */
-    _getOAuthEntityId: function (cloudId) {
-        if (!this._oauthEntityIds[cloudId]) {
-            var gr = new GlideRecord('x_2356682_conflu_0_connection_config')
-            gr.addQuery('cloud_id', cloudId)
-            gr.addNotNullQuery('oauth_entity')
-            gr.setLimit(1)
-            gr.query()
-            if (!gr.next()) {
-                throw new Error('No Connection Config with OAuth Credentials was found for this Confluence site.')
-            }
-            this._oauthEntityIds[cloudId] = gr.getValue('oauth_entity')
-        }
-        return this._oauthEntityIds[cloudId]
     },
 
     /**
@@ -830,25 +811,6 @@ ConfluencePublisher.prototype = {
             gr.setValue('last_version', version)
             gr.insert()
         }
-    },
-
-    /**
-     * Used by the Publish Page to Confluence flow action.
-     */
-    _logPublishRun: function (definitionSysId, sourceGr, operation, status, httpStatus, pageId, pageUrl, version, errorMessage, requestPayload) {
-        this._savePublishRun({
-            publishing_definition: definitionSysId,
-            source_table: sourceGr.getTableName(),
-            source_id: sourceGr.getUniqueValue(),
-            operation: operation,
-            status: status,
-            http_status: httpStatus,
-            page_id: pageId,
-            page_url: pageUrl,
-            version: version,
-            error_message: errorMessage,
-            request_payload: requestPayload
-        })
     },
 
     /**

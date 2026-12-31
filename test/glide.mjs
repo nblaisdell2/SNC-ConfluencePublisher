@@ -26,6 +26,7 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
       this.table = table;
       this.filters = [];
       this.max = Infinity;
+      this.sorts = [];
       this.row = null;
     }
     getTableName() { return this.table; }
@@ -40,10 +41,13 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
     }
     // Terms are field=value; anything else counts as invalid.
     isEncodedQueryValid(query) { return query.replaceAll('^^', '').split('^').filter(Boolean).every(t => /^[\w.]+=/.test(t)); }
-    orderBy() {}
+    // Like the database, empty values sort first
+    orderBy(field) { this.sorts.push(field); }
     setLimit(n) { this.max = n; }
     query() {
-      this.found = (tables[this.table] || []).filter(r => this.filters.every(f => f(r))).slice(0, this.max);
+      this.found = (tables[this.table] || []).filter(r => this.filters.every(f => f(r)))
+        .sort((a, b) => this.sorts.reduce((n, s) => n || String(raw(a[s]) ?? '').localeCompare(String(raw(b[s]) ?? ''), 'en', {numeric: true}), 0))
+        .slice(0, this.max);
     }
     next() {
       this.row = this.found.shift() || null;

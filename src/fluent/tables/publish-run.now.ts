@@ -125,10 +125,6 @@ export const x_2356682_conflu_0_publish_run = Table({
                     label: 'Success',
                     sequence: 1,
                 },
-                retried: {
-                    label: 'Retried',
-                    sequence: 4,
-                },
                 skipped: {
                     label: 'Skipped',
                     sequence: 3,

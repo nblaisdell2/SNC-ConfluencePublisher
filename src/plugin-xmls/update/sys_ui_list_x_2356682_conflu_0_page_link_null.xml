@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_2356682_conflu_0_page_link" version="2" view="">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>confluence_page_id</element>
+            <list_id display_value="x_2356682_conflu_0_page_link" element="NULL" name="x_2356682_conflu_0_page_link" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">8be3ca88216b0f423c3196892dda223e</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_id>3c0afdefe9042791e8c637a90892c3c3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>last_published</element>
+            <list_id display_value="x_2356682_conflu_0_page_link" element="NULL" name="x_2356682_conflu_0_page_link" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">8be3ca88216b0f423c3196892dda223e</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_id>dfb0f131f9cb7397e62f1659dd8fd9d7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>last_version</element>
+            <list_id display_value="x_2356682_conflu_0_page_link" element="NULL" name="x_2356682_conflu_0_page_link" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">8be3ca88216b0f423c3196892dda223e</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_id>9da96a401fc1a74175f461ad2932e380</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>publishing_definition</element>
+            <list_id display_value="x_2356682_conflu_0_page_link" element="NULL" name="x_2356682_conflu_0_page_link" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">8be3ca88216b0f423c3196892dda223e</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_id>9485fc93f1f31f56dcc1cef40bf41f32</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>source_id</element>
+            <list_id display_value="x_2356682_conflu_0_page_link" element="NULL" name="x_2356682_conflu_0_page_link" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">8be3ca88216b0f423c3196892dda223e</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_id>77c0b05acca61261b802423fa1d34aa3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>source_table</element>
+            <list_id display_value="x_2356682_conflu_0_page_link" element="NULL" name="x_2356682_conflu_0_page_link" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">8be3ca88216b0f423c3196892dda223e</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_id>20601b1d37f8a4448cf227d8d91c63bb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_2356682_conflu_0_page_link</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 17:44:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>8be3ca88216b0f423c3196892dda223e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2356682_conflu_0_page_link</sys_name>
+            <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+            <sys_update_name>sys_ui_list_x_2356682_conflu_0_page_link_null</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 17:44:57</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

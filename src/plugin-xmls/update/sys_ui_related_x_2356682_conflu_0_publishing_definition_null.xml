@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_related sys_domain="global" table="x_2356682_conflu_0_publishing_definition" version="2" view="">
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <group_by_field/>
+            <list_id display_value="Publishing Definition - Default view" name="x_2356682_conflu_0_publishing_definition" related_list="NULL" sys_domain="global" view="Default view">c272b0074d04b45b97763bae58970975</list_id>
+            <order_by/>
+            <position>0</position>
+            <related_list>x_2356682_conflu_0_content_block.publishing_definition</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:41:10</sys_created_on>
+            <sys_id>6f1d7a4608b42d62bed6339b27feeaa0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:41:10</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <group_by_field/>
+            <list_id display_value="Publishing Definition - Default view" name="x_2356682_conflu_0_publishing_definition" related_list="NULL" sys_domain="global" view="Default view">c272b0074d04b45b97763bae58970975</list_id>
+            <order_by/>
+            <position>1</position>
+            <related_list>x_2356682_conflu_0_publish_run.publishing_definition</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:41:10</sys_created_on>
+            <sys_id>a4210223d3bcdf4a39266340f9bd3b48</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:41:10</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <group_by_field/>
+            <list_id display_value="Publishing Definition - Default view" name="x_2356682_conflu_0_publishing_definition" related_list="NULL" sys_domain="global" view="Default view">c272b0074d04b45b97763bae58970975</list_id>
+            <order_by/>
+            <position>2</position>
+            <related_list>x_2356682_conflu_0_page_link.publishing_definition</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:41:10</sys_created_on>
+            <sys_id>6a8dd04c73843ba792fcfb37ee530054</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:41:10</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list action="INSERT_OR_UPDATE">
+            <calculated_name>Publishing Definition - Default view</calculated_name>
+            <filter/>
+            <name>x_2356682_conflu_0_publishing_definition</name>
+            <order_by/>
+            <position/>
+            <related_list/>
+            <sys_class_name>sys_ui_related_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:41:10</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c272b0074d04b45b97763bae58970975</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Publishing Definition - Default view</sys_name>
+            <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+            <sys_update_name>sys_ui_related_x_2356682_conflu_0_publishing_definition_null</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:41:10</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_related_list>
+    </sys_ui_related>
+</record_update>

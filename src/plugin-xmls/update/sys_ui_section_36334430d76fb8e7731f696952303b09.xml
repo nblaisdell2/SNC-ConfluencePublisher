@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Content Block" section_id="36334430d76fb8e7731f696952303b09" sys_domain="global" table="x_2356682_conflu_0_content_block" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>18bc2d47bc80cc03d5f8042bc112ef85</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>b7c547866a145abb437dfb7ed27ab798</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>publishing_definition</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>37330fab38858f8b530f8b6b348d58a0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>ad5c0057f39a24e4f9e6e35bc3885265</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>type</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:01</sys_created_on>
+            <sys_id>e1625d1b0d03769753e898042ef2c547</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Content Block" display_value="Content Block" name="x_2356682_conflu_0_content_block" sys_domain="global" view="Default view">36334430d76fb8e7731f696952303b09</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Content Block</caption>
+            <header>false</header>
+            <name>x_2356682_conflu_0_content_block</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 16:03:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>36334430d76fb8e7731f696952303b09</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2356682_conflu_0_content_block</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+            <sys_update_name>sys_ui_section_36334430d76fb8e7731f696952303b09</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 16:03:00</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

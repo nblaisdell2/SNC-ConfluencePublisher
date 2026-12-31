@@ -1,0 +1,24 @@
+{
+  "name": "Confluence Publisher",
+  "projectId": "x-2356682-conflu-0-confluence-publisher",
+  "basename": "confluence-publisher",
+  "srcDir": "src/lux",
+  "landing": "/home",
+  "createAnalyticsApp": false,
+  "development": {
+    "token": ""
+  },
+  "build": {
+    "exclude": [
+      "**/*.test.js",
+      "**/test/**"
+    ]
+  },
+  "experienceAcls": [
+    {
+      "roles": [
+        "admin"
+      ]
+    }
+  ]
+}

@@ -69,6 +69,7 @@ export default [
         ConfluencePublisher: 'writable',
         ContentBuilder: 'writable',
         sn_ws: 'readonly',
+        x_2356682_conflu_0: 'readonly',
         GlideRecord: 'readonly',
         GlideAggregate: 'readonly',
         GlideDateTime: 'readonly',

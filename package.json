@@ -10,6 +10,7 @@
     "deploy": "now-sdk install",
     "deploy:reinstall": "now-sdk install --reinstall",
     "lint": "eslint .",
+    "test": "node --test test/*.test.mjs",
     "agent:skills": "node scripts/setup-agent-skills.mjs",
     "postinstall": "node scripts/setup-agent-skills.mjs"
   },

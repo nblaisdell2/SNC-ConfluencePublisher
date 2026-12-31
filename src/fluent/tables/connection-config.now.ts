@@ -1,4 +1,4 @@
-import { StringColumn, Table, UrlColumn } from '@servicenow/sdk/core'
+import { ReferenceColumn, StringColumn, Table, UrlColumn } from '@servicenow/sdk/core'
 
 export const x_2356682_conflu_0_connection_config = Table({
     display: 'name',
@@ -38,6 +38,16 @@ export const x_2356682_conflu_0_connection_config = Table({
                 },
             ],
             maxLength: 100,
+        }),
+        oauth_entity: ReferenceColumn({
+            label: [
+                {
+                    label: 'OAuth Credentials',
+                    hint: 'OAuth application registry record holding the Atlassian Client ID and Client Secret',
+                },
+            ],
+            mandatory: true,
+            referenceTable: 'oauth_entity',
         }),
     },
     dbObjectId: true,

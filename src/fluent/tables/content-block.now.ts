@@ -1,8 +1,8 @@
 import {
     ChoiceColumn,
     ConditionsColumn,
+    FieldListColumn,
     IntegerColumn,
-    ListColumn,
     ReferenceColumn,
     ScriptColumn,
     StringColumn,
@@ -30,15 +30,14 @@ export const x_2356682_conflu_0_content_block = Table({
             ],
             maxLength: 8000,
         }),
-        columns: ListColumn({
+        columns: FieldListColumn({
+            dependent: 'source_table',
             label: [
                 {
-                    hint: 'Comma-separated field names for table-type blocks (e.g. number,state)',
+                    hint: 'Fields to show for table-type blocks, in order. List blocks show the first field',
                 },
             ],
-            maxLength: 500,
-            referenceTable: 'sys_dictionary',
-            referenceQual: "javascript:'name=' + current.source_table",
+            maxLength: 4000,
         }),
         column_labels: StringColumn({
             label: [
@@ -50,7 +49,12 @@ export const x_2356682_conflu_0_content_block = Table({
         }),
         condition: ConditionsColumn({
             dependent: 'source_table',
-            maxLength: 40,
+            label: [
+                {
+                    hint: 'Filter for the records shown by table and list blocks. ${field} is replaced with a value from the record being published',
+                },
+            ],
+            maxLength: 4000,
         }),
         max_rows: IntegerColumn({
             default: '50',

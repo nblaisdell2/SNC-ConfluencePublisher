@@ -157,10 +157,7 @@ ContentBuilder.prototype = {
                         } else {
                             // Non-block placeholder — resolve as field value paragraph
                             var fieldVal = this._resolveFieldValue(pName, sourceRecord);
-                            expandedNodes.push({
-                                type: 'paragraph',
-                                content: [{ type: 'text', text: fieldVal }]
-                            });
+                            expandedNodes.push(this._paragraph(fieldVal));
                         }
                     }
                     return expandedNodes;
@@ -206,7 +203,11 @@ ContentBuilder.prototype = {
         if (node.content && node.content.length > 0) {
             resolved.content = [];
             for (var i = 0; i < node.content.length; i++) {
-                resolved.content.push(this._resolveInlineNode(node.content[i], blockMap, sourceRecord));
+                var child = this._resolveInlineNode(node.content[i], blockMap, sourceRecord);
+                // Confluence rejects empty text nodes
+                if (child.type !== 'text' || child.text) {
+                    resolved.content.push(child);
+                }
             }
         }
 
@@ -304,7 +305,7 @@ ContentBuilder.prototype = {
                 type: gr.getValue('type') || '',
                 name: gr.getValue('name') || '',
                 source_table: gr.getValue('source_table') || '',
-                source_query: gr.getValue('source_query') || '',
+                condition: gr.getValue('condition') || '',
                 columns: gr.getValue('columns') || '',
                 column_labels: gr.getValue('column_labels') || '',
                 max_rows: parseInt(gr.getValue('max_rows') || '50', 10),
@@ -346,11 +347,55 @@ ContentBuilder.prototype = {
     },
 
     /**
+     * Text content for a node. Confluence rejects empty text nodes, so empty text gives no nodes.
+     */
+    _text: function(text, marks) {
+        if (!text) {
+            return [];
+        }
+        var node = { type: 'text', text: text };
+        if (marks) {
+            node.marks = marks;
+        }
+        return [node];
+    },
+
+    _paragraph: function(text, marks) {
+        return { type: 'paragraph', content: this._text(text, marks) };
+    },
+
+    /**
+     * Query the records a table or list block shows.
+     * ${field} placeholders in the condition become the source record's stored values, because
+     * queries compare stored values rather than display values. Carets are doubled so that a value
+     * cannot add terms to the query.
+     */
+    _queryBlockRecords: function(tableName, block, sourceRecord) {
+        var gr = new GlideRecord(tableName);
+        if (block.condition) {
+            gr.addEncodedQuery(block.condition.replace(/\$\{([^}]+)\}/g, function(match, fieldName) {
+                return (sourceRecord.getValue(fieldName.trim()) || '').replace(/\^/g, '^^');
+            }));
+        }
+        gr.setLimit(block.max_rows);
+        gr.query();
+        return gr;
+    },
+
+    /**
+     * Display value of a column, which may be a related field such as assigned_to.name.
+     */
+    _columnValue: function(gr, column) {
+        var element = gr.getElement(column);
+        return (element && element.getDisplayValue()) || '';
+    },
+
+    /**
      * Build a table ADF node from a content block.
      */
     _buildTableNode: function(block, sourceRecord) {
         var columns = block.columns ? block.columns.split(',') : [];
-        var labels = block.column_labels ? block.column_labels.split(',') : columns;
+        var labels = block.column_labels ? block.column_labels.split(',') : [];
 
         if (columns.length === 0) {
             return [];
@@ -360,31 +405,21 @@ ContentBuilder.prototype = {
 
         // Header row
         var headerCells = [];
-        for (var h = 0; h < labels.length; h++) {
-            headerCells.push({
-                type: 'tableHeader',
-                content: [{ type: 'paragraph', content: [{ type: 'text', text: labels[h].trim() }] }]
-            });
+        for (var h = 0; h < columns.length; h++) {
+            var heading = (labels[h] || '').trim() || columns[h].trim();
+            headerCells.push({ type: 'tableHeader', content: [this._paragraph(heading)] });
         }
         rows.push({ type: 'tableRow', content: headerCells });
 
         // Data rows - query from source_table or use the sourceRecord's table
         var tableName = block.source_table || sourceRecord.getTableName();
-        var gr = new GlideRecord(tableName);
-        if (block.source_query) {
-            gr.addEncodedQuery(this._resolveTemplate(block.source_query, sourceRecord));
-        }
-        gr.setLimit(block.max_rows);
-        gr.query();
+        var gr = this._queryBlockRecords(tableName, block, sourceRecord);
 
         while (gr.next()) {
             var dataCells = [];
             for (var c = 0; c < columns.length; c++) {
-                var val = gr.getDisplayValue(columns[c].trim()) || '';
-                dataCells.push({
-                    type: 'tableCell',
-                    content: [{ type: 'paragraph', content: [{ type: 'text', text: val }] }]
-                });
+                var val = this._columnValue(gr, columns[c].trim());
+                dataCells.push({ type: 'tableCell', content: [this._paragraph(val)] });
             }
             rows.push({ type: 'tableRow', content: dataCells });
         }
@@ -408,7 +443,7 @@ ContentBuilder.prototype = {
         return [{
             type: 'codeBlock',
             attrs: { language: language },
-            content: [{ type: 'text', text: codeText }]
+            content: this._text(codeText)
         }];
     },
 
@@ -419,17 +454,10 @@ ContentBuilder.prototype = {
         var linkText = this._resolveTemplate(block.static_value, sourceRecord) || 'Link';
         // If static_value contains URL format "text|url", split it
         var parts = linkText.split('|');
-        var text = parts[0].trim();
-        var url = parts.length > 1 ? parts[1].trim() : text;
+        var url = (parts.length > 1 ? parts[1] : parts[0]).trim();
+        var text = parts[0].trim() || url;
 
-        return [{
-            type: 'paragraph',
-            content: [{
-                type: 'text',
-                text: text,
-                marks: [{ type: 'link', attrs: { href: url } }]
-            }]
-        }];
+        return [this._paragraph(text, url ? [{ type: 'link', attrs: { href: url } }] : null)];
     },
 
     /**
@@ -437,10 +465,7 @@ ContentBuilder.prototype = {
      */
     _buildLabelNode: function(block, sourceRecord) {
         var text = this._resolveTemplate(block.static_value, sourceRecord) || '';
-        return [{
-            type: 'paragraph',
-            content: [{ type: 'text', text: text }]
-        }];
+        return [this._paragraph(text)];
     },
 
     /**
@@ -454,26 +479,18 @@ ContentBuilder.prototype = {
             for (var i = 0; i < lines.length; i++) {
                 var line = lines[i].trim();
                 if (line) {
-                    items.push({
-                        type: 'listItem',
-                        content: [{ type: 'paragraph', content: [{ type: 'text', text: line }] }]
-                    });
+                    items.push({ type: 'listItem', content: [this._paragraph(line)] });
                 }
             }
         } else if (block.source_table && block.columns) {
             // Dynamic: query records and use first column as list item text
             var col = block.columns.split(',')[0].trim();
-            var gr = new GlideRecord(block.source_table);
-            if (block.source_query) {
-                gr.addEncodedQuery(this._resolveTemplate(block.source_query, sourceRecord));
-            }
-            gr.setLimit(block.max_rows);
-            gr.query();
+            var gr = this._queryBlockRecords(block.source_table, block, sourceRecord);
             while (gr.next()) {
-                items.push({
-                    type: 'listItem',
-                    content: [{ type: 'paragraph', content: [{ type: 'text', text: gr.getDisplayValue(col) || '' }] }]
-                });
+                var itemText = this._columnValue(gr, col);
+                if (itemText) {
+                    items.push({ type: 'listItem', content: [this._paragraph(itemText)] });
+                }
             }
         }
 
@@ -494,7 +511,7 @@ ContentBuilder.prototype = {
         return [{
             type: 'panel',
             attrs: { panelType: panelType },
-            content: [{ type: 'paragraph', content: [{ type: 'text', text: text }] }]
+            content: [this._paragraph(text)]
         }];
     },
 

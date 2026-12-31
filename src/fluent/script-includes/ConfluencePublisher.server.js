@@ -1,11 +1,9 @@
 var ConfluencePublisher = Class.create()
 ConfluencePublisher.prototype = {
     initialize: function () {
-        this.ALIAS_NAME = 'x_2356682_conflu_0.Confluence'
-        this.oauthProfileSysId = this._getOAuthProfileSysId()
-        // Cache the access token for the lifetime of this instance
-        this._accessToken = null
-        gs.info('ConfluencePublisher: Initialized with OAuth profile sys_id: ' + this.oauthProfileSysId)
+        // Both keyed by Atlassian cloud ID
+        this._oauthEntityIds = {}
+        this._accessTokens = {}
     },
 
     /**
@@ -22,88 +20,94 @@ ConfluencePublisher.prototype = {
      *    Uses the provided ADF directly as the page body (per record, with
      *    ${field} placeholders resolved in text nodes).
      *
+     * Anything that stops publishing is shown to the user and saved as an error Publish Run.
+     *
      * @param {string} definitionSysId - sys_id of the publishing definition
      * @param {object} [customAdf] - optional ADF document object for custom mode
      */
     publish: function (definitionSysId, customAdf) {
-        var definition = this._getDefinition(definitionSysId)
-        if (!definition) {
-            gs.addErrorMessage('Publishing definition not found.')
+        var context
+        var sourceRecords
+        try {
+            context = this._prepare(definitionSysId, customAdf)
+            sourceRecords = this._getSourceRecords(context.definition)
+        } catch (e) {
+            gs.addErrorMessage(this._logSetupError(definitionSysId, '', '', e))
             return
         }
 
-        if (definition.active !== 'true' && definition.active !== '1') {
-            gs.addErrorMessage('Publishing definition is not active.')
-            return
-        }
-
-        var config = this._getConnectionConfig(definition.connection_config)
-        if (!config || !config.cloud_id) {
-            gs.addErrorMessage('Connection configuration not found or missing cloud_id. Please ensure the Publishing Definition references a valid Connection Config with a Cloud ID.')
-            return
-        }
-
-        if (!this.oauthProfileSysId) {
-            gs.warn('ConfluencePublisher: OAuth profile not found - will use manual token request')
-        }
-
-        // Use definition's target space key, falling back to the connection config's default
-        var spaceKey = definition.target_space_key || config.default_space_key
-        if (!spaceKey) {
-            gs.addErrorMessage('No space key configured. Set a Target Space Key on the Publishing Definition or a Default Space Key on the Connection Config.')
-            return
-        }
-        var spaceId = this._getSpaceId(config.cloud_id, spaceKey, definition.parent_page_id)
-        if (!spaceId) {
-            gs.addErrorMessage('Could not resolve space ID for space key: ' + spaceKey + '. Verify the space exists and the OAuth token has access. Check system logs for details.')
-            return
-        }
-
-        // Determine content strategy
-        var contentStrategy = this._determineContentStrategy(definition, customAdf)
-        gs.info('ConfluencePublisher.publish: Using content strategy: ' + contentStrategy.mode)
-
-        // For template mode, fetch the template body once (shared across all records)
-        var templateAdf = null
-        if (contentStrategy.mode === 'template') {
-            templateAdf = this._fetchTemplateBody(config.cloud_id, definition.template_page_id)
-            if (!templateAdf) {
-                gs.addErrorMessage('Could not fetch template page body from Confluence (page ID: ' + definition.template_page_id + '). Verify the template page exists and is accessible.')
-                return
-            }
-        }
-
-        var sourceRecords = this._getSourceRecords(definition)
         if (sourceRecords.length === 0) {
             gs.addInfoMessage('No source records matched the condition. Nothing to publish.')
             return
         }
 
-        var successCount = 0
-        var errorCount = 0
-        var contentBuilder = new ContentBuilder()
-
+        var counts = { success: 0, skipped: 0, error: 0 }
         for (var i = 0; i < sourceRecords.length; i++) {
-            var sourceGr = sourceRecords[i]
-            try {
-                var result = this._publishRecord(definition, config, spaceId, sourceGr, contentBuilder, contentStrategy, templateAdf, customAdf)
-                if (result.success) {
-                    successCount++
-                } else {
-                    errorCount++
-                }
-            } catch (e) {
-                errorCount++
-                this._logPublishRun(definitionSysId, sourceGr, 'create', 'error', 0, '', '', '', e.toString())
-            }
+            counts[this._publishRecord(context, sourceRecords[i]).status]++
         }
 
-        if (successCount > 0) {
-            gs.addInfoMessage('Successfully published ' + successCount + ' page(s) to Confluence.')
+        if (counts.success > 0) {
+            gs.addInfoMessage('Successfully published ' + counts.success + ' page(s) to Confluence.')
         }
-        if (errorCount > 0) {
-            gs.addErrorMessage(errorCount + ' page(s) failed to publish. Check Publish Runs for details.')
+        if (counts.skipped > 0) {
+            gs.addInfoMessage('Skipped ' + counts.skipped + ' record(s) because of the definition\'s mode.')
         }
+        if (counts.error > 0) {
+            gs.addErrorMessage(counts.error + ' page(s) failed to publish. Check Publish Runs for details.')
+        }
+    },
+
+    /**
+     * Publish one record. Used by the "Publish Record to Confluence" subflow.
+     * Never throws: every failure is returned and saved as an error Publish Run.
+     *
+     * @param {string} definitionSysId - sys_id of the publishing definition
+     * @param {string} sourceTable - table of the record to publish
+     * @param {string} sourceSysId - sys_id of the record to publish
+     * @returns {object} { status: 'success' | 'skipped' | 'error', page_id, page_url, error_message }
+     */
+    publishRecord: function (definitionSysId, sourceTable, sourceSysId) {
+        var context
+        var sourceGr
+        try {
+            context = this._prepare(definitionSysId)
+            sourceGr = new GlideRecord(sourceTable)
+            if (!sourceGr.get(sourceSysId)) {
+                throw new Error('Source record not found: ' + sourceTable + '/' + sourceSysId)
+            }
+        } catch (e) {
+            return this._result('error', '', '', this._logSetupError(definitionSysId, sourceTable, sourceSysId, e))
+        }
+        return this._publishRecord(context, sourceGr)
+    },
+
+    /**
+     * Load everything that is shared by all records of a definition.
+     * Throws an Error with a user-readable message if publishing cannot start.
+     */
+    _prepare: function (definitionSysId, customAdf) {
+        var definition = this._getDefinition(definitionSysId)
+        var config = this._getConnectionConfig(definition.connection_config)
+
+        var spaceKey = definition.target_space_key || config.default_space_key
+        if (!spaceKey) {
+            throw new Error('No space key configured. Set a Target Space Key on the Publishing Definition or a Default Space Key on the Connection Config.')
+        }
+
+        var contentStrategy = this._determineContentStrategy(definition, customAdf)
+        return {
+            definition: definition,
+            config: config,
+            spaceId: this._getSpaceId(config.cloud_id, spaceKey, definition.parent_page_id),
+            contentStrategy: contentStrategy,
+            templateAdf: contentStrategy.mode === 'template' ? this._fetchTemplateBody(config.cloud_id, definition.template_page_id) : null,
+            customAdf: customAdf,
+            contentBuilder: new ContentBuilder()
+        }
+    },
+
+    _result: function (status, pageId, pageUrl, errorMessage) {
+        return { status: status, page_id: pageId, page_url: pageUrl, error_message: errorMessage }
     },
 
     /**
@@ -152,54 +156,54 @@ ConfluencePublisher.prototype = {
         }
     },
 
-    _publishRecord: function (definition, config, spaceId, sourceGr, contentBuilder, contentStrategy, templateAdf, customAdf) {
+    /**
+     * Publish one loaded record and save the outcome as a Publish Run.
+     * @returns {object} see publishRecord()
+     */
+    _publishRecord: function (context, sourceGr) {
+        try {
+            return this._sendPage(context, sourceGr)
+        } catch (e) {
+            var message = this._errorText(e)
+            this._logPublishRun(context.definition.sys_id, sourceGr, '', 'error', 0, '', '', '', message)
+            return this._result('error', '', '', message)
+        }
+    },
+
+    _sendPage: function (context, sourceGr) {
+        var definition = context.definition
+        var cloudId = context.config.cloud_id
         var definitionSysId = definition.sys_id
-        var sourceSysId = sourceGr.getUniqueValue()
-        var sourceTable = sourceGr.getTableName()
 
         var title = this._resolveTemplate(definition.title_template, sourceGr)
-        var adfBody = this._buildAdfBody(contentStrategy, definition, sourceGr, contentBuilder, templateAdf, customAdf)
-
-        var operation = this._determineOperation(definition, sourceGr, spaceId, title, config.cloud_id)
-
-        var response
-        if (operation.action === 'create') {
-            response = this._createPage(config.cloud_id, spaceId, title, adfBody, definition.parent_page_id)
-        } else if (operation.action === 'update') {
-            response = this._updatePage(config.cloud_id, operation.pageId, title, adfBody, operation.version, definition.version_message_template, sourceGr)
-        } else {
-            this._logPublishRun(definitionSysId, sourceGr, 'create', 'skipped', 0, '', '', '', 'Operation skipped based on mode/strategy')
-            return { success: true }
+        var operation = this._determineOperation(definition, sourceGr, context.spaceId, title, cloudId)
+        if (operation.action === 'skip') {
+            this._logPublishRun(definitionSysId, sourceGr, '', 'skipped', 0, '', '', '', 'Operation skipped based on mode/strategy')
+            return this._result('skipped', '', '', '')
         }
 
-        var httpStatus = response.statusCode
-        var responseBody = response.body
+        var adfBody = this._buildAdfBody(context.contentStrategy, definition, sourceGr, context.contentBuilder, context.templateAdf, context.customAdf)
+        var response = operation.action === 'create'
+            ? this._createPage(cloudId, context.spaceId, title, adfBody, definition.parent_page_id)
+            : this._updatePage(cloudId, operation.pageId, title, adfBody, operation.version, definition.version_message_template, sourceGr)
 
-        if (httpStatus >= 200 && httpStatus < 300) {
-            var respObj = JSON.parse(responseBody)
-            var pageId = respObj.id || ''
-            var pageUrl = respObj._links && respObj._links.base ? respObj._links.base + respObj._links.webui : ''
-            var version = respObj.version && respObj.version.number ? String(respObj.version.number) : '1'
-
-            this._upsertPageLink(sourceTable, sourceSysId, pageId, definitionSysId, version)
-            this._logPublishRun(definitionSysId, sourceGr, operation.action, 'success', httpStatus, pageId, pageUrl, version, '')
-            return { success: true }
-        } else {
-            var errorMsg = ''
-            try {
-                var errObj = JSON.parse(responseBody)
-                errorMsg = errObj.message || errObj.title || responseBody
-            } catch (e) {
-                errorMsg = responseBody
-            }
-
+        if (!this._isSuccess(response)) {
+            var errorMessage = this._responseError(response)
             var requestPayload = operation.action === 'create'
-                ? JSON.stringify({ spaceId: spaceId, title: title })
+                ? JSON.stringify({ spaceId: context.spaceId, title: title })
                 : JSON.stringify({ pageId: operation.pageId, title: title })
-
-            this._logPublishRun(definitionSysId, sourceGr, operation.action, 'error', httpStatus, '', '', '', errorMsg, requestPayload)
-            return { success: false, error: errorMsg }
+            this._logPublishRun(definitionSysId, sourceGr, operation.action, 'error', response.statusCode, '', '', '', errorMessage, requestPayload)
+            return this._result('error', '', '', errorMessage)
         }
+
+        var page = JSON.parse(response.body)
+        var pageId = page.id || ''
+        var pageUrl = page._links && page._links.base ? page._links.base + page._links.webui : ''
+        var version = page.version && page.version.number ? String(page.version.number) : '1'
+
+        this._upsertPageLink(sourceGr.getTableName(), sourceGr.getUniqueValue(), pageId, definitionSysId, version)
+        this._logPublishRun(definitionSysId, sourceGr, operation.action, 'success', response.statusCode, pageId, pageUrl, version, '')
+        return this._result('success', pageId, pageUrl, '')
     },
 
     /**
@@ -209,34 +213,17 @@ ConfluencePublisher.prototype = {
      *
      * @param {string} cloudId - Atlassian cloud ID
      * @param {string} templatePageId - Confluence page ID of the template
-     * @returns {object|null} Parsed ADF document or null on failure
+     * @returns {object} Parsed ADF document. Throws if it cannot be read.
      */
     _fetchTemplateBody: function (cloudId, templatePageId) {
-        var url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/pages/' + templatePageId + '?body-format=atlas_doc_format'
-        gs.info('ConfluencePublisher._fetchTemplateBody: Fetching template page ' + templatePageId)
-
-        var response = this._makeRequest('GET', url, null)
-
-        if (response.statusCode >= 200 && response.statusCode < 300) {
-            try {
-                var pageObj = JSON.parse(response.body)
-
-                // The body is in pageObj.body.atlas_doc_format.value (as a JSON string)
-                if (pageObj.body && pageObj.body.atlas_doc_format && pageObj.body.atlas_doc_format.value) {
-                    var adfDoc = JSON.parse(pageObj.body.atlas_doc_format.value)
-                    gs.info('ConfluencePublisher._fetchTemplateBody: Successfully parsed template ADF (' + (adfDoc.content ? adfDoc.content.length : 0) + ' top-level nodes)')
-                    return adfDoc
-                }
-
-                gs.error('ConfluencePublisher._fetchTemplateBody: Response missing body.atlas_doc_format.value - keys: ' + Object.keys(pageObj.body || {}).join(', '))
-            } catch (e) {
-                gs.error('ConfluencePublisher._fetchTemplateBody: Error parsing response - ' + e.toString())
-            }
-        } else {
-            gs.error('ConfluencePublisher._fetchTemplateBody: Failed to fetch template page - status=' + response.statusCode + ', body=' + (response.body || '').substring(0, 500))
+        var page = this._getJson(cloudId, '/api/v2/pages/' + templatePageId + '?body-format=atlas_doc_format', 'read template page ' + templatePageId)
+        if (!page) {
+            throw new Error('Template page ' + templatePageId + ' was not found in Confluence.')
         }
-
-        return null
+        if (!page.body || !page.body.atlas_doc_format || !page.body.atlas_doc_format.value) {
+            throw new Error('Template page ' + templatePageId + ' has no readable content.')
+        }
+        return JSON.parse(page.body.atlas_doc_format.value)
     },
 
     _determineOperation: function (definition, sourceGr, spaceId, title, cloudId) {
@@ -257,7 +244,8 @@ ConfluencePublisher.prototype = {
                 var storedPageId = linkGr.getValue('confluence_page_id')
                 if (storedPageId) {
                     var pageDetails = this._getPageDetails(cloudId, storedPageId)
-                    if (pageDetails) {
+                    // A trashed or archived page is still returned, but cannot be updated
+                    if (pageDetails && (!pageDetails.status || pageDetails.status === 'current')) {
                         existingPage = {
                             pageId: storedPageId,
                             version: pageDetails.version && pageDetails.version.number ? pageDetails.version.number : 1
@@ -287,7 +275,6 @@ ConfluencePublisher.prototype = {
     },
 
     _createPage: function (cloudId, spaceId, title, adfBody, parentPageId) {
-        var url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/pages'
         var body = {
             spaceId: spaceId,
             status: 'current',
@@ -297,11 +284,10 @@ ConfluencePublisher.prototype = {
         if (parentPageId) {
             body.parentId = parentPageId
         }
-        return this._makeRequest('POST', url, body)
+        return this._makeRequest('POST', cloudId, '/api/v2/pages', body)
     },
 
     _updatePage: function (cloudId, pageId, title, adfBody, currentVersion, versionMessageTemplate, sourceGr) {
-        var url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/pages/' + pageId
         var versionMessage = versionMessageTemplate ? this._resolveTemplate(versionMessageTemplate, sourceGr) : 'Updated from ServiceNow'
         var body = {
             id: pageId,
@@ -310,111 +296,98 @@ ConfluencePublisher.prototype = {
             body: { representation: 'atlas_doc_format', value: adfBody },
             version: { number: currentVersion + 1, message: versionMessage }
         }
-        return this._makeRequest('PUT', url, body)
+        return this._makeRequest('PUT', cloudId, '/api/v2/pages/' + pageId, body)
     },
 
+    /**
+     * Look up the numeric ID of a space, which the page APIs need.
+     * Throws if every lookup fails.
+     */
     _getSpaceId: function (cloudId, spaceKey, parentPageId) {
-        gs.info('ConfluencePublisher._getSpaceId: cloudId=' + cloudId + ', spaceKey=' + spaceKey + ', parentPageId=' + parentPageId)
-
-        // Attempt 1: v2 API with keys parameter
-        var url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/spaces?keys=' + encodeURIComponent(spaceKey)
-        gs.info('ConfluencePublisher._getSpaceId: v2 URL = ' + url)
-
-        var response = this._makeRequest('GET', url, null)
-        gs.info('ConfluencePublisher._getSpaceId: v2 response - status=' + response.statusCode + ', body=' + (response.body || '').substring(0, 1000))
-
-        if (response.statusCode >= 200 && response.statusCode < 300) {
-            try {
-                var respObj = JSON.parse(response.body)
-                if (respObj.results && respObj.results.length > 0) {
-                    gs.info('ConfluencePublisher._getSpaceId: Found space via v2 - id=' + respObj.results[0].id)
-                    return respObj.results[0].id
-                }
-                gs.info('ConfluencePublisher._getSpaceId: v2 returned 200 but empty results array')
-            } catch (e) {
-                gs.error('ConfluencePublisher._getSpaceId: Error parsing v2 response - ' + e.toString())
-            }
-        }
-
-        // Attempt 2: Derive spaceId from the parent page (most reliable for personal spaces)
+        var key = encodeURIComponent(spaceKey)
+        var lookups = [
+            { path: '/api/v2/spaces?keys=' + key, read: function (body) { return body.results && body.results[0] && body.results[0].id } }
+        ]
         if (parentPageId) {
-            gs.info('ConfluencePublisher._getSpaceId: Trying to resolve spaceId from parent page: ' + parentPageId)
-            var pageUrl = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/pages/' + parentPageId
-            var pageResponse = this._makeRequest('GET', pageUrl, null)
-            gs.info('ConfluencePublisher._getSpaceId: page lookup response - status=' + pageResponse.statusCode + ', body=' + (pageResponse.body || '').substring(0, 500))
+            // Most reliable for personal spaces
+            lookups.push({ path: '/api/v2/pages/' + parentPageId, read: function (body) { return body.spaceId } })
+        }
+        lookups.push({ path: '/rest/api/space/' + key, read: function (body) { return body.id } })
 
-            if (pageResponse.statusCode >= 200 && pageResponse.statusCode < 300) {
-                try {
-                    var pageObj = JSON.parse(pageResponse.body)
-                    if (pageObj.spaceId) {
-                        gs.info('ConfluencePublisher._getSpaceId: Found spaceId from parent page - spaceId=' + pageObj.spaceId)
-                        return String(pageObj.spaceId)
-                    }
-                } catch (e) {
-                    gs.error('ConfluencePublisher._getSpaceId: Error parsing page response - ' + e.toString())
+        var failures = []
+        for (var i = 0; i < lookups.length; i++) {
+            var response = this._makeRequest('GET', cloudId, lookups[i].path)
+            if (this._isSuccess(response)) {
+                var spaceId = lookups[i].read(JSON.parse(response.body))
+                if (spaceId) {
+                    return String(spaceId)
                 }
+                failures.push('no match')
+            } else {
+                failures.push('HTTP ' + response.statusCode)
             }
         }
-
-        // Attempt 3: v1 API fallback
-        var v1Url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/rest/api/space/' + encodeURIComponent(spaceKey)
-        gs.info('ConfluencePublisher._getSpaceId: v1 URL = ' + v1Url)
-
-        var v1Response = this._makeRequest('GET', v1Url, null)
-        gs.info('ConfluencePublisher._getSpaceId: v1 response - status=' + v1Response.statusCode + ', body=' + (v1Response.body || '').substring(0, 1000))
-
-        if (v1Response.statusCode >= 200 && v1Response.statusCode < 300) {
-            try {
-                var v1Obj = JSON.parse(v1Response.body)
-                if (v1Obj.id) {
-                    gs.info('ConfluencePublisher._getSpaceId: Found space via v1 - id=' + v1Obj.id)
-                    return String(v1Obj.id)
-                }
-            } catch (e) {
-                gs.error('ConfluencePublisher._getSpaceId: Error parsing v1 response - ' + e.toString())
-            }
-        }
-
-        gs.error('ConfluencePublisher._getSpaceId: ALL attempts failed. v2 status=' + response.statusCode + ', v1 status=' + v1Response.statusCode)
-        return null
+        throw new Error('Could not find Confluence space "' + spaceKey + '" (' + failures.join(', ') + '). Check the space key and that the OAuth credentials can access the space.')
     },
 
+    /**
+     * @returns {object|null} The current page with this title, or null if there is none
+     */
     _findPageByTitle: function (cloudId, spaceId, title) {
-        var url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/spaces/' + spaceId + '/pages?title=' + encodeURIComponent(title) + '&status=current'
-        var response = this._makeRequest('GET', url, null)
-        if (response.statusCode >= 200 && response.statusCode < 300) {
-            try {
-                var respObj = JSON.parse(response.body)
-                if (respObj.results && respObj.results.length > 0) {
-                    return respObj.results[0]
-                }
-            } catch (e) { /* parse error */ }
-        }
-        return null
+        var found = this._getJson(cloudId, '/api/v2/spaces/' + spaceId + '/pages?title=' + encodeURIComponent(title) + '&status=current', 'search for page "' + title + '"')
+        return (found && found.results && found.results[0]) || null
     },
 
+    /**
+     * @returns {object|null} The page, or null if Confluence says it does not exist
+     */
     _getPageDetails: function (cloudId, pageId) {
-        var url = 'https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki/api/v2/pages/' + pageId
-        var response = this._makeRequest('GET', url, null)
-        if (response.statusCode >= 200 && response.statusCode < 300) {
-            try {
-                return JSON.parse(response.body)
-            } catch (e) { /* parse error */ }
-        }
-        return null
+        return this._getJson(cloudId, '/api/v2/pages/' + pageId, 'read page ' + pageId)
     },
 
-    _makeRequest: function (method, url, body) {
-        try {
-            // Get a valid access token (with audience parameter for Atlassian)
-            var token = this._getAccessToken()
-            if (!token) {
-                gs.error('ConfluencePublisher._makeRequest: No access token available')
-                return { statusCode: 0, body: 'No access token available' }
-            }
+    /**
+     * GET a resource. Only a 404 counts as missing. Any other failure throws, so that an outage or
+     * a permission problem is never mistaken for a page that does not exist.
+     * @param {string} purpose - completes the sentence "Could not ..."
+     */
+    _getJson: function (cloudId, path, purpose) {
+        var response = this._makeRequest('GET', cloudId, path)
+        if (response.statusCode === 404) {
+            return null
+        }
+        if (!this._isSuccess(response)) {
+            throw new Error('Could not ' + purpose + ' (HTTP ' + response.statusCode + '): ' + this._responseError(response))
+        }
+        return JSON.parse(response.body)
+    },
 
+    _isSuccess: function (response) {
+        return response.statusCode >= 200 && response.statusCode < 300
+    },
+
+    /**
+     * The most useful error text in a Confluence response.
+     */
+    _responseError: function (response) {
+        try {
+            var body = JSON.parse(response.body)
+            var first = (body.errors && body.errors[0]) || {}
+            return first.detail || first.title || body.message || body.title || response.body
+        } catch (e) {
+            return response.body || 'No response from Confluence'
+        }
+    },
+
+    _errorText: function (e) {
+        return (e && e.message) || String(e)
+    },
+
+    _makeRequest: function (method, cloudId, path, body) {
+        // Outside the try block: a credential problem stops publishing instead of looking like a failed request
+        var token = this._getAccessToken(cloudId)
+        try {
             var rm = new sn_ws.RESTMessageV2()
-            rm.setEndpoint(url)
+            rm.setEndpoint('https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki' + path)
             rm.setHttpMethod(method)
             rm.setRequestHeader('Authorization', 'Bearer ' + token)
             rm.setRequestHeader('Content-Type', 'application/json')
@@ -430,119 +403,85 @@ ConfluencePublisher.prototype = {
                 body: response.getBody()
             }
         } catch (e) {
-            gs.error('ConfluencePublisher._makeRequest: Exception during execute() - ' + e.toString())
-            gs.error('ConfluencePublisher._makeRequest: URL was: ' + url + ', method: ' + method)
+            gs.error('ConfluencePublisher._makeRequest: ' + method + ' ' + path + ' failed - ' + this._errorText(e))
             return {
                 statusCode: 0,
-                body: 'Exception: ' + e.toString()
+                body: 'Exception: ' + this._errorText(e)
             }
         }
     },
 
     /**
-     * Get an access token for the Atlassian API.
-     * Manually requests the token with the required 'audience' parameter
-     * that Atlassian needs to bind the token to a specific site.
-     * Caches the token for the lifetime of this instance.
+     * Get an access token for an Atlassian site, using the OAuth credentials chosen on its Connection Config.
+     * The token is requested manually because Atlassian requires an 'audience' parameter.
+     * Cached for the lifetime of this instance. Throws if no token can be obtained.
      */
-    _getAccessToken: function () {
-        if (this._accessToken) {
-            return this._accessToken
+    _getAccessToken: function (cloudId) {
+        if (this._accessTokens[cloudId]) {
+            return this._accessTokens[cloudId]
         }
 
-        try {
-            // Read the OAuth entity to get client credentials
-            var entityGr = new GlideRecord('oauth_entity')
-            entityGr.addQuery('name', 'Confluence Publisher')
-            entityGr.addQuery('sys_scope', '73a6e740c1c6a7dbbb25f741942a9994')
-            entityGr.setLimit(1)
-            entityGr.query()
-
-            if (!entityGr.next()) {
-                gs.error('ConfluencePublisher._getAccessToken: Could not find OAuth entity')
-                return null
-            }
-
-            var clientId = entityGr.getValue('client_id')
-            var clientSecret = entityGr.getElement('client_secret').getDecryptedValue()
-            var tokenUrl = entityGr.getValue('token_url')
-
-            if (!clientId || !clientSecret || !tokenUrl) {
-                gs.error('ConfluencePublisher._getAccessToken: Missing client_id, client_secret, or token_url on OAuth entity')
-                return null
-            }
-
-            gs.info('ConfluencePublisher._getAccessToken: Requesting token from ' + tokenUrl + ' with audience=api.atlassian.com')
-
-            // Request token with the audience parameter (required by Atlassian)
-            var rm = new sn_ws.RESTMessageV2()
-            rm.setEndpoint(tokenUrl)
-            rm.setHttpMethod('POST')
-            rm.setRequestHeader('Content-Type', 'application/json')
-
-            var tokenBody = {
-                grant_type: 'client_credentials',
-                client_id: clientId,
-                client_secret: clientSecret,
-                audience: 'api.atlassian.com'
-            }
-            rm.setRequestBody(JSON.stringify(tokenBody))
-
-            var response = rm.execute()
-            var statusCode = response.getStatusCode()
-            var responseBody = response.getBody()
-
-            gs.info('ConfluencePublisher._getAccessToken: Token response status=' + statusCode)
-
-            if (statusCode >= 200 && statusCode < 300) {
-                var tokenObj = JSON.parse(responseBody)
-                if (tokenObj.access_token) {
-                    this._accessToken = tokenObj.access_token
-                    gs.info('ConfluencePublisher._getAccessToken: Successfully obtained access token')
-                    return this._accessToken
-                }
-                gs.error('ConfluencePublisher._getAccessToken: Token response missing access_token field')
-            } else {
-                gs.error('ConfluencePublisher._getAccessToken: Token request failed - status=' + statusCode + ', body=' + responseBody)
-            }
-
-            return null
-        } catch (e) {
-            gs.error('ConfluencePublisher._getAccessToken: Exception - ' + e.toString())
-            return null
+        var entityGr = new GlideRecord('oauth_entity')
+        if (!entityGr.get(this._getOAuthEntityId(cloudId))) {
+            throw new Error('The OAuth credentials record chosen on the Connection Config was not found.')
         }
+        var clientId = entityGr.getValue('client_id')
+        var clientSecret = entityGr.getElement('client_secret').getDecryptedValue()
+        var tokenUrl = entityGr.getValue('token_url')
+        if (!clientId || !clientSecret || !tokenUrl) {
+            throw new Error('The OAuth credentials "' + entityGr.getValue('name') + '" need a Client ID, Client Secret and Token URL.')
+        }
+
+        var rm = new sn_ws.RESTMessageV2()
+        rm.setEndpoint(tokenUrl)
+        rm.setHttpMethod('POST')
+        rm.setRequestHeader('Content-Type', 'application/json')
+        rm.setRequestBody(JSON.stringify({
+            grant_type: 'client_credentials',
+            client_id: clientId,
+            client_secret: clientSecret,
+            audience: 'api.atlassian.com'
+        }))
+
+        var response = rm.execute()
+        var statusCode = response.getStatusCode()
+        var token = statusCode === 200 && JSON.parse(response.getBody()).access_token
+        if (!token) {
+            throw new Error('Atlassian refused the OAuth credentials "' + entityGr.getValue('name') + '" (HTTP ' + statusCode + '). Check the Client ID and Client Secret.')
+        }
+        this._accessTokens[cloudId] = token
+        return token
     },
 
-    _getOAuthProfileSysId: function () {
-        var gr = new GlideRecord('oauth_entity_profile')
-        gr.addQuery('oauth_entity.name', 'Confluence Publisher')
-        gr.addQuery('default', true)
-        gr.setLimit(1)
-        gr.query()
-
-        if (gr.next()) {
-            gs.info('ConfluencePublisher: Found OAuth profile: ' + gr.getValue('name') + ' (sys_id: ' + gr.getUniqueValue() + ')')
-            return gr.getUniqueValue()
+    /**
+     * The OAuth record for a site. Flow actions that call Confluence directly have not loaded a
+     * Connection Config, so fall back to finding one by cloud ID.
+     */
+    _getOAuthEntityId: function (cloudId) {
+        if (!this._oauthEntityIds[cloudId]) {
+            var gr = new GlideRecord('x_2356682_conflu_0_connection_config')
+            gr.addQuery('cloud_id', cloudId)
+            gr.addNotNullQuery('oauth_entity')
+            gr.setLimit(1)
+            gr.query()
+            if (!gr.next()) {
+                throw new Error('No Connection Config with OAuth Credentials was found for this Confluence site.')
+            }
+            this._oauthEntityIds[cloudId] = gr.getValue('oauth_entity')
         }
-
-        gr = new GlideRecord('oauth_entity_profile')
-        gr.addQuery('oauth_entity.sys_scope', '73a6e740c1c6a7dbbb25f741942a9994')
-        gr.setLimit(1)
-        gr.query()
-
-        if (gr.next()) {
-            gs.info('ConfluencePublisher: Found OAuth profile via scope fallback: ' + gr.getValue('name') + ' (sys_id: ' + gr.getUniqueValue() + ')')
-            return gr.getUniqueValue()
-        }
-
-        gs.error('ConfluencePublisher: Could not find OAuth entity profile for Confluence Publisher')
-        return null
+        return this._oauthEntityIds[cloudId]
     },
 
+    /**
+     * Load an active publishing definition. Throws if it is missing or inactive.
+     */
     _getDefinition: function (definitionSysId) {
         var gr = new GlideRecord('x_2356682_conflu_0_publishing_definition')
         if (!gr.get(definitionSysId)) {
-            return null
+            throw new Error('Publishing definition not found.')
+        }
+        if (gr.getValue('active') !== '1' && gr.getValue('active') !== 'true') {
+            throw new Error('Publishing definition "' + gr.getValue('name') + '" is not active.')
         }
         return {
             sys_id: definitionSysId,
@@ -556,8 +495,7 @@ ConfluencePublisher.prototype = {
             mode: gr.getValue('mode') || 'upsert',
             match_strategy: gr.getValue('match_strategy') || 'by_title_in_space',
             version_message_template: gr.getValue('version_message_template') || '',
-            condition: gr.getValue('condition') || '',
-            active: gr.getValue('active') || 'false'
+            condition: gr.getValue('condition') || ''
         }
     },
 
@@ -566,31 +504,36 @@ ConfluencePublisher.prototype = {
      * Reads the connection config record referenced by the definition.
      *
      * @param {string} connectionConfigSysId - sys_id of the connection config record
-     * @returns {object|null} Connection config object or null if not found
+     * @returns {object} Connection config object. Throws if it is missing or incomplete.
      */
     _getConnectionConfig: function (connectionConfigSysId) {
-        if (!connectionConfigSysId) {
-            gs.error('ConfluencePublisher._getConnectionConfig: No connection_config reference on the Publishing Definition')
-            return null
-        }
-
         var gr = new GlideRecord('x_2356682_conflu_0_connection_config')
-        if (!gr.get(connectionConfigSysId)) {
-            gs.error('ConfluencePublisher._getConnectionConfig: Connection Config record not found for sys_id: ' + connectionConfigSysId)
-            return null
+        if (!connectionConfigSysId || !gr.get(connectionConfigSysId)) {
+            throw new Error('The Publishing Definition has no valid Connection Config.')
         }
+        var cloudId = gr.getValue('cloud_id')
+        if (!cloudId) {
+            throw new Error('Connection Config "' + gr.getValue('name') + '" has no Cloud ID.')
+        }
+        if (!gr.getValue('oauth_entity')) {
+            throw new Error('Connection Config "' + gr.getValue('name') + '" has no OAuth Credentials.')
+        }
+        this._oauthEntityIds[cloudId] = gr.getValue('oauth_entity')
 
         return {
             name: gr.getValue('name') || '',
             site_url: gr.getValue('site_url') || '',
             default_space_key: gr.getValue('default_space_key') || '',
-            cloud_id: gr.getValue('cloud_id') || ''
+            cloud_id: cloudId
         }
     },
 
     _getSourceRecords: function (definition) {
         var records = []
         var gr = new GlideRecord(definition.source_table)
+        if (!definition.source_table || !gr.isValid()) {
+            throw new Error('The Publishing Definition has no valid Source Table.')
+        }
         if (definition.condition) {
             gr.addEncodedQuery(definition.condition)
         }
@@ -627,20 +570,44 @@ ConfluencePublisher.prototype = {
     },
 
     _logPublishRun: function (definitionSysId, sourceGr, operation, status, httpStatus, pageId, pageUrl, version, errorMessage, requestPayload) {
+        this._insertPublishRun({
+            publishing_definition: definitionSysId,
+            source_table: sourceGr.getTableName(),
+            source_id: sourceGr.getUniqueValue(),
+            operation: operation,
+            status: status,
+            http_status: httpStatus,
+            page_id: pageId,
+            page_url: pageUrl,
+            version: version,
+            error_message: errorMessage,
+            request_payload: requestPayload
+        })
+    },
+
+    /**
+     * Save a failure that happened before any record could be published.
+     * @returns {string} the error message
+     */
+    _logSetupError: function (definitionSysId, sourceTable, sourceSysId, e) {
+        var message = this._errorText(e)
+        this._insertPublishRun({
+            publishing_definition: definitionSysId,
+            source_table: sourceTable,
+            source_id: sourceSysId,
+            status: 'error',
+            error_message: message
+        })
+        return message
+    },
+
+    _insertPublishRun: function (values) {
         var gr = new GlideRecord('x_2356682_conflu_0_publish_run')
         gr.initialize()
-        gr.setValue('publishing_definition', definitionSysId)
-        gr.setValue('source_table', sourceGr.getTableName())
-        gr.setValue('source_id', sourceGr.getUniqueValue())
-        gr.setValue('operation', operation)
-        gr.setValue('status', status)
-        gr.setValue('http_status', String(httpStatus || ''))
-        gr.setValue('page_id', pageId || '')
-        gr.setValue('page_url', pageUrl || '')
-        gr.setValue('version', version || '')
-        gr.setValue('error_message', errorMessage || '')
-        if (requestPayload) {
-            gr.setValue('request_payload', requestPayload)
+        for (var field in values) {
+            if (values[field]) {
+                gr.setValue(field, values[field])
+            }
         }
         gr.insert()
     },

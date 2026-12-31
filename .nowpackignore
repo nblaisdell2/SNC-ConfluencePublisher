@@ -11,3 +11,4 @@
 # Repo tooling, not app source.
 tools/
 README.md
+test/

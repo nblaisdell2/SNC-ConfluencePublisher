@@ -122,6 +122,22 @@ describe('true/false fields', () => {
   });
 });
 
+describe('placeholders in code', () => {
+  const code = (values, options) => textNodes({content: build([block('code', values)], options).content}).map(n => n.text).join('');
+  test('fields are filled in, and any other ${...} stays as typed', () => {
+    assert.equal(code({static_value: 'log("${number}", "${ open }"); `${user} ${a + b} ${x.y}`'}, {record: {open: false}}),
+      'log("INC1", "false"); `${user} ${a + b} ${x.y}`');
+  });
+  test('an empty field gives nothing', () => assert.equal(code({static_value: '[${none}]'}, {record: {none: null}}), '[]'));
+  test('code taken from a field is not changed', () => {
+    assert.equal(code({code_source_field: 'code'}, {record: {code: 'x = "${number}"'}}), 'x = "${number}"');
+  });
+  test('previews hide fields the user cannot read', () => {
+    const result = build([block('code', {static_value: '[${title}]'})], {options: {readChecked: true}, record: {unreadable: ['title']}});
+    assert.deepEqual([textNodes({content: result.content})[0].text, result.hidden], ['[]', 1]);
+  });
+});
+
 describe('read checks', () => {
   const table = block('table', {source_table: 'incident_task', columns: 'number,note', condition: 'incident=${sys_id}'});
   const texts = result => textNodes({content: result.content}).map(n => n.text);

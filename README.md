@@ -183,7 +183,7 @@ Publishing reads source records **without checking access rules (ACLs)**, so any
 
 ### 9. Cross-scope privileges
 
-The app ships with `sys_scope_privilege` records granting read on `oauth_entity`, plus execute on the platform APIs it uses, such as `RESTMessageV2` and `GlideRecord`. **Publishing from a source table not already covered will prompt for a new cross-scope privilege on first run** — approve it in _System Applications → Application Restricted Caller Access_.
+The app ships with `sys_scope_privilege` records granting read on `oauth_entity`, plus execute on the platform APIs it uses, such as `RESTMessageV2` and `GlideRecord`. The same goes for the calls the Lux interface makes. **Publishing or previewing from a source table not already covered will prompt for a new cross-scope privilege on first run** — approve it in _System Applications → Application Restricted Caller Access_.
 
 ---
 
@@ -477,6 +477,7 @@ Everything the Lux interface can do. The REST API in `src/fluent/rest/lux-api.no
 | `resolveTemplateDocument(templateAdf, blockMap, sourceRecord)`                                                                                | Recursive template resolution                                                                |
 | `_buildBlockNodes(block, sourceRecord)`                                                                                                       | Type dispatcher                                                                              |
 | `_buildTableNode` / `_buildCodeNode` / `_buildLinkNode` / `_buildLabelNode` / `_buildListNode` / `_buildPanelNode` / `_buildStatusNode` | Per-type ADF emitters                                                                        |
+| `_resolveCode(code, sourceRecord)` | `${field}` substitution in code; keeps `${...}` that isn't a field |
 | `_resolveTemplate(template, sourceRecord)`                                                                                                    | `${field}` substitution                                                                      |
 
 ---
@@ -536,6 +537,8 @@ Open `/aiux/confluence-publisher/home`. Both roles can use it. Pages marked _adm
 - **Keyboard:** in the designer, select a block, press Space on **Move**, use the arrow keys, then Space to drop or Escape to cancel. **Place** under Block settings moves it anywhere directly.
 - **Saving** is refused if someone else changed the same definition or design in the meantime.
 - **Deleting a definition** also deletes its blocks, page links and waiting runs. Finished runs keep its name, and Confluence pages stay.
+- **Code blocks:** **Insert a field** adds a value from the record to the code. **Take all the code from a field** uses the field's text as it is.
+- **Testing:** **Test** on a definition publishes one record for real, even while the definition is inactive.
 - **Template pages:** if a definition uses one, that page sets the order and columns, and each block replaces its name there.
 
 Block types are drawn twice: `ContentBuilder` builds the real page, and `src/lux/designer/approximate.js` draws the canvas. A local test compares them.
@@ -584,7 +587,7 @@ The menu needs the user role. **Create New Definition** and **Configuration** ne
 | --------------- | ------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Label**       | `paragraph`               | `static_value`                                                         | Paragraph with `${field}` resolved                                                                                                                                                                                                                  |
 | **Link**        | `paragraph` + `link` mark | `static_value`                                                         | Format `Display text\|https://url`. With no pipe, the text doubles as the href                                                                                                                                                                            |
-| **Code**        | `codeBlock`               | `code_source_field` **or** `static_value`, `code_language`             | Field wins over static. Language defaults to `none`                                                                                                                                                                                                       |
+| **Code**        | `codeBlock`               | `code_source_field` **or** `static_value`, `code_language`             | Field wins over static. Language defaults to `none`. `${field}` in `static_value` is filled in; `${...}` that isn't a field of the record stays as typed. Code taken from a field is not changed |
 | **Table**       | `table`                   | `source_table`, `condition`, `columns`, `column_labels`, `max_rows` | Header row from labels (falls back to column names), then one row per record. Cells use display values. `source_table` defaults to the source record's own table. `condition` supports `${field}` — that's how you scope a table to the current record |
 | **Bullet List**, **Numbered List** | `bulletList`, `orderedList`              | `static_value` **or** `source_table` + `columns` + `condition`      | Static: newline-separated items. Dynamic: one item per record using the **first** column. Returns nothing if empty                                                                                                                                        |
 | **Panel**       | `panel`                   | `static_value`, `panel_type` | |
@@ -603,7 +606,9 @@ Label, Heading, Panel and list blocks also support `use_formatting`. Placeholder
 
 `${field_name}` is resolved in all of: Title Template, Version Message Template, Content Block `static_value`, Content Block `condition`, and text nodes inside a template page or custom ADF document.
 
-Resolution is always `getDisplayValue(field) || getValue(field) || ''` — so `assigned_to` gives the user's name, not their sys_id. The exception is a block's `condition`, which uses stored values because queries compare those. Dot-walking follows whatever `getDisplayValue` supports.
+Resolution is `getDisplayValue(field) || getValue(field) || ''` — so `assigned_to` gives the user's name, not their sys_id. The exception is a block's `condition`, which uses stored values because queries compare those. Dot-walking follows whatever `getDisplayValue` supports. True/false fields show `true` or `false`.
+
+A name that isn't a field of the record gives nothing, except in **Code** blocks. There it stays as typed, because languages such as JavaScript use `${...}` too. If such a name is also a field, for example `${number}`, it is filled in.
 
 In **Template mode**, `${name}` first tries to match a **Content Block name**; only if there's no match does it fall through to a field lookup. Name your blocks so they don't collide with field names on the source table.
 
@@ -699,6 +704,8 @@ npm run lint
 npm test
 npm run deploy -- --auth <alias>
 ```
+
+`npm run deploy` installs the last build, so always build first. It can end with "Unable to track app install status" although the install succeeded; check the record it names before installing again.
 
 Then complete the [Setup](#setup) steps. Changes made directly on the instance are not in this repo until they are pulled back with `now-sdk transform`.
 

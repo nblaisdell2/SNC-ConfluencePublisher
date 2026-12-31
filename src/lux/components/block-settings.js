@@ -354,13 +354,21 @@ export class BlockSettings extends withPublisher(AIUXElement) {
                 rows="8"
                 maxlength="4000"
                 spellcheck="false"
+                aria-describedby="static_value-help"
                 .value=${this.block.static_value}
                 @input=${this._onText}
               ></textarea>
+              <p id="static_value-help" class="text-xs text-text-secondary">
+                ${i18n.getMessage('Inserted fields show the value of the record. Any other text stays as typed.')}
+              </p>
             </div>
             <x-2356682-conflu-0-confluence-publisher-field-inserter
               .table=${this.table}
-              label=${i18n.getMessage('Take the code from a field')}
+              @publisher:field-picked=${this._onInsert}
+            ></x-2356682-conflu-0-confluence-publisher-field-inserter>
+            <x-2356682-conflu-0-confluence-publisher-field-inserter
+              .table=${this.table}
+              label=${i18n.getMessage('Take all the code from a field')}
               @publisher:field-picked=${this._onCodeField}
             ></x-2356682-conflu-0-confluence-publisher-field-inserter>`}
     `;

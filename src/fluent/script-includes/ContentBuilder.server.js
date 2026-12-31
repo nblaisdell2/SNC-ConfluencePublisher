@@ -667,7 +667,7 @@ ContentBuilder.prototype = {
         if (block.code_source_field && sourceRecord) {
             codeText = (this._canRead(sourceRecord, block.code_source_field) && sourceRecord.getValue(block.code_source_field)) || '';
         } else if (block.static_value) {
-            codeText = block.static_value;
+            codeText = this._resolveCode(block.static_value, sourceRecord);
         }
 
         var language = block.code_language || 'none';
@@ -677,6 +677,20 @@ ContentBuilder.prototype = {
             attrs: { language: language },
             content: this._text(codeText)
         }];
+    },
+
+    /**
+     * Fill in ${field} in code. Languages such as JavaScript use ${...} too, so anything that is not a
+     * field of the record stays as typed.
+     */
+    _resolveCode: function(code, sourceRecord) {
+        if (!sourceRecord) {
+            return code;
+        }
+        var self = this;
+        return code.replace(/\$\{\s*([\w.]+)\s*\}/g, function(match, fieldName) {
+            return self._exists(sourceRecord.getElement(fieldName)) ? self._resolveFieldValue(fieldName, sourceRecord) : match;
+        });
     },
 
     /**

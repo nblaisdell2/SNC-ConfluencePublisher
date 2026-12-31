@@ -120,20 +120,16 @@ Returns `{"cloudId":"..."}`. You'll need this for the Connection Config record.
 
 **System OAuth → Application Registry → New → Connect to a third party OAuth Provider**
 
-| Field              | Value                                                                          |
-| ------------------ | ------------------------------------------------------------------------------ |
-| Name               | `Confluence Publisher` (**must match exactly** — the code looks it up by name) |
-| Client ID          | from Atlassian                                                                 |
-| Client Secret      | from Atlassian                                                                 |
-| Default Grant Type | Client Credentials                                                             |
-| Token URL          | `https://auth.atlassian.com/oauth/token`                                       |
-| Send Credentials   | As Request Body Parameters                                                     |
-| Redirect URL       | `https://<your-instance>.service-now.com/oauth_redirect.do`                    |
-| Application        | Confluence Publisher (so `sys_scope` matches)                                  |
+| Field              | Value                                    |
+| ------------------ | ---------------------------------------- |
+| Name               | Any name                                 |
+| Client ID          | from Atlassian                           |
+| Client Secret      | from Atlassian                           |
+| Default Grant Type | Client Credentials                       |
+| Token URL          | `https://auth.atlassian.com/oauth/token` |
+| Send Credentials   | As Request Body Parameters               |
 
-`ConfluencePublisher._getAccessToken()` reads this record directly by `name = 'Confluence Publisher'` **and** `sys_scope = 73a6e740c1c6a7dbbb25f741942a9994`, decrypts the secret, and posts the token request itself (rather than going through `GlideOAuthClient`) so it can add the `audience` parameter Atlassian requires.
-
-A default **OAuth Entity Profile** (`Confluence Publisher default_profile`, grant type `client_credentials`) ships with the app.
+The credentials belong to the instance and are never part of the app, so each instance needs its own record. `ConfluencePublisher._getAccessToken()` reads the record chosen on the Connection Config, decrypts the secret, and requests the token itself so it can add the `audience` parameter Atlassian requires.
 
 ### 4. Create a Connection Config
 
@@ -145,6 +141,7 @@ A default **OAuth Entity Profile** (`Confluence Publisher default_profile`, gran
 | Site URL          | `https://your-site.atlassian.net/wiki` | Reference/documentation only                   |
 | Cloud ID          | `1a2b3c4d-...`                         | **Required** — used to build every API URL     |
 | Default Space Key | `PLATFORM`                             | Fallback when a definition doesn't set its own |
+| OAuth Credentials | `Confluence`                           | **Required** — the record from step 3          |
 
 ### 5. Create a Publishing Definition
 
@@ -194,7 +191,7 @@ sequenceDiagram
 
     U->>P: publish(definitionSysId)
     P->>P: load definition + connection config
-    P->>P: validate active, cloud_id, space key
+    P->>P: validate active, cloud_id, credentials, space key
     P->>C: GET /spaces?keys=KEY  (resolve space ID)
     Note over P,C: falls back to parent page lookup, then v1 API
     P->>P: determine content strategy
@@ -219,16 +216,12 @@ sequenceDiagram
 
 ### Single-record path (Flow Designer)
 
-The `Publish Record to Confluence` subflow, step by step:
+The `Publish Record to Confluence` subflow has one step, the **Publish Record** action. It calls `ConfluencePublisher.publishRecord()`, which uses the same code as the button. Its `status` output is `success`, `skipped` or `error`.
 
-| #   | Step                           | What happens                                                                                                               |
-| --- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Get Publishing Context**     | Loads definition + config, resolves the title template, resolves the space ID, and determines `create` / `update` / `skip` |
-| 2   | **If** `operation = skip`      | Assigns subflow outputs `status = skipped`, `error_message = "Operation determined as skip - no publish needed"`           |
-| 3   | **Build Page Content**         | Produces the ADF JSON string via `ContentBuilder`                                                                          |
-| 4   | **Publish Page to Confluence** | Makes the create/update call, writes the Publish Run and Page Link                                                         |
-| 5   | **Assign Subflow Outputs**     | Maps `page_id`, `page_url`, `status`, `error_message` from the publish step                                                |
+### When something fails
 
+- Setup problems (inactive definition, missing Cloud ID or credentials, unknown space, unreadable template) stop the publish and save one Publish Run with status `error`.
+- A failed page lookup is an error for that record. Only a 404, an empty search result, or a trashed or archived page counts as "no existing page", so an outage never creates duplicates.
 
 ### Create vs. update vs. skip
 
@@ -253,7 +246,7 @@ Confluence v2 needs a numeric space **ID**, not the space **key**. `_getSpaceId(
 2. If a **Parent Page ID** is configured — `GET /wiki/api/v2/pages/{parentId}` and read `spaceId` off the page _(most reliable for personal spaces, where the v2 keys lookup often returns an empty result set)_
 3. `GET /wiki/rest/api/space/{key}` (v1 fallback)
 
-Every attempt is logged via `gs.info` / `gs.error`.
+If all of them fail, the error message lists the result of each attempt.
 
 ---
 
@@ -329,6 +322,7 @@ Confluence site connection details. Referenced by every Publishing Definition.
 | `name`              | String | 100  | ✅        | Display value                                                              |
 | `site_url`          | URL    | 1024 | ✅        | Reference only — API calls use `api.atlassian.com/ex/confluence/{cloudId}` |
 | `cloud_id`          | String | 100  |           | **Effectively required** — publishing aborts without it                    |
+| `oauth_entity`      | Reference → `oauth_entity` | 32 | ✅ | OAuth credentials used for this site |
 | `default_space_key` | String | 40   |           | Fallback space key                                                         |
 
 ### `x_2356682_conflu_0_publishing_definition` — Publishing Definition
@@ -363,9 +357,8 @@ One piece of page content. See [Content block reference](#content-block-referenc
 | `type`                  | Choice                            | 40   | ✅        | `label` | `table`, `code`, `link`, `label`, `bullet_list`, `panel`, `status`, `script` |
 | `static_value`          | String                            | 1000 |           |         | Literal text; supports `${field}`                                            |
 | `source_table`          | Table Name                        | 80   |           |         | For `table` / `bullet_list`                                                  |
-| `source_query`          | Conditions                        |      |           |         | Encoded query for the block; supports `${field}`                             |
-| `condition`             | Conditions                        | 40   |           |         | ⚠️ Not read by `ContentBuilder` — see Known gaps                             |
-| `columns`               | Glide List → `sys_dictionary`     | 500  |           |         | Comma-separated field names                                                  |
+| `condition`             | Conditions                        | 4000 |           |         | Filter for table and list blocks; supports `${field}`                        |
+| `columns`               | Field List                        | 4000 |           |         | Fields from Source Table, including inherited and related fields             |
 | `column_labels`         | String                            | 500  |           |         | Comma-separated headers; defaults to `columns`                               |
 | `max_rows`              | Integer                           |      |           | `50`    | Row cap for dynamic queries                                                  |
 | `code_source_field`     | String                            | 80   |           |         | Field to pull code text from                                                 |
@@ -417,13 +410,14 @@ Append-only audit log. One row per attempt, success or failure.
 | Method                                  | Purpose                                                                                                                                                |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `publish(definitionSysId, [customAdf])` | Bulk entry point. Validates config, resolves the space, picks a strategy, loops records, reports counts via `gs.addInfoMessage` / `gs.addErrorMessage` |
+| `publishRecord(definitionSysId, sourceTable, sourceSysId)` | Publishes one record and returns `{ status, page_id, page_url, error_message }`. Never throws |
 
 **Internal (also called directly by the Flow Actions):**
 
 | Method                                             | Purpose                                                                                          |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `_getDefinition(sysId)`                            | Returns a plain object of definition fields                                                      |
-| `_getConnectionConfig(sysId)`                      | Returns `{ name, site_url, default_space_key, cloud_id }`                                        |
+| `_getConnectionConfig(sysId)`                      | Returns `{ name, site_url, default_space_key, cloud_id }`; throws if incomplete                                      |
 | `_getSourceRecords(definition)`                    | Queries the source table with the definition condition                                           |
 | `_determineContentStrategy(definition, customAdf)` | `template` / `content_blocks` / `custom_adf`                                                     |
 | `_buildAdfBody(...)`                               | Dispatches to `ContentBuilder` per strategy                                                      |
@@ -433,12 +427,12 @@ Append-only audit log. One row per attempt, success or failure.
 | `_getPageDetails(cloudId, pageId)`                 | Fetch a page (used to verify a stored ID)                                                        |
 | `_fetchTemplateBody(cloudId, templatePageId)`      | Fetch + parse `body.atlas_doc_format.value`                                                      |
 | `_createPage(...)` / `_updatePage(...)`            | `POST` / `PUT` against v2 pages                                                                  |
-| `_makeRequest(method, url, body)`                  | `RESTMessageV2` wrapper. Returns `{ statusCode, body }`; never throws                            |
-| `_getAccessToken()`                                | Manual `client_credentials` token request with `audience=api.atlassian.com`; cached per instance |
+| `_makeRequest(method, cloudId, path, body)`        | `RESTMessageV2` wrapper. Returns `{ statusCode, body }`; throws only if there is no access token |
+| `_getAccessToken(cloudId)`                         | Manual `client_credentials` token request with `audience=api.atlassian.com`; cached per instance |
 | `_upsertPageLink(...)` / `_logPublishRun(...)`     | Tracking writes                                                                                  |
 | `_resolveTemplate(template, sourceGr)`             | `${field}` substitution, display value preferred                                                 |
 
-**Error handling philosophy:** `_makeRequest` catches everything and returns `statusCode: 0` rather than throwing, so a single bad record can't abort a bulk run. Callers branch on the 2xx range.
+**Error handling:** the internal methods throw an `Error` with a readable message. `publish()` and `publishRecord()` catch it and save it as a Publish Run, and one bad record doesn't stop a bulk run.
 
 ### `ContentBuilder`
 
@@ -459,10 +453,12 @@ Append-only audit log. One row per attempt, success or failure.
 
 ### Actions
 
+The subflow uses **Publish Record** (`publishing_definition`, `source_table`, `source_record_id` → `status`, `page_id`, `page_url`, `error_message`). The actions below are separate building blocks for custom flows and are not used by the shipped subflow.
+
 | Action                         | Inputs                                                                                                                                                                                                                | Outputs                                                                                                                       | Notes                                                                                                                                                                                |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Get Publishing Context**     | `source_table`, `source_record_id`, `publishing_definition` (all mandatory)                                                                                                                                           | `operation`, `cloud_id`, `space_id`, `page_title`, `existing_page_id`, `current_version`, `parent_page_id`, `connection_name` | Every failure path sets `operation = 'skip'`, blanks the rest, and logs `gs.warn` — the action never throws                                                                          |
-| **Build Page Content**         | `source_table`, `source_record_id`, `publishing_definition` (all mandatory)                                                                                                                                           | `adf_content` (JSON string)                                                                                                   | Chooses template vs. blocks; returns an empty ADF doc on failure                                                                                                                     |
+| **Get Publishing Context**     | `source_table`, `source_record_id`, `publishing_definition` (all mandatory)                                                                                                                                           | `operation`, `cloud_id`, `space_id`, `page_title`, `existing_page_id`, `current_version`, `parent_page_id`, `connection_name` | Fails if the definition, connection or space is not usable                                                                          |
+| **Build Page Content**         | `source_table`, `source_record_id`, `publishing_definition` (all mandatory)                                                                                                                                           | `adf_content` (JSON string)                                                                                                   | Chooses template vs. blocks; fails if the template cannot be read                                                                                                                     |
 | **Publish Page to Confluence** | `cloud_id`, `space_id`, `page_title`, `adf_content`, `operation` (mandatory); `parent_page_id`, `existing_page_id`, `current_version`, `version_message`, `source_table`, `source_record_id`, `publishing_definition` | `status`, `page_id`, `page_url`, `version`, `error_message`                                                                   | Also writes the Publish Run and Page Link. Any `operation` other than `create`/`update` returns `status = 'error'`                                                                   |
 | **Append Content to ADF**      | `adf_document`, `content_to_append` (mandatory); `insert_position` (`start` / `end`, defaults `end`)                                                                                                                  | `adf_document`                                                                                                                | **Extension hook.** Pure JSON merge — no ServiceNow or Confluence access. Drop it between Build and Publish in your own flow to inject custom nodes. Not used by the shipped subflow |
 | **Test Confluence Action**     | —                                                                                                                                                                                                                     | `space_list`                                                                                                                  | Development scratch action; safe to delete                                                                                                                                           |
@@ -506,7 +502,7 @@ Work in progress. Uses a custom **trigger template** (`Problem Reviews`) that pr
 | ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | **UI Action** `Publish to Confluence`                                    | Publishing Definition | Form button, order 100, condition `current.active == true`. Server-side; calls `publish()` and redirects back to the record |
 | **Client Script** `Pre-populate Target Space Key from Connection Config` | Publishing Definition | `onChange` on `connection_config` — copies `default_space_key` into `target_space_key` and shows an info message            |
-| **UI Policy** `Show table fields`                                        | Content Block         | `type=table` → shows `source_table`, `source_query`, `columns`, `column_labels`, `max_rows`, `condition`                    |
+| **UI Policy** `Show table fields`                                        | Content Block         | `type=table` → shows `source_table`, `condition`, `columns`, `column_labels`, `max_rows`, `condition`                    |
 | **UI Policy** `Show code fields`                                         | Content Block         | `type=code` → shows `code_source_field`, `code_language`                                                                    |
 | **UI Policy** `Show static value`                                        | Content Block         | `type IN code,link,label,panel,status` → shows `static_value`                                                               |
 | **UI Policy** `Show script field`                                        | Content Block         | `type=script` → shows `script`                                                                                              |
@@ -537,8 +533,8 @@ All four UI policies have `reverse_if_false = true`, so fields hide again when t
 | **Label**       | `paragraph`               | `static_value`                                                         | Plain paragraph with `${field}` resolved                                                                                                                                                                                                                  |
 | **Link**        | `paragraph` + `link` mark | `static_value`                                                         | Format `Display text\|https://url`. With no pipe, the text doubles as the href                                                                                                                                                                            |
 | **Code**        | `codeBlock`               | `code_source_field` **or** `static_value`, `code_language`             | Field wins over static. Language defaults to `none`                                                                                                                                                                                                       |
-| **Table**       | `table`                   | `source_table`, `source_query`, `columns`, `column_labels`, `max_rows` | Header row from labels (falls back to column names), then one row per record. Cells use display values. `source_table` defaults to the source record's own table. `source_query` supports `${field}` — that's how you scope a table to the current record |
-| **Bullet List** | `bulletList`              | `static_value` **or** `source_table` + `columns` + `source_query`      | Static: newline-separated items. Dynamic: one item per record using the **first** column. Returns nothing if empty                                                                                                                                        |
+| **Table**       | `table`                   | `source_table`, `condition`, `columns`, `column_labels`, `max_rows` | Header row from labels (falls back to column names), then one row per record. Cells use display values. `source_table` defaults to the source record's own table. `condition` supports `${field}` — that's how you scope a table to the current record |
+| **Bullet List** | `bulletList`              | `static_value` **or** `source_table` + `columns` + `condition`      | Static: newline-separated items. Dynamic: one item per record using the **first** column. Returns nothing if empty                                                                                                                                        |
 | **Panel**       | `panel`                   | `static_value`, `code_language` (as `panelType`)                       | Set `code_language` to `info`, `note`, `warning`, `success`, or `error`. Defaults to `info`                                                                                                                                                               |
 | **Status**      | `paragraph` > `status`    | `static_value`, `code_language` (as colour)                            | Set `code_language` to `neutral`, `green`, `yellow`, `red`, `blue`, or `purple`. Defaults to `neutral`                                                                                                                                                    |
 | **Script**      | —                         | `script`                                                               | ⚠️ **Not implemented** — no case in the dispatcher, renders nothing                                                                                                                                                                                       |
@@ -549,16 +545,16 @@ All four UI policies have `reverse_if_false = true`, so fields hide again when t
 
 ## Placeholder syntax
 
-`${field_name}` is resolved in all of: Title Template, Version Message Template, Content Block `static_value`, Content Block `source_query`, and text nodes inside a template page or custom ADF document.
+`${field_name}` is resolved in all of: Title Template, Version Message Template, Content Block `static_value`, Content Block `condition`, and text nodes inside a template page or custom ADF document.
 
-Resolution is always `getDisplayValue(field) || getValue(field) || ''` — so `assigned_to` gives the user's name, not their sys_id. Dot-walking follows whatever `getDisplayValue` supports.
+Resolution is always `getDisplayValue(field) || getValue(field) || ''` — so `assigned_to` gives the user's name, not their sys_id. The exception is a block's `condition`, which uses stored values because queries compare those. Dot-walking follows whatever `getDisplayValue` supports.
 
 In **Template mode**, `${name}` first tries to match a **Content Block name**; only if there's no match does it fall through to a field lookup. Name your blocks so they don't collide with field names on the source table.
 
 **Example — a table block scoped to the current record:**
 
 - Source Table: `sys_journal_field`
-- Source Query: `element_id=${sys_id}^element=comments`
+- Condition: `element_id=${sys_id}^element=comments`
 - Columns: `sys_created_on,sys_created_by,value`
 - Column Labels: `When,Who,Comment`
 
@@ -570,10 +566,10 @@ Everything is instrumented with `gs.info` / `gs.warn` / `gs.error`. Filter **Sys
 
 | Symptom                                                  | Likely cause                                                                                                                                                                                            |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Could not resolve space ID for space key: X`            | All three resolution attempts failed. Verify the key, confirm the OAuth app has access to that space, and — for personal spaces — set a Parent Page ID so the fallback can kick in                      |
-| `Connection configuration not found or missing cloud_id` | Definition has no Connection Config, or the config has a blank Cloud ID                                                                                                                                 |
-| `Could not find OAuth entity`                            | The Application Registry record isn't named exactly `Confluence Publisher`, or isn't in the app's scope                                                                                                 |
-| Token request returns 401/403                            | Client ID/secret mismatch, or the app hasn't been authorized against your Confluence site                                                                                                               |
+| `Could not find Confluence space "X"`                    | All three resolution attempts failed. Verify the key, confirm the OAuth app has access to that space, and — for personal spaces — set a Parent Page ID so the fallback can kick in                      |
+| `Connection Config "X" has no Cloud ID` / `OAuth Credentials` | Fill in that field on the Connection Config                                                                                                                                 |
+| `The OAuth credentials "X" need a Client ID…`            | The Application Registry record chosen on the Connection Config is incomplete |
+| `Atlassian refused the OAuth credentials`                | Client ID/secret mismatch, or the app hasn't been authorized against your Confluence site                                                                                                               |
 | Publish returns HTTP 400                                 | Usually malformed ADF. Inspect `request_payload` on the Publish Run, and validate the ADF against the [Atlassian ADF viewer](https://developer.atlassian.com/cloud/jira/platform/apis/document/viewer/) |
 | Duplicate pages appearing                                | Using `by_stored_page_id` after Page Link records were deleted. Switch to `by_title_in_space` or repair the links                                                                                       |
 | Update returns HTTP 409                                  | Version conflict — the page changed in Confluence between the version read and the write                                                                                                                |
@@ -591,9 +587,9 @@ Documented so they're deliberate choices rather than surprises.
 **Behavioural**
 
 1. _(Resolved)_ The subflow's skip branch now ends the flow after assigning `skipped`.
-2. **Table and list block filters are ignored.** `ContentBuilder` reads `source_query`, but that column was deleted from Content Block; the form shows `condition`, which nothing reads. Fix planned: read `condition` and lengthen it from 40 characters.
+2. _(Resolved)_ Table and list blocks now filter by `condition`.
 3. **Block type `script` has no implementation.** The choice, the field, and the UI policy exist; `_buildBlockNodes` has no case, so the block silently renders nothing.
-4. **The connection alias is dead code.** `sys_alias` `x_2356682_conflu_0.Confluence` and `initialize()`'s `ALIAS_NAME` / `oauthProfileSysId` lookup are never used — `_makeRequest` fetches a token manually and sets the `Authorization` header itself. Harmless, but it costs a `GlideRecord` query per instantiation and misleads readers.
+4. **The connection alias is unused.** Nothing reads `sys_alias` `x_2356682_conflu_0.Confluence`.
 5. **`_getSourceRecords` re-queries per record.** It runs the query, then does a fresh `GlideRecord.get()` for each result to get a detached copy. Correct, but O(2n) queries on large result sets.
 6. **`by_title_in_space` costs one API call per record.** On a bulk run over hundreds of records this is the dominant cost. `by_stored_page_id` avoids the lookup when a Page Link already exists.
 7. **No retry logic.** The `retried` status choice exists on Publish Run but nothing sets it.
@@ -606,15 +602,15 @@ Documented so they're deliberate choices rather than surprises.
 
 **Security**
 
-11. **Rotate the old Atlassian credentials.** The packaged OAuth record is now blank, but earlier commits in this public repository contain the previous Client ID and an instance-encrypted Client Secret. Moving the OAuth record out of the app is planned.
-12. **Hardcoded scope sys_id.** `_getAccessToken()` and `_getOAuthProfileSysId()` embed `73a6e740c1c6a7dbbb25f741942a9994` as a literal. Prefer `gs.getCurrentScopeName()` or a system property so the code survives being repackaged.
+11. _(Resolved)_ Credentials are no longer part of the app. Earlier commits in this public repository contain an old Client ID and encrypted secret, which were rotated on 2026-12-30.
+12. _(Resolved)_ The hardcoded scope sys_id lookups were removed.
 13. **All five tables are `public` access with no ACLs in the app.** Publish Runs store request payloads and error bodies; Connection Config stores the Cloud ID. Add scoped ACLs before this reaches a production instance.
 
 ---
 
 ## Repository layout
 
-This is a **ServiceNow SDK project** created from the SDK's AIUX template. The app's records are XML files that the SDK packages as they are; the AIUX interface is only a placeholder page so far.
+This is a **ServiceNow SDK project** created from the SDK's AIUX template. Tables, scripts, the button and the subflow are SDK source; the remaining records are XML files packaged as they are. The AIUX interface is only a placeholder page so far.
 
 ```
 /
@@ -622,13 +618,15 @@ This is a **ServiceNow SDK project** created from the SDK's AIUX template. The a
 ├── aiux.json              # AIUX app settings and access rules
 ├── package.json           # commands and dependencies
 ├── src/
-│   ├── plugin-xmls/       # the app: tables, scripts, flows, forms, choices (249 XML files)
+│   ├── fluent/            # tables, script includes, publish button, subflow and its action
+│   ├── plugin-xmls/       # everything else: forms, lists, menu, policies, older flow actions
 │   └── lux/               # AIUX interface (placeholder home page, admins only)
+├── test/                  # script include tests (run locally with fake ServiceNow and Confluence)
 ├── tools/rescope.py       # creates a copy under another vendor code (see below)
 └── AGENTS.md, .claude/    # guidance for AI coding agents
 ```
 
-Records under `src/plugin-xmls/update/` are named `<table>_<sys_id>.xml`, for example `sys_script_include_*`, `sys_hub_flow_*` and `sys_ui_policy_*`.
+Records under `src/plugin-xmls/update/` are named `<table>_<sys_id>.xml`, for example `sys_ui_section_*` and `sys_ui_policy_*`. Don't add XML for a table or column defined in `src/fluent/`: the build lets the XML win without a warning.
 
 ### Build and install
 
@@ -640,6 +638,7 @@ npm install
 npx now-sdk auth --add <instance-url> --type basic --alias <alias>   # first time only
 npm run build
 npm run lint
+npm test
 npm run deploy -- --auth <alias>
 ```
 

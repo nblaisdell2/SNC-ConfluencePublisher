@@ -163,7 +163,7 @@ Selecting a Connection Config auto-fills **Target Space Key** from its default (
 
 ### 6. Add Content Blocks (unless using Template mode)
 
-**Related list on the Publishing Definition → Content Blocks → New.** Blocks render in `sys_created_on` order. See [Content block reference](#content-block-reference).
+**Related list on the Publishing Definition → Content Blocks → New.** Blocks appear from the lowest **Order** to the highest. See [Content block reference](#content-block-reference).
 
 ### 7. Publish
 
@@ -180,7 +180,7 @@ Publishing reads source records **without checking access rules (ACLs)**, so any
 
 ### 9. Cross-scope privileges
 
-The app ships with `sys_scope_privilege` records granting read on `oauth_entity`, `oauth_entity_profile`, `problem`, and `sc_task`, plus execute on the `RESTMessageV2`, `GlideOAuthClient`, and `GlideRecord` scriptables it uses. **Publishing from a source table not already covered will prompt for a new cross-scope privilege on first run** — approve it in _System Applications → Application Restricted Caller Access_.
+The app ships with `sys_scope_privilege` records granting read on `oauth_entity`, plus execute on the platform APIs it uses, such as `RESTMessageV2` and `GlideRecord`. **Publishing from a source table not already covered will prompt for a new cross-scope privilege on first run** — approve it in _System Applications → Application Restricted Caller Access_.
 
 ---
 
@@ -281,7 +281,7 @@ new x_2356682_conflu_0.ConfluencePublisher().publish(
 
 The document is deep-cloned per record and `${field}` placeholders inside text nodes are resolved against that record. Content Blocks are ignored.
 
-> Only reachable from server script — the Flow Action `Build Page Content` does not expose this mode.
+> Only reachable from server script.
 
 ### 2. Template mode
 
@@ -294,11 +294,11 @@ Triggered when **Template Page ID** is set on the definition.
    - Anything else has its placeholders **resolved inline** as text. A block that renders to a single simple paragraph gets inlined as plain text; a complex block (table, list, panel) that can't be inlined renders the literal marker `[Block: name]`.
    - Placeholders with no matching block resolve to the source record's field display value.
 
-If the template fetch fails, the Flow Action falls back to Content Blocks mode with a warning; the Script Include path aborts with an error message instead.
+If the template cannot be read, publishing stops with an error and no page is changed.
 
 ### 3. Content Blocks mode (default)
 
-No template configured — all blocks for the definition are rendered in `sys_created_on` order and concatenated into a single ADF document.
+No template configured — all blocks for the definition are rendered by `order`, then `sys_created_on`, and concatenated into a single ADF document.
 
 ---
 
@@ -357,7 +357,7 @@ One piece of page content. See [Content block reference](#content-block-referenc
 | ----------------------- | --------------------------------- | ---- | --------- | ------- | ---------------------------------------------------------------------------- |
 | `name`                  | String                            | 100  | ✅        |         | Display value; **also the placeholder key in Template mode**                 |
 | `publishing_definition` | Reference → Publishing Definition |      |           |         | Parent                                                                       |
-| `type`                  | Choice                            | 40   | ✅        | `label` | `table`, `code`, `link`, `label`, `bullet_list`, `panel`, `status`, `script` |
+| `type`                  | Choice                            | 40   | ✅        | `label` | `table`, `code`, `link`, `label`, `bullet_list`, `panel`, `status` |
 | `static_value`          | String                            | 1000 |           |         | Literal text; supports `${field}`                                            |
 | `source_table`          | Table Name                        | 80   |           |         | For `table` / `bullet_list`                                                  |
 | `condition`             | Conditions                        | 4000 |           |         | Filter for table and list blocks; supports `${field}`                        |
@@ -365,8 +365,10 @@ One piece of page content. See [Content block reference](#content-block-referenc
 | `column_labels`         | String                            | 500  |           |         | Comma-separated headers; defaults to `columns`                               |
 | `max_rows`              | Integer                           |      |           | `50`    | Row cap for dynamic queries                                                  |
 | `code_source_field`     | String                            | 80   |           |         | Field to pull code text from                                                 |
-| `code_language`         | Choice                            | 40   |           |         | 62 languages; **reused as panel type and status colour**                     |
-| `script`                | Script                            | 8000 |           |         | ⚠️ Field exists but no builder implementation                                |
+| `code_language`         | Choice                            | 40   |           |         | 62 languages; code blocks only                                               |
+| `order`                 | Integer                           |      |           | `100`   | Lowest first; blocks with the same order follow creation order               |
+| `panel_type`            | Choice                            | 40   |           | `info`  | `info`, `note`, `success`, `warning`, `error`                                |
+| `status_color`          | Choice                            | 40   |           | `neutral` | `neutral`, `blue`, `green`, `yellow`, `red`, `purple`                      |
 
 ### `x_2356682_conflu_0_page_link` — Page Link
 
@@ -392,7 +394,7 @@ Audit log and work queue. One row per publish of a record; retries update the sa
 | `publishing_definition`      | Reference          |         |                                                |
 | `source_table` / `source_id` | String             | 80 / 32 |                                                |
 | `operation`                  | Choice             | 40      | `create` / `update`; blank if skipped or failed before a page was sent |
-| `status`                     | Choice (mandatory) | 40      | `queued` / `in_progress` / `success` / `error` / `skipped` (`retried` is unused) |
+| `status`                     | Choice (mandatory) | 40      | `queued` / `in_progress` / `success` / `error` / `skipped` |
 | `retry_count`                | Integer            |         | Times the run was put back in the queue        |
 | `next_attempt`               | Date/Time          |         | Earliest time of the next retry                |
 | `http_status`                | Integer            |         | Blank when no page request was answered        |
@@ -420,7 +422,7 @@ Audit log and work queue. One row per publish of a record; retries update the sa
 | `resumeQueue()` | Restarts due runs and closes interrupted ones. Called by the scheduled job |
 | `publishRecord(definitionSysId, sourceTable, sourceSysId)` | Publishes one record and returns `{ status, page_id, page_url, error_message }`. Never throws |
 
-**Internal (also called directly by the Flow Actions):**
+**Internal:**
 
 | Method                                             | Purpose                                                                                          |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -437,7 +439,7 @@ Audit log and work queue. One row per publish of a record; retries update the sa
 | `_createPage(...)` / `_updatePage(...)`            | `POST` / `PUT` against v2 pages                                                                  |
 | `_makeRequest(method, cloudId, path, body)`        | Sends a request, replacing a rejected token once. Throws if there is no token or Confluence is busy |
 | `_getAccessToken(cloudId)`                         | Manual `client_credentials` token request with `audience=api.atlassian.com`; cached until rejected |
-| `_upsertPageLink(...)` / `_logPublishRun(...)`     | Tracking writes                                                                                  |
+| `_upsertPageLink(...)` / `_savePublishRun(...)`    | Tracking writes                                                                                  |
 | `_resolveTemplate(template, sourceGr)`             | `${field}` substitution, display value preferred                                                 |
 
 **Error handling:** the internal methods throw an `Error` with a readable message. `publish()` and `publishRecord()` catch it and save it as a Publish Run, and one bad record doesn't stop a bulk run.
@@ -465,15 +467,7 @@ Tells the button how many records would be published. Requires the user role.
 
 ### Actions
 
-The subflow uses **Publish Record** (`publishing_definition`, `source_table`, `source_record_id` → `status`, `page_id`, `page_url`, `error_message`). The actions below are separate building blocks for custom flows and are not used by the shipped subflow.
-
-| Action                         | Inputs                                                                                                                                                                                                                | Outputs                                                                                                                       | Notes                                                                                                                                                                                |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Get Publishing Context**     | `source_table`, `source_record_id`, `publishing_definition` (all mandatory)                                                                                                                                           | `operation`, `cloud_id`, `space_id`, `page_title`, `existing_page_id`, `current_version`, `parent_page_id`, `connection_name` | Fails if the definition, connection or space is not usable                                                                          |
-| **Build Page Content**         | `source_table`, `source_record_id`, `publishing_definition` (all mandatory)                                                                                                                                           | `adf_content` (JSON string)                                                                                                   | Chooses template vs. blocks; fails if the template cannot be read                                                                                                                     |
-| **Publish Page to Confluence** | `cloud_id`, `space_id`, `page_title`, `adf_content`, `operation` (mandatory); `parent_page_id`, `existing_page_id`, `current_version`, `version_message`, `source_table`, `source_record_id`, `publishing_definition` | `status`, `page_id`, `page_url`, `version`, `error_message`                                                                   | Also writes the Publish Run and Page Link. Any `operation` other than `create`/`update` returns `status = 'error'`                                                                   |
-| **Append Content to ADF**      | `adf_document`, `content_to_append` (mandatory); `insert_position` (`start` / `end`, defaults `end`)                                                                                                                  | `adf_document`                                                                                                                | **Extension hook.** Pure JSON merge — no ServiceNow or Confluence access. Drop it between Build and Publish in your own flow to inject custom nodes. Not used by the shipped subflow |
-| **Test Confluence Action**     | —                                                                                                                                                                                                                     | `space_list`                                                                                                                  | Development scratch action; safe to delete                                                                                                                                           |
+The subflow uses **Publish Record** (`publishing_definition`, `source_table`, `source_record_id` → `status`, `page_id`, `page_url`, `error_message`). It is the app's only flow action.
 
 ### Subflow — `Publish Record to Confluence`
 
@@ -489,7 +483,7 @@ The reusable unit — call this from your own flows rather than the actions indi
 
 ### Flows
 
-**`Sample - Publish Incident to Confluence on Update`** _(published, active)_
+**`Sample - Publish Incident to Confluence on Update`** _(turned off)_
 
 | Step    | Detail                                                                                                                      |
 | ------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -500,11 +494,7 @@ The reusable unit — call this from your own flows rather than the actions indi
 | 4       | **If** subflow `status = error`                                                                                             |
 | 5       | **Log** at `error`: `Confluence publish failed for incident {{number}}: {{error_message}}`                                  |
 
-A working reference implementation — copy it as the starting point for a real flow. **Its trigger is set to run once per incident**, so later updates to the same incident are not published. Change **Run Trigger** in your copy to publish every update.
-
-**`Problem Reviews to Confluence`** _(draft, inactive)_
-
-Work in progress. Uses a custom **trigger template** (`Problem Reviews`) that pre-configures a create-or-update trigger on `problem` with `active=true` and allows additional conditions. The flow body is not yet built out.
+An example — copy it as the starting point for a real flow. **Its trigger is set to run once per incident**, so later updates to the same incident are not published. Change **Run Trigger** in your copy to publish every update.
 
 ---
 
@@ -514,12 +504,13 @@ Work in progress. Uses a custom **trigger template** (`Problem Reviews`) that pr
 | ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | **UI Action** `Publish to Confluence` | Publishing Definition | Form button on saved, active definitions; needs the user role. Shows the record count and asks for confirmation, then calls `publish()` |
 | **Client Script** `Pre-populate Target Space Key from Connection Config` | Publishing Definition | `onChange` on `connection_config` — copies `default_space_key` into `target_space_key` and shows an info message            |
-| **UI Policy** `Show table fields`                                        | Content Block         | `type=table` → shows `source_table`, `condition`, `columns`, `column_labels`, `max_rows`, `condition`                    |
+| **UI Policy** `Show table fields`                                        | Content Block         | `type IN table,bullet_list` → shows `source_table`, `condition`, `columns`, `column_labels`, `max_rows`                     |
 | **UI Policy** `Show code fields`                                         | Content Block         | `type=code` → shows `code_source_field`, `code_language`                                                                    |
-| **UI Policy** `Show static value`                                        | Content Block         | `type IN code,link,label,panel,status` → shows `static_value`                                                               |
-| **UI Policy** `Show script field`                                        | Content Block         | `type=script` → shows `script`                                                                                              |
+| **UI Policy** `Show static value`                                        | Content Block         | `type IN code,link,label,bullet_list,panel,status` → shows `static_value`                                                               |
+| **UI Policy** `Show panel type`                                          | Content Block         | `type=panel` → shows `panel_type`                                                                                           |
+| **UI Policy** `Show status color`                                        | Content Block         | `type=status` → shows `status_color`                                                                                        |
 
-All four UI policies have `reverse_if_false = true`, so fields hide again when the type changes.
+All UI policies have `reverse_if_false = true`, so fields hide again when the type changes.
 
 ### Application menu
 
@@ -549,11 +540,9 @@ The menu needs the user role. **Create New Definition** and **Configuration** ne
 | **Code**        | `codeBlock`               | `code_source_field` **or** `static_value`, `code_language`             | Field wins over static. Language defaults to `none`                                                                                                                                                                                                       |
 | **Table**       | `table`                   | `source_table`, `condition`, `columns`, `column_labels`, `max_rows` | Header row from labels (falls back to column names), then one row per record. Cells use display values. `source_table` defaults to the source record's own table. `condition` supports `${field}` — that's how you scope a table to the current record |
 | **Bullet List** | `bulletList`              | `static_value` **or** `source_table` + `columns` + `condition`      | Static: newline-separated items. Dynamic: one item per record using the **first** column. Returns nothing if empty                                                                                                                                        |
-| **Panel**       | `panel`                   | `static_value`, `code_language` (as `panelType`)                       | Set `code_language` to `info`, `note`, `warning`, `success`, or `error`. Defaults to `info`                                                                                                                                                               |
-| **Status**      | `paragraph` > `status`    | `static_value`, `code_language` (as colour)                            | Set `code_language` to `neutral`, `green`, `yellow`, `red`, `blue`, or `purple`. Defaults to `neutral`                                                                                                                                                    |
-| **Script**      | —                         | `script`                                                               | ⚠️ **Not implemented** — no case in the dispatcher, renders nothing                                                                                                                                                                                       |
+| **Panel**       | `panel`                   | `static_value`, `panel_type` | |
+| **Status**      | `paragraph` > `status`    | `static_value`, `status_color` | |
 
-> The `code_language` field doing triple duty as language / panel type / status colour is deliberate but non-obvious. Note it in your block names.
 
 ---
 
@@ -601,11 +590,11 @@ Documented so they're deliberate choices rather than surprises.
 
 1. _(Resolved)_ The subflow's skip branch now ends the flow after assigning `skipped`.
 2. _(Resolved)_ Table and list blocks now filter by `condition`.
-3. **Block type `script` has no implementation.** The choice, the field, and the UI policy exist; `_buildBlockNodes` has no case, so the block silently renders nothing.
-4. **The connection alias is unused.** Nothing reads `sys_alias` `x_2356682_conflu_0.Confluence`.
+3. _(Resolved)_ The unimplemented `script` block type was removed.
+4. _(Resolved)_ The unused connection alias was removed.
 5. _(Resolved)_ Source records are read once, when they are published.
 6. _(Resolved)_ `by_stored_page_id` is the default. Both strategies read the page once per record.
-7. _(Resolved)_ 429 and 503 replies are retried. The `retried` status choice is still unused.
+7. _(Resolved)_ 429 and 503 replies are retried. The unused `retried` status choice was removed.
 
 8. _(Resolved)_ Pages the app did not publish are not overwritten unless the definition allows it.
 9. _(Resolved)_ Bulk publishing needs a condition, has a record limit and asks for confirmation.
@@ -613,8 +602,8 @@ Documented so they're deliberate choices rather than surprises.
 **Artifacts to remove**
 
 10. _(Resolved)_ `OAuthConfluenceUtil` was deleted from the app.
-11. **`Test Confluence Action`** — development scratch action with a single `space_list` output.
-12. **`Problem Reviews to Confluence`** — draft/inactive flow with only a trigger.
+11. _(Resolved)_ `Test Confluence Action` and four unused flow actions were removed.
+12. _(Resolved)_ The draft `Problem Reviews to Confluence` flow was removed.
 
 **Security**
 
@@ -634,8 +623,8 @@ This is a **ServiceNow SDK project** created from the SDK's AIUX template. Table
 ├── aiux.json              # AIUX app settings and access rules
 ├── package.json           # commands and dependencies
 ├── src/
-│   ├── fluent/            # tables, scripts, roles, access rules, queue, publish button, subflow
-│   ├── plugin-xmls/       # everything else: forms, lists, menu, policies, older flow actions
+│   ├── fluent/            # tables, scripts, roles, access rules, queue, publish button, subflow, on-instance tests
+│   ├── plugin-xmls/       # everything else: forms, lists, menu, policies, sample flow
 │   └── lux/               # AIUX interface (placeholder home page, admins only)
 ├── test/                  # script include tests (run locally with fake ServiceNow and Confluence)
 ├── tools/rescope.py       # creates a copy under another vendor code (see below)
@@ -659,6 +648,12 @@ npm run deploy -- --auth <alias>
 ```
 
 Then complete the [Setup](#setup) steps. Changes made directly on the instance are not in this repo until they are pulled back with `now-sdk transform`.
+
+### Tests
+
+`npm test` runs the scripts locally against a fake ServiceNow and Confluence.
+
+The app also ships an Automated Test Framework suite, **Confluence Publisher**, which checks page content, publish limits and both roles with real queries and access rules. It never contacts Confluence. To run it on a non-production instance, turn on test execution (`sn_atf.runner.enabled`) under **Automated Test Framework > Administration > Properties**, then open the suite and select **Run Test Suite**.
 
 ### AIUX interface status
 

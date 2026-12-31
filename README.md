@@ -5,8 +5,8 @@ A ServiceNow scoped application that publishes record data from any ServiceNow t
 |                    |                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------- |
 | **Application**    | Confluence Publisher                                                            |
-| **Scope**          | `x_1295779_conflu_0`                                                            |
-| **Package sys_id** | `179c1ee2932e075045f0f3255d03d65f`                                              |
+| **Scope**          | `x_2356682_conflu_0`                                                            |
+| **Package sys_id** | `73a6e740c1c6a7dbbb25f741942a9994`                                              |
 | **Confluence API** | Cloud REST API **v2** (`/wiki/api/v2/...`), with a v1 fallback for space lookup |
 | **Page format**    | ADF (Atlas Document Format)                                                     |
 | **Auth**           | Atlassian OAuth 2.0, `client_credentials` grant, service-account style          |
@@ -49,7 +49,7 @@ From there the app can:
 
 ```mermaid
 flowchart TD
-    subgraph SN["ServiceNow — scope x_1295779_conflu_0"]
+    subgraph SN["ServiceNow — scope x_2356682_conflu_0"]
         UIA["UI Action:<br/>Publish to Confluence"]
         FLOW["Flow Designer flow<br/>(trigger of your choice)"]
         SUB["Subflow:<br/>Publish Record to Confluence"]
@@ -131,7 +131,7 @@ Returns `{"cloudId":"..."}`. You'll need this for the Connection Config record.
 | Redirect URL       | `https://<your-instance>.service-now.com/oauth_redirect.do`                    |
 | Application        | Confluence Publisher (so `sys_scope` matches)                                  |
 
-`ConfluencePublisher._getAccessToken()` reads this record directly by `name = 'Confluence Publisher'` **and** `sys_scope = 179c1ee2932e075045f0f3255d03d65f`, decrypts the secret, and posts the token request itself (rather than going through `GlideOAuthClient`) so it can add the `audience` parameter Atlassian requires.
+`ConfluencePublisher._getAccessToken()` reads this record directly by `name = 'Confluence Publisher'` **and** `sys_scope = 73a6e740c1c6a7dbbb25f741942a9994`, decrypts the secret, and posts the token request itself (rather than going through `GlideOAuthClient`) so it can add the `audience` parameter Atlassian requires.
 
 A default **OAuth Entity Profile** (`Confluence Publisher default_profile`, grant type `client_credentials`) ships with the app.
 
@@ -229,7 +229,6 @@ The `Publish Record to Confluence` subflow, step by step:
 | 4   | **Publish Page to Confluence** | Makes the create/update call, writes the Publish Run and Page Link                                                         |
 | 5   | **Assign Subflow Outputs**     | Maps `page_id`, `page_url`, `status`, `error_message` from the publish step                                                |
 
-> ⚠️ See [Known gaps](#known-gaps-and-cleanup-candidates) — the `If skip` branch assigns outputs but does not stop the flow, so steps 3–5 still execute.
 
 ### Create vs. update vs. skip
 
@@ -280,7 +279,7 @@ var adf = {
   ],
 };
 
-new x_1295779_conflu_0.ConfluencePublisher().publish(
+new x_2356682_conflu_0.ConfluencePublisher().publish(
   "<definition_sys_id>",
   adf,
 );
@@ -321,7 +320,7 @@ erDiagram
 
 All five tables are standalone (no `super_class`), non-extensible, `public` access, with `create_access_controls = false`.
 
-### `x_1295779_conflu_0_connection_config` — Connection Config
+### `x_2356682_conflu_0_connection_config` — Connection Config
 
 Confluence site connection details. Referenced by every Publishing Definition.
 
@@ -332,7 +331,7 @@ Confluence site connection details. Referenced by every Publishing Definition.
 | `cloud_id`          | String | 100  |           | **Effectively required** — publishing aborts without it                    |
 | `default_space_key` | String | 40   |           | Fallback space key                                                         |
 
-### `x_1295779_conflu_0_publishing_definition` — Publishing Definition
+### `x_2356682_conflu_0_publishing_definition` — Publishing Definition
 
 The central configuration record.
 
@@ -353,7 +352,7 @@ The central configuration record.
 
 **Related lists:** Content Blocks, Publish Runs, Page Links.
 
-### `x_1295779_conflu_0_content_block` — Content Block
+### `x_2356682_conflu_0_content_block` — Content Block
 
 One piece of page content. See [Content block reference](#content-block-reference) for which fields each type uses.
 
@@ -373,7 +372,7 @@ One piece of page content. See [Content block reference](#content-block-referenc
 | `code_language`         | Choice                            | 40   |           |         | 62 languages; **reused as panel type and status colour**                     |
 | `script`                | Script                            | 8000 |           |         | ⚠️ Field exists but no builder implementation                                |
 
-### `x_1295779_conflu_0_page_link` — Page Link
+### `x_2356682_conflu_0_page_link` — Page Link
 
 Maps a ServiceNow record to the Confluence page it produced. Upserted on every successful publish.
 
@@ -388,7 +387,7 @@ Maps a ServiceNow record to the Confluence page it produced. Upserted on every s
 
 The uniqueness key is the triple `(source_table, source_id, publishing_definition)` — the same record can have separate pages under different definitions.
 
-### `x_1295779_conflu_0_publish_run` — Publish Run
+### `x_2356682_conflu_0_publish_run` — Publish Run
 
 Append-only audit log. One row per attempt, success or failure.
 
@@ -411,7 +410,7 @@ Append-only audit log. One row per attempt, success or failure.
 
 ### `ConfluencePublisher`
 
-`x_1295779_conflu_0.ConfluencePublisher` — orchestrator, API client, and audit writer. `package_private`, not client-callable.
+`x_2356682_conflu_0.ConfluencePublisher` — orchestrator, API client, and audit writer. `package_private`, not client-callable.
 
 **Public:**
 
@@ -443,7 +442,7 @@ Append-only audit log. One row per attempt, success or failure.
 
 ### `ContentBuilder`
 
-`x_1295779_conflu_0.ContentBuilder` — pure ADF assembly. Makes no HTTP calls.
+`x_2356682_conflu_0.ContentBuilder` — pure ADF assembly. Makes no HTTP calls.
 
 | Method                                                                                                                                        | Purpose                                                                                      |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -487,7 +486,7 @@ The reusable unit — call this from your own flows rather than the actions indi
 | Step    | Detail                                                                                                                      |
 | ------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Trigger | Record **Created or Updated** on `incident`, condition `priority=1`                                                         |
-| 1       | **Look Up Record** on `x_1295779_conflu_0_publishing_definition` where `source_table=incident^active=true`, use first match |
+| 1       | **Look Up Record** on `x_2356682_conflu_0_publishing_definition` where `source_table=incident^active=true`, use first match |
 | 2       | **If** definition `sys_id` `ISNOTEMPTY`                                                                                     |
 | 3       | Call subflow **Publish Record to Confluence**                                                                               |
 | 4       | **If** subflow `status = error`                                                                                             |
@@ -591,62 +590,72 @@ Documented so they're deliberate choices rather than surprises.
 
 **Behavioural**
 
-1. **The subflow's skip branch doesn't stop the flow.** The `If operation = skip` block assigns `status = skipped`, but there's no Return/End Flow inside it — so Build and Publish run anyway. `Publish Page to Confluence` then returns `status = 'error'` with `Invalid operation: skip`, and the final Assign Outputs overwrites the `skipped` values. **Fix:** add an _End Flow_ step inside the If branch, or wrap steps 3–5 in an `Else`.
-2. **`content_block.condition` is unused.** The UI policy exposes it for `type=table`, but `ContentBuilder` reads `source_query`. The `condition` field appears to predate `source_query`. Either remove it or hide it.
+1. _(Resolved)_ The subflow's skip branch now ends the flow after assigning `skipped`.
+2. **Table and list block filters are ignored.** `ContentBuilder` reads `source_query`, but that column was deleted from Content Block; the form shows `condition`, which nothing reads. Fix planned: read `condition` and lengthen it from 40 characters.
 3. **Block type `script` has no implementation.** The choice, the field, and the UI policy exist; `_buildBlockNodes` has no case, so the block silently renders nothing.
-4. **The connection alias is dead code.** `sys_alias` `x_1295779_conflu_0.Confluence` and `initialize()`'s `ALIAS_NAME` / `oauthProfileSysId` lookup are never used — `_makeRequest` fetches a token manually and sets the `Authorization` header itself. Harmless, but it costs a `GlideRecord` query per instantiation and misleads readers.
+4. **The connection alias is dead code.** `sys_alias` `x_2356682_conflu_0.Confluence` and `initialize()`'s `ALIAS_NAME` / `oauthProfileSysId` lookup are never used — `_makeRequest` fetches a token manually and sets the `Authorization` header itself. Harmless, but it costs a `GlideRecord` query per instantiation and misleads readers.
 5. **`_getSourceRecords` re-queries per record.** It runs the query, then does a fresh `GlideRecord.get()` for each result to get a detached copy. Correct, but O(2n) queries on large result sets.
 6. **`by_title_in_space` costs one API call per record.** On a bulk run over hundreds of records this is the dominant cost. `by_stored_page_id` avoids the lookup when a Page Link already exists.
 7. **No retry logic.** The `retried` status choice exists on Publish Run but nothing sets it.
 
 **Artifacts to remove**
 
-8. **`OAuthConfluenceUtil`** _(in `author_elective_update/`)_ — an unused `OAuthUtil` subclass still pointing at **Google** OAuth endpoints with a hardcoded `name=jackson` query parameter. Clearly scratch work; nothing references it.
+8. _(Resolved)_ `OAuthConfluenceUtil` was deleted from the app.
 9. **`Test Confluence Action`** — development scratch action with a single `space_list` output.
 10. **`Problem Reviews to Confluence`** — draft/inactive flow with only a trigger.
 
 **Security**
 
-11. **The OAuth entity is committed to a public repository.** `update/oauth_entity_073449e093fe439045f0f3255d03d6b6.xml` contains the plaintext **Client ID** and the instance-encrypted **Client Secret**, and the redirect URL leaks the PDI hostname. The secret is encrypted with an instance KMF key and isn't directly usable, but the Client ID is exposed and the record shouldn't be in source control at all. **Recommended:** rotate the Atlassian credentials, exclude `oauth_entity` from the app's tracked files, and document the OAuth entity as a manual post-install setup step.
-12. **Hardcoded scope sys_id.** `_getAccessToken()` and `_getOAuthProfileSysId()` embed `179c1ee2932e075045f0f3255d03d65f` as a literal. Prefer `gs.getCurrentScopeName()` or a system property so the code survives being repackaged.
+11. **Rotate the old Atlassian credentials.** The packaged OAuth record is now blank, but earlier commits in this public repository contain the previous Client ID and an instance-encrypted Client Secret. Moving the OAuth record out of the app is planned.
+12. **Hardcoded scope sys_id.** `_getAccessToken()` and `_getOAuthProfileSysId()` embed `73a6e740c1c6a7dbbb25f741942a9994` as a literal. Prefer `gs.getCurrentScopeName()` or a system property so the code survives being repackaged.
 13. **All five tables are `public` access with no ACLs in the app.** Publish Runs store request payloads and error bodies; Connection Config stores the Cloud ID. Add scoped ACLs before this reaches a production instance.
 
 ---
 
 ## Repository layout
 
-This repo is a **ServiceNow source-control export**, not a hand-authored codebase. Files are generated by the instance and checksum-verified — editing them outside ServiceNow will break the import.
+This is a **ServiceNow SDK project** created from the SDK's AIUX template. The app's records are XML files that the SDK packages as they are; the AIUX interface is only a placeholder page so far.
 
 ```
 /
-├── sn_source_control.properties        # points at the app folder
-├── README.md
-└── 179c1ee2932e075045f0f3255d03d65f/   # app sys_id
-    ├── update/                         # 237 XML records — the app itself
-    ├── dictionary/                     # 5 table definitions
-    └── author_elective_update/         # author-elected records (choices, later additions)
+├── now.config.json        # scope and app sys_id (keep scopeId: it ties the project to the installed app)
+├── aiux.json              # AIUX app settings and access rules
+├── package.json           # commands and dependencies
+├── src/
+│   ├── plugin-xmls/       # the app: tables, scripts, flows, forms, choices (249 XML files)
+│   └── lux/               # AIUX interface (placeholder home page, admins only)
+├── tools/rescope.py       # creates a copy under another vendor code (see below)
+└── AGENTS.md, .claude/    # guidance for AI coding agents
 ```
 
-Notable file groups under `update/`:
+Records under `src/plugin-xmls/update/` are named `<table>_<sys_id>.xml`, for example `sys_script_include_*`, `sys_hub_flow_*` and `sys_ui_policy_*`.
 
-| Prefix                                                | Contents                                                            |
-| ----------------------------------------------------- | ------------------------------------------------------------------- |
-| `sys_db_object_*`                                     | The 5 table definitions                                             |
-| `sys_dictionary_*`                                    | Column definitions                                                  |
-| `sys_hub_flow_*`                                      | Subflow + 2 flows                                                   |
-| `sys_hub_action_type_definition_*`                    | The 5 Flow Actions (inputs, outputs, and step scripts are embedded) |
-| `sys_script_include_*`                                | `ConfluencePublisher`, `ContentBuilder`                             |
-| `oauth_entity*`                                       | OAuth registration and profile — see security note above            |
-| `sys_scope_privilege_*`                               | Cross-scope privileges                                              |
-| `sys_ui_policy*`, `sys_ui_section_*`, `sys_ui_list_*` | Form and list layouts                                               |
+### Build and install
 
-### Installing from this repo
+Requires Node 24.14.1 or later, and an instance on a release that includes the AI Experience Framework (tested on Australia).
 
-1. **Studio → Source Control → Import from Source Control**
-2. Repo URL: `https://github.com/nblaisdell2/SNC-ConfluencePublisher`, branch `main`
-3. Provide GitHub credentials, then apply the remote changes
-4. Complete the [Setup](#setup) steps — particularly the OAuth entity, which must be reconfigured with valid credentials for your own Atlassian app
+```bash
+fnm use                                   # or any Node 24
+npm install
+npx now-sdk auth --add <instance-url> --type basic --alias <alias>   # first time only
+npm run build
+npm run lint
+npm run deploy -- --auth <alias>
+```
+
+Then complete the [Setup](#setup) steps. Changes made directly on the instance are not in this repo until they are pulled back with `now-sdk transform`.
+
+### Installing under another company's vendor code
+
+A scope is tied to a company's vendor code (`glide.appcreator.company.code`), and an instance rejects apps with another company's code. `tools/rescope.py` creates a copy with a new scope and new record IDs. It currently works on the original XML export, kept under the `xml-export` tag, so changes made since then are not included:
+
+```bash
+git worktree add ../confluence-export xml-export
+python ../confluence-export/tools/rescope.py --scope x_<code>_conflu --out <new folder>
+```
+
+Updating it to work on this SDK project is planned before the AIUX interface is built.
 
 ---
 
-_Scope `x_1295779_conflu_0`. Confluence Cloud REST API v2._
+_Scope `x_2356682_conflu_0`. Confluence Cloud REST API v2._

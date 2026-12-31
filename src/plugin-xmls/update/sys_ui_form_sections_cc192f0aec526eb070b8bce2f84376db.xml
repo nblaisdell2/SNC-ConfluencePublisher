@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="cc192f0aec526eb070b8bce2f84376db" sys_domain="global" table="x_2356682_conflu_0_publishing_definition" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:37:13</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d7e461a42fcc9c4dd179469c41b67f4d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2356682_conflu_0_publishing_definition" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">cc192f0aec526eb070b8bce2f84376db</sys_ui_form>
+            <sys_ui_section caption="NULL" display_value="" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">e1978ba82b9f14cb044b66e6f350e024</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:37:13</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:37:13</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d4c286ab8850e5936231c377856b5b21</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2356682_conflu_0_publishing_definition" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">cc192f0aec526eb070b8bce2f84376db</sys_ui_form>
+            <sys_ui_section caption="Strategy" display_value="Strategy" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">2e00016778ca687b4c64c239310a595b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:37:13</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:37:13</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>593d60b384d4342f8600079d4efe9273</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2356682_conflu_0_publishing_definition" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">cc192f0aec526eb070b8bce2f84376db</sys_ui_form>
+            <sys_ui_section caption="Trigger conditions" display_value="Trigger conditions" name="x_2356682_conflu_0_publishing_definition" sys_domain="global" view="Default view">268e5c7ea76be3f98c0370b02e9303da</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:37:13</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_2356682_conflu_0_publishing_definition</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-17 15:37:13</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>cc192f0aec526eb070b8bce2f84376db</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2356682_conflu_0_publishing_definition</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+            <sys_update_name>sys_ui_form_sections_cc192f0aec526eb070b8bce2f84376db</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-17 15:37:13</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

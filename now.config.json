@@ -1,0 +1,15 @@
+{
+  "scope": "x_2356682_conflu_0",
+  "scopeId": "73a6e740c1c6a7dbbb25f741942a9994",
+  "name": "Confluence Publisher",
+  "metadataDir": "src/plugin-xmls",
+  "appOutputDir": "dist-metadata/app",
+  "packageSourceCodeOnInstance": true,
+  "staticContent": {
+    "assets": {
+      "./public/**": {
+        "publicPath": "[$config.aiux.basename]/public"
+      }
+    }
+  }
+}

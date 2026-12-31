@@ -1,0 +1,2010 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>timeFromCreateToActivate=26000</attributes>
+        <authored_on_release_version/>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Convenience subflow that chains Get Publishing Context, Build Page Content, and Publish Page to Confluence for a single record</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source>fluent</generation_source>
+        <internal_name>publish_record_to_confluence</internal_name>
+        <label_cache>[{"name":"subflow.publishing_definition","label":"Input➛Publishing Definition","type":"string","base_type":"string","usedInstances":{"cfb938b3-eec4-4650-85a2-c6b6da25f4e3":["publishing_definition"],"acc2853c-f570-486c-a40c-f41acf6779f2":["publishing_definition"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["publishing_definition"]},"attributes":{}},{"name":"subflow.source_record_id","label":"Input➛Source Record ID","type":"string","base_type":"string","usedInstances":{"cfb938b3-eec4-4650-85a2-c6b6da25f4e3":["source_record_id"],"acc2853c-f570-486c-a40c-f41acf6779f2":["source_record_id"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["source_record_id"]},"attributes":{}},{"name":"subflow.source_table","label":"Input➛Source Table","type":"string","base_type":"string","usedInstances":{"cfb938b3-eec4-4650-85a2-c6b6da25f4e3":["source_table"],"acc2853c-f570-486c-a40c-f41acf6779f2":["source_table"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["source_table"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.operation","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛operation","type":"string","base_type":"string","usedInstances":{"09d898d9-d801-44c6-8fff-baf08185709c":["condition"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["operation"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.cloud_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛cloud_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["cloud_id"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.space_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛space_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["space_id"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.page_title","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛page_title","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["page_title"]},"attributes":{}},{"name":"acc2853c-f570-486c-a40c-f41acf6779f2.adf_content","label":"acc2853c-f570-486c-a40c-f41acf6779f2➛adf_content","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["adf_content"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.existing_page_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛existing_page_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["existing_page_id"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.current_version","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛current_version","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["current_version"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.parent_page_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛parent_page_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["parent_page_id"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.page_id","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛page_id","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["page_id"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.page_url","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛page_url","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["page_url"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.status","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛status","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["status"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.error_message","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛error_message","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["error_message"]},"attributes":{}}]</label_cache>
+        <master_snapshot>ffa683e8b9ac41438890eeb30cdd8960</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Publish Record to Confluence</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fe3987e01beb648098a9aecb74ae57dc</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Publish Record to Confluence</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name>sys_hub_flow_fe3987e01beb648098a9aecb74ae57dc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:05</sys_updated_on>
+        <type>subflow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>c5a11a493bba4710c3a8f7c643e45a57</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_variable_value action="delete_multiple" query="document_key=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_element_mapping action="delete_multiple" query="table=var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc^id=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=fe3987e01beb648098a9aecb74ae57dc^sys_idNOT IN846be6b135a6fa18ce6a8e08d0f3650c,b8a2fa29d84711811dfaacd0d4a85838,5342904d62106294000963cfe180d90b"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>source_record_id</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Source Record ID</label>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>846be6b135a6fa18ce6a8e08d0f3650c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=846be6b135a6fa18ce6a8e08d0f3650c"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>source_table</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Source Table</label>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>b8a2fa29d84711811dfaacd0d4a85838</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=b8a2fa29d84711811dfaacd0d4a85838"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>publishing_definition</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Publishing Definition</label>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>5342904d62106294000963cfe180d90b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=5342904d62106294000963cfe180d90b"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=fe3987e01beb648098a9aecb74ae57dc^sys_idNOT INbd22006300aecb15504b4c068d7918c7,01bbaa2ce2e80e0556cbbee18ad01b99,6f0d69bd1145c76c869784d6dae38d45,35fac692bee0b9da684799f8f0119b22"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>page_id</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Page ID</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>bd22006300aecb15504b4c068d7918c7</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=bd22006300aecb15504b4c068d7918c7"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>error_message</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Error Message</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>01bbaa2ce2e80e0556cbbee18ad01b99</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=01bbaa2ce2e80e0556cbbee18ad01b99"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>page_url</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Page URL</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>6f0d69bd1145c76c869784d6dae38d45</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6f0d69bd1145c76c869784d6dae38d45"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>status</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Status</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</model>
+        <model_id>fe3987e01beb648098a9aecb74ae57dc</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>35fac692bee0b9da684799f8f0119b22</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier/>
+        <virtual>false</virtual>
+        <virtual_type/>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=35fac692bee0b9da684799f8f0119b22"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=fe3987e01beb648098a9aecb74ae57dc^sys_idNOT INe83aeba02ac94546aba8e06c52e7f06d,43c3ebe62a42d9f1daf4fa2d9d46d446,60f679c1bd9a8e23b9c4a2f50b7287ba"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Publish Page to Confluence">795b189b96b34868ebfae23fe841facf</action_type>
+        <action_type_parent display_value="Publish Page to Confluence">63bcad98b9347be9bde4e932f9222cf5</action_type_parent>
+        <attributes/>
+        <comment>Create or update Confluence page</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>e83aeba02ac94546aba8e06c52e7f06d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>91dba1ff-d972-471f-bd34-ccd44a0f0366</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu2Z227bOBCGX8XQtR1IPNN3RbIFFthuFk3Rm6IweJpGgCK5OqTJBnn3pSzZkW01qmIU6wtdip75OT/5YURaX56CVN25YBmYJKvsKrbBPLhXSVUPPT0Z0BILjRfOGbIgjIYLQRVaGKaZVYgCcfhim/n87HNtXKwT9fj5BIm1yn1JpcuD5VNgbuPE5i4Nll++zgNf3jIQIIjSNtREOMTACKOxxkQ6iLSWBnmJRGmX+NDLWnf255UfOrZZPq7rkaLM4/Rb+/xXm3izHcxyWxcSzQP3ULrUOl8BqKRw8+BOpVaVWf4YLMu88gO5U/Y6TR53EbdxWnqxoI59KOJ//XQkrOPAeUvGNb/tHlft4jXDcKVK5euoTFnlbai5zWLjimYxrANVJeVld6wJuF6XcZY2KaXSyTY7S6q79O9mIYKdwHav/EhV+CLcuvZZV97agJvb7MfHbZXv43SzJO2PSWZUsntSpV84XZV1PU/P86B4LC4TVRQvk3q3q+9VndKU0E62auqtU0wer8t3pozvXav7PN9hWqyVX6i3YLrNPAHTPYkhTAmlIZPSEhAOLAWvggwCxghVDJOwg+lNrbuHacfmGEzRhOl5YLpW39yqjEvvaTSoL7knoHogMgQrYlxbopjkYURD5ZfchNJxLSTVmmregfUfrzz71FrrszsGWDwBex7AKgsrk6VlXV+XWGUMEhSbBVAeLohgZqFI6B9JpAwwziWgi05yP7JvUhliVkunrZBahJQgiRGV1lAihRIaPLrQYfbd1fvZ5c5dr+Ux1JKJ2vOgNlu7XG3cje6yu9QTmuy+xhCvOCTOAo8kZhxxEAaLUCLCQUnuNKMdXq87vnqsjmGVTqyeB6vuIS5KvzWrzcvyLSfYQ4UTyO2VGgJYgQbmrLRUS+GEP9367k0ASYWkw7R7SPij1Z9tTgvdk23PMozBmb2Oczsy8fz7eTZVntfh9y4v3tSBDwRO+fugR2kIZohCQBBhS1zIQ6wVjihC1krnhOYQdf9FaORnn3dOf7oEY1DmE8pnc1vbbOObG/N+/km3tiOhIY4jhUBSjJGiEHHg1J+IKSKEUu1nZHjv5rbB+KglH9kfQ7GYKD4TitsutLpzReG3soPxMY+/cr0ioCNLsWNIa66E55MjhoELQrhm3etV2xhnH3Yz/7SkMWjJCa1zaZCVTuLitj62+fLjND66cxWVhiT7cdEb2d8Rh1MG3+GGeXSQxkJ4RpRB1HpII214aAgystv7dpPMrroOBgyO+kYQTryey1eCrMr9SuXO+L05fKVvuTsMep3S3ughQKnx93pNJYSYRhooFZoJQp2wOgJhRfcbwEZ/9nGjv/8t4NjMKCyjCcvzwrJx9QqSm4BfwvElcghFYylQf2dXkoLy13V/XAQqiVFYa6bC6BjFT22Z/cWPQhBNCP6vCH79DwdLY0XoHwAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e83aeba02ac94546aba8e06c52e7f06d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Build Page Content">a0b4259563a34e057fbc4b24b068e24a</action_type>
+        <action_type_parent display_value="Build Page Content">f64a47997869d047cd8efd0424148add</action_type_parent>
+        <attributes/>
+        <comment>Build ADF document from content blocks or template</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>43c3ebe62a42d9f1daf4fa2d9d46d446</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>acc2853c-f570-486c-a40c-f41acf6779f2</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1STWvbQBD9K2bPoqwsyZJ8KzGFQmlKXHoJwezHqF5YS+p+JHGF/3tHH5ZNK+L6lBxy3Jk3b96bffcNKdkOyJLUnmtlt6r8uZFQqFI5VZUkII9M+7bfNNbzQldPHyaRhwNipbK1ZvsfV4zUzOB+B4YsGyK2SksDJVnePwRESeQIU5HFqUzzKE3mSZLFGdAwj9M5ncucL2Kk0IyDRui3cclsde7ggkG3r9u2dQZbw/vLQLk+FisjW4lhQODZQSkBtRVMWwjIjpWSucrsydIZjwUDTN6Wej8icKdDMtJin636jeti2uIKQLMC+t743Axn7MvFijmGOrxw3gxQsa2UANufCc0wr93Nea0H3NadxW7EMa6P05X2u/JrfxUyEhx/DSveogioW5+t8sFGsd5WT3dHlZ9U2Z1kaOpKMD2+mMPDce9aPc0hIHZvbzSz9rQU3W5++XaklzAs2/R62xFhVO0+CqceYeA9BGNabeUNXsqAwJ/ZYFKmgvo36OWMTqIvxTPJcpkJDjDPoaBRKuNYcpqEsFjklKf0LJ7rjn921/HPPq9OyZwwc00o5++hfFOh7F29EMgO8F9hPCEvBTFjPKEyCrMIciZjLkNIw4TGRSJiGlL2bxC/DzKnxV8TwOg9gK8ZwIc/fEaWv8UHAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=43c3ebe62a42d9f1daf4fa2d9d46d446"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Get Publishing Context">92ab7f50224162530d3ae1b644c674f7</action_type>
+        <action_type_parent display_value="Get Publishing Context">3d3342eac1cbc770b1f30cb421866ad2</action_type_parent>
+        <attributes/>
+        <comment>Resolve publishing definition and determine operation</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>60f679c1bd9a8e23b9c4a2f50b7287ba</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>cfb938b3-eec4-4650-85a2-c6b6da25f4e3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1STWvbQBD9K2bPosiWrA/fQkyhUJoSl15CMLMfqhfWkrofSVTh/95ZSZZNEXF9Sg457sybN+/NvoeWlLAXZEVqR5U0O1n+2nJRyFJaWZUkIE+gnO+3rXG0UNXzp0nk4YBYLk2toPl5xUgNGvdbocmqJWwnFdeiJKuHx4BIjhwiyRmnxTzK4zmNYp5FjIc0i/IkzUPKE6RQQIVC6PdxyWx97uCCQdvUvm2sxtbw/jpQbo7FSnMvcR4Q8WJFyQVqK0AZEZA9lBxspRuystphQQvgd6VqRgTutEhGPPbFyD+4Lg49rhBolom+Nz63wxn7crEGC6jDMev0AGW7SjJh+jOhGXDK3p7XesBd3VnsRixQdZyulNuX3/qrkJHg+GtYcQZFiNr79MoHG8VmVz3fH1V+lmV3kqGpKgZqfIHFw1FnvZ72EBDTmFsFxpyWotvtb+dHegnDsm2v148wLWt7w6x8EgPvIRjTaiqn8VJaMPyZLSZlKqj/gl7P6CT6UjwpF0uRLjKWxHmSwDwPM86WcZRGYb4osuIsnpuOf3bf8c++rE/JnDBzTSgXH6F8V6HsXb0SyA7wX2E8IS8FkUV5FkHCGcvTZZEtIeIhZAsGICiP04kg/hhkTou/JoDRRwDfMoCPfwE7h7IMxQcAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=60f679c1bd9a8e23b9c4a2f50b7287ba"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=fe3987e01beb648098a9aecb74ae57dc^sys_idNOT IN2aedf075089378657667b721b137106e,7a7183a04c798a80dee8f757f89a5c40,583850d28d89e5c1c54b1bea94fa18d1,81866944246c631e975a07e2f3f26612"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">17a0d2c53bba4710c3a8f7c643e45abd</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Assign Subflow Outputs">df4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned>page_id,page_url,status,error_message</outputs_assigned>
+        <parent_ui_id>09d898d9-d801-44c6-8fff-baf08185709c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>2aedf075089378657667b721b137106e</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>07e8e034-96b1-44a9-bc83-1a2f6d6e4fac</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu2WUU/bMBSF/0rk505K0iRN+oZgk5C6MQHbyzRV1/ZNa+Hame0AXcV/n03SNAP2wNA0HniLj++1z7n5FGVHdOua1tlLfWStWCky/7YjCjZI5qSBFS4FJxNyDbINin/kwjYStl8PClsLyQ2G1u8T32R8t0ND5jsilH9QIBdCXT1V7A+fE8rTNI6LaRwDMprkeZzRjMVFyWdVUrKZ75JAUfrSz95RdHrilUcW3bYJgnVGqFW/XvRtF3tRGx6MJROCtw4VR39/DdLihGxAcXDabAfFIPAzJQ/C2sfpUmzg1oqf/r4sDnU1+kSsH8ewXPaj6uT6BBx4Iy1zrRkmpwVD282CYw2tdMdjrSs4a5zQqmtxQOW+W8t2oz51gyDDAaM301pvApsQNDjvY9QXa31zvnf5Qaj7mfSbUjOQwwqcnxxtXfCzu5sQu7XHEqw9XOrTLn+0oaWz0F+27PyGFmZE446YE9fYn3s3+R2x1sh/zVhRx7yoKE+SLGezgpVFNSszXnDAacmz/CFjX84XDyDrTD6HsvSNsldCmXXgWjtizF6JpkH+GLXDxkuJm+Y1sKJKKWJMKw5Fmc2qqi7rOEkqmqYj4i729h7afQ5t0zfaXgltaIw2yw1a678bI+jOGjQQUkc8kLQRCnkENgrMRe8ipaOmpVLYdaQQ+VN0/sUJL8U4TigFSBmmWMYY53nBqEc6KYH7raoaYfw+5I4+Drn/MI7nQJ29Qf1foQ4UqPB72KW8BiNCrGEQTFgf+DJop6M6vvXvXrCxdKPNVS31zUG7+wVPAEgqfAoAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">57a0d2c53bba4710c3a8f7c643e45ab9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>7a7183a04c798a80dee8f757f89a5c40</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>09d898d9-d801-44c6-8fff-baf08185709c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1Vy27bMBD8lYJn26Betuxb4CBAgLQBmiCXNhBWJGUToUWVpOyogv+9S0m2g8ZF0sexN3G4j5nVjtQSXbuqdvZeX1grVyVZfHkcEVl6DJ9bUsJGkAVhuuTSSV2SEdmCqj3WtqzI51GaR2MhWDyOpwkdpwmEYzbNpxzCpIhFNNGVMOBT9/uvNaURt0+ywjJc2kpB8/BvqrG1VNyIQUAFBnk7Ycii/elKcmw2h6RIApqwKJxGIaVhGgf5NMqDkEcg4ikWVJALhaHLF8rPDMM1lYesM7JcDeebIfXuAGrDPZWQjoh4dqLkAkkUoKwYkQ2UHJw2DVk4UyNgBPDbUjXHiLUsHVYjPvbZyu/CV6LURxYCdTHR3x6P2TDaHi4uwQFSqZmrzRDK1loyYfuJcFFArdzyJdYH3Fadyi7FQa4O2VrVm/JTPwxyLHB4k4jUFkmIyiv13Achxd1a7z4fWF7JspvKcKk0A3U8gcPZ5bXzfFoilNhgoWwDVYUTzSqjt7JLRi6byUrhYVIovcOmfosnwDzxCQ4WJleIX3bwAxjpVXzEMpiMu2Azy4ysDtq65mQ/IraxSwXWnjTicLNvtWfYKx60Zf14fEpX6AIbb8UgYz9qiWd1o1eSXZfWAcq+a+y1X8EZzII0Ahqz2TyFlHIh0mKWzIoUl5PFlAyrWlAogjkLzq8qRGfWMuuAk1Ffm428bZF39H1lkQ/95v+a0e+4JXjDLQPyLrskyX+3/LVbPM0crGRZ93/Acv6D9Yd2GYZ+JYXiZ1fonJ8e/U73rI5vg0mLafceuz78tvxFgyvnXXeCdto8edknbP8DoKYpigAHAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">6fa0d2c53bba4710c3a8f7c643e45ac4</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Assign Subflow Outputs">df4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>7</order>
+        <outputs_assigned>page_id,page_url,status,error_message</outputs_assigned>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>583850d28d89e5c1c54b1bea94fa18d1</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>2f94b4ad-b305-4a6b-89a2-190f1b5522db</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu2WzW7bMBCEXyXg2S4oWb++BUkLBEibIkl7KQpjSS4TIrSkklQS1/C7l6wk24nRg+NDc/DNGnJ3Z0cfBC9J3bqmdfa2PrVW3VVk+mNJKpgjmZIG7nCmBBmRR9BtUJbLMhIMIinHoszjcZJHcszEJBlzLpIEqKSTLPvQF65WvlQo22hYfH97B36vtDAYrP0ceVPGu3NoyHRJVOV/VKAvVfXgm+9c9uanhIk4pjSbUArIWZSmNGEJp1kh8jIqeO6rNDDU/upXP/bk4twrOxG4RRME64yq7vrny77sZhBrI4KxaETw2WEl0M+XoC2OyBwqAa42i7ViEMRVpTfCvV+n22IOz1b99vMSGu5J9Btx7M7Wj7M+2k6W5+DAG2m5aw0OYdSKo+2yECih1e5sW+suXDVO1VVX4oDpobrW7bz60gVB1g2GN+mV1noT2IRFg/N+DXlzXz9dDy4/qepvJv2hrjno9RM4nxxrXfCzXI2IXdgzDdZuhvptZ7/aUNJZ6IfNOr+hhBvVuFPu1CP2fVejlwi3Rr+RYV95KMRDi0MpziQVWclEFCUpzzNeZGVeJCITgJNCJOlrir9dX77CuIthH47jI8fvhGPrwLV2f4q7ugMY3mpwKMGTVALPypghUlYKyIokL0tZSBpFJYvjLYJvhnVfr78PvZMjve+EXjSmNrM5Wuu/Q/tD/KL8AJZ3+xyKNI0YA4g5xlhQpGmacebxjgoQ/qgst5D+GIaffF5n8I9o9gE8OQL+XwEPFFThz3O35SMYFdZaB8GV9QvfBu1i655Y+Hev+Lb0VJsHqeunjbb6Ayeg5NuaCwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">1ba0d2c53bba4710c3a8f7c643e45abf</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="End">d176605ea76103004f27b0d2187901c7</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id>09d898d9-d801-44c6-8fff-baf08185709c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:35</sys_created_on>
+        <sys_id>81866944246c631e975a07e2f3f26612</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:00</sys_updated_on>
+        <ui_id>68ff059e-b614-4b39-8618-f2ceab9157ca</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>source_table</element>
+        <help/>
+        <hint/>
+        <label>Source Table</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Source Tables</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>d7f1449740bfa7e5d54257b16f728e98</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>publishing_definition</element>
+        <help/>
+        <hint/>
+        <label>Publishing Definition</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Publishing Definitions</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>263b4aa40bc9f06d9b865ba9845d6525</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>source_record_id</element>
+        <help/>
+        <hint/>
+        <label>Source Record ID</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Source Record IDs</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>df0b63b23b17f6db649de52153ca6bbc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>page_url</element>
+        <help/>
+        <hint/>
+        <label>Page URL</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Page URLs</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>d3c426f71681912993f7f3e81494477e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>status</element>
+        <help/>
+        <hint/>
+        <label>Status</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Status</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>b7096dd7d9c975a18352bd424c2fdea8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>page_id</element>
+        <help/>
+        <hint/>
+        <label>Page ID</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Page IDs</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>53b5aca3b89c27a5101738a026c8ffd2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>error_message</element>
+        <help/>
+        <hint/>
+        <label>Error Message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc</name>
+        <plural>Error Messages</plural>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:10:34</sys_created_on>
+        <sys_id>12b90d24289e69998b4c56aca63d1460</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:10:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes/>
+        <authored_on_release_version>-1</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Convenience subflow that chains Get Publishing Context, Build Page Content, and Publish Page to Confluence for a single record</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>publish_record_to_confluence</internal_name>
+        <label_cache>[{"name":"subflow.publishing_definition","label":"Input➛Publishing Definition","type":"string","base_type":"string","usedInstances":{"cfb938b3-eec4-4650-85a2-c6b6da25f4e3":["publishing_definition"],"acc2853c-f570-486c-a40c-f41acf6779f2":["publishing_definition"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["publishing_definition"]},"attributes":{}},{"name":"subflow.source_record_id","label":"Input➛Source Record ID","type":"string","base_type":"string","usedInstances":{"cfb938b3-eec4-4650-85a2-c6b6da25f4e3":["source_record_id"],"acc2853c-f570-486c-a40c-f41acf6779f2":["source_record_id"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["source_record_id"]},"attributes":{}},{"name":"subflow.source_table","label":"Input➛Source Table","type":"string","base_type":"string","usedInstances":{"cfb938b3-eec4-4650-85a2-c6b6da25f4e3":["source_table"],"acc2853c-f570-486c-a40c-f41acf6779f2":["source_table"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["source_table"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.operation","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛operation","type":"string","base_type":"string","usedInstances":{"09d898d9-d801-44c6-8fff-baf08185709c":["condition"],"91dba1ff-d972-471f-bd34-ccd44a0f0366":["operation"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.cloud_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛cloud_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["cloud_id"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.space_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛space_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["space_id"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.page_title","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛page_title","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["page_title"]},"attributes":{}},{"name":"acc2853c-f570-486c-a40c-f41acf6779f2.adf_content","label":"acc2853c-f570-486c-a40c-f41acf6779f2➛adf_content","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["adf_content"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.existing_page_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛existing_page_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["existing_page_id"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.current_version","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛current_version","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["current_version"]},"attributes":{}},{"name":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3.parent_page_id","label":"cfb938b3-eec4-4650-85a2-c6b6da25f4e3➛parent_page_id","type":"string","base_type":"string","usedInstances":{"91dba1ff-d972-471f-bd34-ccd44a0f0366":["parent_page_id"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.page_id","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛page_id","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["page_id"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.page_url","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛page_url","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["page_url"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.status","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛status","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["status"]},"attributes":{}},{"name":"91dba1ff-d972-471f-bd34-ccd44a0f0366.error_message","label":"91dba1ff-d972-471f-bd34-ccd44a0f0366➛error_message","type":"string","base_type":"string","usedInstances":{"2f94b4ad-b305-4a6b-89a2-190f1b5522db":["error_message"]},"attributes":{}}]</label_cache>
+        <master>true</master>
+        <name>Publish Record to Confluence</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ffa683e8b9ac41438890eeb30cdd8960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:02</sys_updated_on>
+        <type>subflow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_variable_value action="delete_multiple" query="document_key=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_element_mapping action="delete_multiple" query="table=var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960^id=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=ffa683e8b9ac41438890eeb30cdd8960^sys_idNOT IN0cc529bffe4702442d8a4e9d4a1d1f65"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>ffa683e8b9ac41438890eeb30cdd8960</id>
+        <name>Publish Record to Confluence</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:02</sys_created_on>
+        <sys_id>0cc529bffe4702442d8a4e9d4a1d1f65</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:02</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=0cc529bffe4702442d8a4e9d4a1d1f65"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=ffa683e8b9ac41438890eeb30cdd8960^sys_idNOT IN2e4a30c3fe932f6c65d2f50f8aab65ef,62df360d4dbe19bd2fbc141893c05f9e,59a2c1f4d82c0c14f2dd018fc334b8fd"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>source_table</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Source Table</label>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>2e4a30c3fe932f6c65d2f50f8aab65ef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=2e4a30c3fe932f6c65d2f50f8aab65ef"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>publishing_definition</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Publishing Definition</label>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:02</sys_created_on>
+        <sys_id>62df360d4dbe19bd2fbc141893c05f9e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:02</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=62df360d4dbe19bd2fbc141893c05f9e"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>source_record_id</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Source Record ID</label>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:02</sys_created_on>
+        <sys_id>59a2c1f4d82c0c14f2dd018fc334b8fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:02</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=59a2c1f4d82c0c14f2dd018fc334b8fd"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=ffa683e8b9ac41438890eeb30cdd8960^sys_idNOT IN68e5f3401a7a6378902ef0926ee66f25,cc433be3e847e4043be1966341c80c2e,1c86497b3c9978a99d9dab7d1217c112,99eef5f0a7bcd8052293d478dd95b544"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>page_id</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Page ID</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>68e5f3401a7a6378902ef0926ee66f25</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=68e5f3401a7a6378902ef0926ee66f25"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>error_message</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Error Message</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>cc433be3e847e4043be1966341c80c2e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=cc433be3e847e4043be1966341c80c2e"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>status</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Status</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>1c86497b3c9978a99d9dab7d1217c112</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=1c86497b3c9978a99d9dab7d1217c112"/>
+    <sys_hub_flow_output action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>page_url</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_link/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Page URL</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</model>
+        <model_id>ffa683e8b9ac41438890eeb30cdd8960</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_output</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>99eef5f0a7bcd8052293d478dd95b544</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_output>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=99eef5f0a7bcd8052293d478dd95b544"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=ffa683e8b9ac41438890eeb30cdd8960^sys_idNOT INc182bfabbc32f727f00bae267163c8cf,87ddfd23a2644d1093c8a78378926ff0,952ffcde9f1af452a3ed6576a1e27154"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Get Publishing Context">92ab7f50224162530d3ae1b644c674f7</action_type>
+        <action_type_parent display_value="Get Publishing Context">3d3342eac1cbc770b1f30cb421866ad2</action_type_parent>
+        <attributes/>
+        <comment>Resolve publishing definition and determine operation</comment>
+        <compiled_snapshot>92ab7f50224162530d3ae1b644c674f7</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>c182bfabbc32f727f00bae267163c8cf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>cfb938b3-eec4-4650-85a2-c6b6da25f4e3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1TTW/aQBD9K2jPlmWMzRpuUVCkSm1ThSiXKLLG6zWstP7ofpBQxH/vrG0MbVEo5+S4M29m3pt987wjFZSczEljMyn0WlSrNOeFqIQRdUU8sgFpXX630zYrZP3qn0Xu94jNhW4kbJ+uKGlA4XzDFZnvCFsLmStekfnzi0dEjj2ihNIgDqMoiFk0hgiCJAmTeJbFNGY0nmALCRmXCP0xDBktThVcEGi2jUtrozDVv7/2LZeHYK1yR3HsEf5meJVz5FaA1NwjJVQ5mFptydwoiwHFIb+v5HZA4EyDzYjDvmnxC8dFgcMVHMUy3uWGZ9qvsQsXCzCAPCwzVvVQtq4F47pbE4oBK83taawD3DetxLbEQCYP1bW0ZfW92woZGhx+DSNWIwneOJ2OeS+jWK7r14cDyztRtSvpk7JmIIcXGFxcZo3jsyNc8hIbpSU0jVt/o+qNaIuRS+mvJD585xMcqsWq8oE54j6uFfw7jC/a8BMo4VR8wzZYjDTF4x9/t/eI3upbCVof1eFa05/Wceu09qrSbjGuhCnRmBscueG9gL03nIWurcIvUZyhBVK05LmL+Bv0/jGcRV+6AxplUxpGccJpECWM8SzKApoVNIZJEsyikztYtv1HD23/0ZfF8QTOiLnG/eGn+z+m+7v1veP8FvBfrj8iLzk+jnhBZ2E2meZo/fEsGCcwDqaTgMb5LKT5v45/7GmeJ3+N0yefTv8QTn/5DfQ4W8EACQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c182bfabbc32f727f00bae267163c8cf"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Build Page Content">a0b4259563a34e057fbc4b24b068e24a</action_type>
+        <action_type_parent display_value="Build Page Content">f64a47997869d047cd8efd0424148add</action_type_parent>
+        <attributes/>
+        <comment>Build ADF document from content blocks or template</comment>
+        <compiled_snapshot>a0b4259563a34e057fbc4b24b068e24a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>87ddfd23a2644d1093c8a78378926ff0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>acc2853c-f570-486c-a40c-f41acf6779f2</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1TTW/bMAz9K4HOhmHHH5lzGxoUGLCtQ1P0UhSGJFOJAPljkpw2C/LfR9mOk21Bs5zbo8hH8j3q8WlHKloCmZOmZUqataxWeQFCVtLKuiIe2VDVuvxuZ1omVP3in0Xu94gtpGkU3T5eUdJQjfMtaDLfEb6WqtBQkfnTs0dkgT0AeBRHIaMQiCwJkyDgYZwBYzxOYhABtlCUgULoj3HIZHGq4IJAu21c2liNqeH9dWi5PARrXTiKoUfg1UJVAHITVBnwSEmrgtpab8nc6hYDGmhxV6ntiMCZFpsRh3018heOiwOHE4BiOfS58ZkPa+zDYkEtRR4tt60eoHxdSw6mXxOKoa2yN6exHnDXdBK7EkuZOlTXqi2r7/1WyNjg8GsYaQ2SgMbpdMwHGWK5rl/uDyxvZdWtZEiqmlM1vqjFxbHWOj47AgpKbJSXtGnc+htdb2RXjFxKf6Xw4Tuf4FAjV5VPuSPu41qpf4vxRRd+pFo6Fd+wDRYjTfnwx9/tPWK25kZRY47qcK35z9Zx67UOqvJ+Ma6Ea9nYzzhyA4OAvTeehalbjV+igaMFcrTkuYv4G/T2MZxFX7qDIkppkDFImbuIIEtnYSioiKJYRDORhid3sOz6T+67/pMvi+MJnBFzjfunH+5/n+7v1/eG8zvAf7n+iLzkeFZAkswg4dO0yOI4ZSwTURBN42AWxp/E7F/HPww0z5O/xunRh9PfhdOffwPo25kRAAkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=87ddfd23a2644d1093c8a78378926ff0"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Publish Page to Confluence">795b189b96b34868ebfae23fe841facf</action_type>
+        <action_type_parent display_value="Publish Page to Confluence">63bcad98b9347be9bde4e932f9222cf5</action_type_parent>
+        <attributes/>
+        <comment>Create or update Confluence page</comment>
+        <compiled_snapshot>795b189b96b34868ebfae23fe841facf</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>952ffcde9f1af452a3ed6576a1e27154</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>91dba1ff-d972-471f-bd34-ccd44a0f0366</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu2ZS0/jSBDHv0rkM4n6/eA2gkVaaWcZDWguo1HUXd0Nlhw76wcDi/ju206c4JAMGZPbJifkStXfVeX62S78/TnJzcwn5wlkReOmqUvOkgeTNa3p+RmC1VRZOvYe2JgJjsaKGzIGYYUzhAfm6WQV+fISY11azTPz9O0AibkpY0q1L5Pz5wTu08yVPk/Ov/84S2J65wl1QUrKFePGCMm9owCUBGOwFZIIGSUyY30WXS9a3dGfl9G0XWb9NG8tVV2m+V13/FcXeLMyFqVrE8FniX+sfe58zCCYrPJnyczkztRF+ZSc12UTDaU37jrPntYe92leR7Gk9X2s0n/j6Rhq/YKPJYFf/rY+nHbNW5rDpalNzKOBuik7V7gvUvDVshnOB9Nk9UXftnS4ntdpkS9DamOzVXSRNbP872UjkrXA6lpFS1PFJPy8rbPNvCsj3NwXP7+usrxK80VLuh+zAky2PjJ1bJxt6jaf58RnfhaFpjMzn8d2Tudl8ZAugmMus8ldFg8mISt+xpNW6V0+MdAmPoltNZOraL9cmL+ZMm2r+BxlYnBMM73duHYvZ0n1VF1kpqpeq4ttnf7TtLkta+2qmi4b04ZAmc7rT/GUD74r4OVszUM1N/GKfISHVeQBPGxI7OPBaeU4AcYIYO+0k5QoRUBgTbmnBPV4uGl1N3jolTmEB3Li4ch4mJs7P63TOjZvMBGvsQcw8UZkHxVIYB/jJfVUM2MCZg4BEzZ455ChokfFl6g8uu1K21XuEDLoiYwjI8O4MIUir9tG9NEwAERxCuPAJRozJWBsGIqHDBsIQkodyKQXvJuND6nsgwM7TALFRAbGvMOeKeQIWEGkUxyC7sHx6fJqdLGubmfJQ/BgJzyODI8insos2jj4ubEOPeCxsamxDwzrKcKMEiqZl0R5RVBgQXtKKcMc+mBc9+raUeoQKPgJiiODwj+mVb1Iun3P+MiW8VbhAER2Su1/vyLcCxG0UDgu3VYzzBh4GvcOJ6VVPVL+6PRHixet/vaxow1DuBHvc9NZTuD8j8CBpixb9wdfVh96prwROOSfVjuU9lHjAVlOFHXCchewQlhhSahGVFsudJ+ai6X86Nu60l+2YAgz8sTM8a3ui3n58KNmM/6gFX5LaB8wYLULgXNJgGivmRWM0OCV0IC48mZjjV/wsvWQ2Sp/CC7qhMux4dLdV6czX1VxZnq8bA/+76wU1BopkQJwzsSFW0kNggISDLCmiPUmuLvVjz6vz/zLlIbMsD7N8NHd8hubpdV9m3bsU5qnWwt41dg298lOz933+P0he1mI929NAgMmEQ4CAmEiSI2Qj3+V7a/XX9YnGV32K9hT4KCPeugExtF91iuaMl6S0kMcgrdvQ6sBf+v0Pg47vfeuz8gA5VQRbLE3FAwYYgmnlEUsoq3/0W6hP/q60N/8eLddzKD5x6f5P9L5X7bvndlfOPzW3L967v1QrTgyzHIaN4KgKJKYG8EcaK2dBKq2Z/62S3N38oNmnZxm/Thm/cd/PTc6rdQkAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=952ffcde9f1af452a3ed6576a1e27154"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=ffa683e8b9ac41438890eeb30cdd8960^sys_idNOT INc010bb93f5d08c3cf5c058c85f304513,fffdeeea6ee269a711af36b8a31c71cd,d33d16b24012717f8b71d986ba20fc88,5e1e35d64f9cc37938310685fd5a9e4a"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">17a0d2c53bba4710c3a8f7c643e45abd</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Assign Subflow Outputs">df4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned>page_id,page_url,status,error_message</outputs_assigned>
+        <parent_ui_id>09d898d9-d801-44c6-8fff-baf08185709c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>c010bb93f5d08c3cf5c058c85f304513</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>07e8e034-96b1-44a9-bc83-1a2f6d6e4fac</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1WXU/bMBT9K5GfuypJ0zTpG4IhIcGYgPEyTdWNfdNaOE5mO2Ud4r/vmqRt+NgDQ3uCt/jY1/eck3Oj3LG6dU3r7FV9YK1cajb/fsc0VMjmrIElLqRgI7YG1XqEHoW0jYLN9R7hK6mEQV/6Y0RFhqodGja/Y1LTgwZ1KvXNS4fp8jkrRByHYToJQ0BeRNNpmBQJD9NMzPIo4zOqUlCgoqNfiVFwckTIM4pu03jAOiP1sl+f9mWXW7A2whOLRgx/OdQCqX8JyuKIVaAFuNpsdohBEOda7YEVyelUVPDLyt/ULwn9uRJJEe/t2C0XvVUdXB6BAyLScteanXO15Gg7LwSW0Cp3OMS6A+eNk7XuShwUaltdq7bSXzoj2O6CwZtpLZHAxgv1zHsZ5eWqvr3YsjyW+sGTflPVHNRuBY6cK1rn+dwxVFjRRYsKmob8XDSmXsuHYuJSjZeKFuNS1bfU1GdpDNwTH5OvMD4m/OgBvgYjvYozuoaKiaa8evTy7kfMbuyhAmv36sjWxc/Wc+u09qoWnTG+hBvZuANqucZewP3ocZZbo/53mNMyFGleiChKpnyW8izNZ1kiUgE4yUQyfRrmbxenT9LckXxNnOOPOL+3OFsHrrWDMNsbSe3F80zvN94a7cm0BJ7mcYEYFrmANEtmeV5mZRhFeRHHg2hfbuk9pfuaWE8+Yv3eYo3G1GZRobX0JRyk+5wogGcZCB/ZSmoUAdjAhzv4FOg6aNpCSbsKNKJ4aQz+4Ya3zksYFQVAzDHGLMRwOk15QbMTZSBoK88H8/LZ6w7Odrr/Ysdrpif5mJ73MT0+btr/wnd2rvvOO8e5tETwymMng3NiQyGTfAjd1ubGS9tj938ACepZ5yAMAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">1ba0d2c53bba4710c3a8f7c643e45abf</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="End">d176605ea76103004f27b0d2187901c7</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id>09d898d9-d801-44c6-8fff-baf08185709c</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>fffdeeea6ee269a711af36b8a31c71cd</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>68ff059e-b614-4b39-8618-f2ceab9157ca</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">6fa0d2c53bba4710c3a8f7c643e45ac4</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Assign Subflow Outputs">df4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>7</order>
+        <outputs_assigned>page_id,page_url,status,error_message</outputs_assigned>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>d33d16b24012717f8b71d986ba20fc88</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>2f94b4ad-b305-4a6b-89a2-190f1b5522db</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1XTU/jMBT8K8jntnLSJE16Q7BISLCsgOWyWkXPHykWzsfaTqFb9b/vM0lKAe2h9Ai3euJ5b2aaqdQ1qVvXtM7e1sfWqkVF5r/WpIJSkjlpYCFzJciILEG3Hlmvs0AwCIpiLLJZOI5mQTFmYhqNORdRBLSg0ySZ9MTNBqlC2UbD6u7jE/i90sJIL+33CEUZVOekIfM1URV+qEBfqOoBh7+7jOLnhIkwpDSZUgqSsyCOacQiTpNUzLIg5TNkaWBS49UfuPbo/BSRdxG4VeMB64yqFv35oqfdDGBthBcWjIh8crISEvcXoK0ckRIqAa42qy1iJIirSr8A92inc1HCk1V/cV9E/b1CoiMuu2fbY95H28HFKThAIS13rZFDGLXi0nZZCFlAq93JLtZduGqcqquO4oDpgV3rtqy+d0GQ7YDhm0SktShCNt6oV97bKG7u68frQeWZqp4z6R/qmoPensBhcqx1Xs+aSC1LHJSX0DSYZ96YeqmeyailnCw0HiaFrh9xqX9XJ8C98AnmCpMzxE+f4Tswyru4xDFIRpnq9tWXtxkRu7InGqx9cYex5n9ar63z2rvKu2A8hRvVuGNcuZS9gc3odVdaoz9YFmQe2pZhxKF1SQoqkoyJIIhiPkt4mmSzNBKJADlNRRS/rcvP64s3feli2Kcw4VdhPlthrAPX2v3r0vEOKMvOgEOrMo0L4EkWMikpywQkaTTLsiItaBBkLAx3qnIz2H1rf5+aTL9q8tlqIo2pTV5Ka/GXdf+2vKIfUJr3cw7tDg0YAwi5DGVKJY3jhDPsUZCCwEdZttOdb3750eU2g/9Es0+Toq8mfY4m+det8n9wujiX/eZt4lxZFHjrsfOde2KFL5niu9BjbR68tRds8w+NIXbZPg0AAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">57a0d2c53bba4710c3a8f7c643e45ab9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Publish Record to Confluence">ffa683e8b9ac41438890eeb30cdd8960</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:04</sys_created_on>
+        <sys_id>5e1e35d64f9cc37938310685fd5a9e4a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:04</sys_updated_on>
+        <ui_id>09d898d9-d801-44c6-8fff-baf08185709c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAACCu1Vy27bMBD8lYJn26Betuxb4CBAgLQBmiCXNhBWJGUToUWVpOyogv+9S0m2g8ZF0sexN3G4j5nVjtQSXbuqdvZeX1grVyVZfHkcEVl6DJ9bUsJGkAVhuuTSSV2SEdmCqj3WtqzI51GaR2MhWDyOpwkdpwmEYzbNpxzCpIhFNNGVMOBT9/uvNaURt0+ywjJc2kpB8/BvqrG1VNyIQUAFBnk7Ycii/elKcmw2h6RIApqwKJxGIaVhGgf5NMqDkEcg4ikWVJALhaHLF8rPDMM1lYesM7JcDeebIfXuAGrDPZWQjoh4dqLkAkkUoKwYkQ2UHJw2DVk4UyNgBPDbUjXHiLUsHVYjPvbZyu/CV6LURxYCdTHR3x6P2TDaHi4uwQFSqZmrzRDK1loyYfuJcFFArdzyJdYH3Fadyi7FQa4O2VrVm/JTPwxyLHB4k4jUFkmIyiv13Achxd1a7z4fWF7JspvKcKk0A3U8gcPZ5bXzfFoilNhgoWwDVYUTzSqjt7JLRi6byUrhYVIovcOmfosnwDzxCQ4WJleIX3bwAxjpVXzEMpiMu2Azy4ysDtq65mQ/IraxSwXWnjTicLNvtWfYKx60Zf14fEpX6AIbb8UgYz9qiWd1o1eSXZfWAcq+a+y1X8EZzII0Ahqz2TyFlHIh0mKWzIoUl5PFlAyrWlAogjkLzq8qRGfWMuuAk1Ffm428bZF39H1lkQ/95v+a0e+4JXjDLQPyLrskyX+3/LVbPM0crGRZ93/Acv6D9Yd2GYZ+JYXiZ1fonJ8e/U73rI5vg0mLafceuz78tvxFgyvnXXeCdto8edknbP8DoKYpigAHAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>source_table</element>
+        <help/>
+        <hint/>
+        <label>Source Table</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>0b77dde91577045cbb056906422200a1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>source_record_id</element>
+        <help/>
+        <hint/>
+        <label>Source Record ID</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>3233e1f7cb7457ecdb6b3b762868040a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>publishing_definition</element>
+        <help/>
+        <hint/>
+        <label>Publishing Definition</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:02</sys_created_on>
+        <sys_id>0569a6d66a4d2e5e7e96018941182b98</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:02</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>page_id</element>
+        <help/>
+        <hint/>
+        <label>Page ID</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>3dc90916f63d3e3cff1e23a6733a390c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>page_url</element>
+        <help/>
+        <hint/>
+        <label>Page URL</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>d4fd15bcce6314e3e95b9da262ce2a84</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>status</element>
+        <help/>
+        <hint/>
+        <label>Status</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>9f14f310b8341e68eb84cd7bac5f66fa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>error_message</element>
+        <help/>
+        <hint/>
+        <label>Error Message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:03</sys_created_on>
+        <sys_id>27e573d8fc130b32aeb945c1410f1fd9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Confluence Publisher" source="x_2356682_conflu_0">73a6e740c1c6a7dbbb25f741942a9994</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Confluence Publisher">73a6e740c1c6a7dbbb25f741942a9994</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_ffa683e8b9ac41438890eeb30cdd8960"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>fe3987e01beb648098a9aecb74ae57dc</sys_id>
+        <latest_snapshot>ffa683e8b9ac41438890eeb30cdd8960</latest_snapshot>
+        <compiler_build/>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=fe3987e01beb648098a9aecb74ae57dc"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=fe3987e01beb648098a9aecb74ae57dc^sys_idNOT INebc351e8aaf6bf72e2d9d876858c8fe6"/>
+    <sys_flow_subflow_plan action="INSERT_OR_UPDATE">
+        <plan>com.snc.process_flow.engine.ProcessPlan@7ae69ab3</plan>
+        <plan_id display_value="Publish Record to Confluence">fe3987e01beb648098a9aecb74ae57dc</plan_id>
+        <snapshot>ffa683e8b9ac41438890eeb30cdd8960</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-17 19:11:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ebc351e8aaf6bf72e2d9d876858c8fe6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-17 19:11:05</sys_updated_on>
+    </sys_flow_subflow_plan>
+</record_update>

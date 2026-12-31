@@ -2,6 +2,7 @@ import {
     BooleanColumn,
     ChoiceColumn,
     ConditionsColumn,
+    IntegerColumn,
     ReferenceColumn,
     StringColumn,
     Table,
@@ -97,7 +98,7 @@ export const x_2356682_conflu_0_publishing_definition = Table({
             maxLength: 40,
         }),
         match_strategy: ChoiceColumn({
-            default: 'by_title_in_space',
+            default: 'by_stored_page_id',
             choices: {
                 by_title_in_space: {
                     label: 'By Title in Space',
@@ -110,7 +111,7 @@ export const x_2356682_conflu_0_publishing_definition = Table({
             },
             label: [
                 {
-                    hint: 'How to find an existing Confluence page for updates',
+                    hint: 'How to find the page to update. By Stored Page ID uses the page this definition created. By Title in Space searches for the title.',
                 },
             ],
             maxLength: 40,
@@ -128,10 +129,29 @@ export const x_2356682_conflu_0_publishing_definition = Table({
             dependent: 'source_table',
             label: [
                 {
-                    hint: 'Filter to control which source records are eligible for publishing',
+                    hint: 'Which source records the Publish to Confluence button publishes',
                 },
             ],
+            mandatory: true,
             maxLength: 4000,
+        }),
+        max_records: IntegerColumn({
+            default: 100,
+            label: [
+                {
+                    label: 'Max Records',
+                    hint: 'Publish to Confluence stops without publishing anything if the condition matches more records than this',
+                },
+            ],
+        }),
+        take_over_pages: BooleanColumn({
+            default: false,
+            label: [
+                {
+                    label: 'Take Over Existing Pages',
+                    hint: 'Only used with By Title in Space. Allows replacing the content of a page this app did not publish.',
+                },
+            ],
         }),
         version_message_template: StringColumn({
             label: [

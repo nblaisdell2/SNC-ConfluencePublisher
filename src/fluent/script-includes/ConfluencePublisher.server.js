@@ -1,5 +1,11 @@
 var ConfluencePublisher = Class.create()
 ConfluencePublisher.prototype = {
+    QUEUE_EVENT: 'x_2356682_conflu_0.publish_queued',
+    BATCH_SIZE: 20,
+    DEFAULT_MAX_RECORDS: 100,
+    MAX_RETRIES: 3,
+    STALE_AFTER_SECONDS: 1800,
+
     initialize: function () {
         // Both keyed by Atlassian cloud ID
         this._oauthEntityIds = {}
@@ -20,6 +26,8 @@ ConfluencePublisher.prototype = {
      *    Uses the provided ADF directly as the page body (per record, with
      *    ${field} placeholders resolved in text nodes).
      *
+     * Modes 1 and 2 run in the background: each record becomes a 'queued' Publish Run, which
+     * processQueue() works through. Custom ADF is not stored, so mode 3 runs immediately.
      * Anything that stops publishing is shown to the user and saved as an error Publish Run.
      *
      * @param {string} definitionSysId - sys_id of the publishing definition
@@ -27,25 +35,33 @@ ConfluencePublisher.prototype = {
      */
     publish: function (definitionSysId, customAdf) {
         var context
-        var sourceRecords
+        var definition
+        var sourceIds
         try {
-            context = this._prepare(definitionSysId, customAdf)
-            sourceRecords = this._getSourceRecords(context.definition)
+            definition = this._getDefinition(definitionSysId)
+            this._getConnectionConfig(definition.connection_config)
+            sourceIds = this._getSourceIds(definition)
+            if (customAdf) {
+                context = this._prepare(definitionSysId, customAdf)
+            }
         } catch (e) {
-            gs.addErrorMessage(this._logSetupError(definitionSysId, '', '', e))
+            gs.addErrorMessage(this._finishRun(definitionSysId, '', '', this._failure(e)).error_message)
             return
         }
 
-        if (sourceRecords.length === 0) {
+        if (sourceIds.length === 0) {
             gs.addInfoMessage('No source records matched the condition. Nothing to publish.')
+            return
+        }
+        if (!customAdf) {
+            this._queueRecords(definition, sourceIds)
             return
         }
 
         var counts = { success: 0, skipped: 0, error: 0 }
-        for (var i = 0; i < sourceRecords.length; i++) {
-            counts[this._publishRecord(context, sourceRecords[i]).status]++
+        for (var i = 0; i < sourceIds.length; i++) {
+            counts[this._publishRecord(context, definition.source_table, sourceIds[i]).status]++
         }
-
         if (counts.success > 0) {
             gs.addInfoMessage('Successfully published ' + counts.success + ' page(s) to Confluence.')
         }
@@ -58,27 +74,156 @@ ConfluencePublisher.prototype = {
     },
 
     /**
+     * Number of records publish() would publish. Throws if the definition cannot be published.
+     */
+    countRecords: function (definitionSysId) {
+        return this._getSourceIds(this._getDefinition(definitionSysId)).length
+    },
+
+    _queueRecords: function (definition, sourceIds) {
+        // A record that is already waiting does not need a second run
+        var waiting = {}
+        var gr = new GlideRecord('x_2356682_conflu_0_publish_run')
+        gr.addQuery('publishing_definition', definition.sys_id)
+        gr.addQuery('status', 'queued')
+        gr.query()
+        while (gr.next()) {
+            waiting[gr.getValue('source_id')] = true
+        }
+
+        for (var i = 0; i < sourceIds.length; i++) {
+            if (!waiting[sourceIds[i]]) {
+                this._savePublishRun({
+                    publishing_definition: definition.sys_id,
+                    source_table: definition.source_table,
+                    source_id: sourceIds[i],
+                    status: 'queued'
+                })
+            }
+        }
+        gs.eventQueue(this.QUEUE_EVENT, null, definition.sys_id, '')
+        gs.addInfoMessage('Publishing ' + sourceIds.length + ' record(s) in the background. Results appear under Publish Runs.')
+    },
+
+    /**
+     * Publish a batch of a definition's queued runs, then queue the next batch if any are left.
+     * Called for QUEUE_EVENT, whose event queue handles one event at a time.
+     */
+    processQueue: function (definitionSysId) {
+        var ready = this._getReadyRunIds(definitionSysId)
+        if (ready.length === 0) {
+            return
+        }
+
+        var context
+        var setupFailure
+        try {
+            context = this._prepare(definitionSysId)
+        } catch (e) {
+            setupFailure = this._failure(e)
+        }
+
+        for (var i = 0; i < ready.length && i < this.BATCH_SIZE; i++) {
+            var runGr = new GlideRecord('x_2356682_conflu_0_publish_run')
+            if (!runGr.get(ready[i]) || runGr.getValue('status') !== 'queued') {
+                continue
+            }
+            var sourceTable = runGr.getValue('source_table')
+            var sourceSysId = runGr.getValue('source_id')
+            if (setupFailure) {
+                this._finishRun(definitionSysId, sourceTable, sourceSysId, setupFailure, runGr)
+            } else {
+                runGr.setValue('status', 'in_progress')
+                runGr.update()
+                if (this._publishRecord(context, sourceTable, sourceSysId, runGr).status === 'queued') {
+                    // Confluence is busy. resumeQueue() starts the remaining runs later.
+                    return
+                }
+            }
+        }
+
+        if (ready.length > this.BATCH_SIZE) {
+            gs.eventQueue(this.QUEUE_EVENT, null, definitionSysId, '')
+        }
+    },
+
+    /**
+     * Restart queued runs that are due, such as retries, and close runs that were interrupted.
+     * Called by a scheduled job.
+     */
+    resumeQueue: function () {
+        var staleTime = this._timeFromNow(-this.STALE_AFTER_SECONDS)
+        var staleGr = new GlideRecord('x_2356682_conflu_0_publish_run')
+        staleGr.addQuery('status', 'in_progress')
+        staleGr.query()
+        while (staleGr.next()) {
+            if (staleGr.getValue('sys_updated_on') < staleTime) {
+                staleGr.setValue('status', 'error')
+                staleGr.setValue('error_message', 'Publishing was interrupted. Check whether the page was updated, then publish again.')
+                staleGr.update()
+            }
+        }
+
+        var definitionIds = {}
+        var gr = new GlideRecord('x_2356682_conflu_0_publish_run')
+        gr.addQuery('status', 'queued')
+        gr.query()
+        while (gr.next()) {
+            if (this._isDue(gr)) {
+                definitionIds[gr.getValue('publishing_definition')] = true
+            }
+        }
+        for (var definitionSysId in definitionIds) {
+            gs.eventQueue(this.QUEUE_EVENT, null, definitionSysId, '')
+        }
+    },
+
+    _getReadyRunIds: function (definitionSysId) {
+        var ids = []
+        var gr = new GlideRecord('x_2356682_conflu_0_publish_run')
+        gr.addQuery('publishing_definition', definitionSysId)
+        gr.addQuery('status', 'queued')
+        gr.orderBy('sys_created_on')
+        gr.query()
+        while (gr.next()) {
+            if (this._isDue(gr)) {
+                ids.push(gr.getUniqueValue())
+            }
+        }
+        return ids
+    },
+
+    _isDue: function (runGr) {
+        return (runGr.getValue('next_attempt') || '') <= this._timeFromNow(0)
+    },
+
+    /**
+     * @returns {string} UTC date and time in the format fields store, which sorts correctly as text
+     */
+    _timeFromNow: function (seconds) {
+        var time = new GlideDateTime()
+        time.addSeconds(seconds)
+        return time.getValue()
+    },
+
+    /**
      * Publish one record. Used by the "Publish Record to Confluence" subflow.
      * Never throws: every failure is returned and saved as an error Publish Run.
+     * If Confluence is busy, the record is queued to be retried in the background instead.
      *
      * @param {string} definitionSysId - sys_id of the publishing definition
      * @param {string} sourceTable - table of the record to publish
      * @param {string} sourceSysId - sys_id of the record to publish
-     * @returns {object} { status: 'success' | 'skipped' | 'error', page_id, page_url, error_message }
+     * @returns {object} { status: 'success' | 'skipped' | 'queued' | 'error', page_id, page_url, error_message }
      */
     publishRecord: function (definitionSysId, sourceTable, sourceSysId) {
         var context
-        var sourceGr
         try {
             context = this._prepare(definitionSysId)
-            sourceGr = new GlideRecord(sourceTable)
-            if (!sourceGr.get(sourceSysId)) {
-                throw new Error('Source record not found: ' + sourceTable + '/' + sourceSysId)
-            }
         } catch (e) {
-            return this._result('error', '', '', this._logSetupError(definitionSysId, sourceTable, sourceSysId, e))
+            return this._finishRun(definitionSysId, sourceTable, sourceSysId, this._failure(e))
         }
-        return this._publishRecord(context, sourceGr)
+        return this._publishRecord(context, sourceTable, sourceSysId)
     },
 
     /**
@@ -104,10 +249,6 @@ ConfluencePublisher.prototype = {
             customAdf: customAdf,
             contentBuilder: new ContentBuilder()
         }
-    },
-
-    _result: function (status, pageId, pageUrl, errorMessage) {
-        return { status: status, page_id: pageId, page_url: pageUrl, error_message: errorMessage }
     },
 
     /**
@@ -157,29 +298,39 @@ ConfluencePublisher.prototype = {
     },
 
     /**
-     * Publish one loaded record and save the outcome as a Publish Run.
+     * Publish one record and save the outcome as a Publish Run.
+     * @param {GlideRecord} [runGr] - the queued run to update; otherwise a new run is saved
      * @returns {object} see publishRecord()
      */
-    _publishRecord: function (context, sourceGr) {
+    _publishRecord: function (context, sourceTable, sourceSysId, runGr) {
+        var outcome
         try {
-            return this._sendPage(context, sourceGr)
+            var sourceGr = new GlideRecord(sourceTable)
+            if (!sourceGr.get(sourceSysId)) {
+                throw new Error('Source record not found: ' + sourceTable + '/' + sourceSysId)
+            }
+            outcome = this._sendPage(context, sourceGr)
         } catch (e) {
-            var message = this._errorText(e)
-            this._logPublishRun(context.definition.sys_id, sourceGr, '', 'error', 0, '', '', '', message)
-            return this._result('error', '', '', message)
+            outcome = this._failure(e)
+            if (context.customAdf) {
+                // Custom ADF is not stored, so it cannot be retried later
+                outcome.retryAfter = null
+            }
         }
+        return this._finishRun(context.definition.sys_id, sourceTable, sourceSysId, outcome, runGr)
     },
 
+    /**
+     * @returns {object} Publish Run field values describing what happened
+     */
     _sendPage: function (context, sourceGr) {
         var definition = context.definition
         var cloudId = context.config.cloud_id
-        var definitionSysId = definition.sys_id
 
         var title = this._resolveTemplate(definition.title_template, sourceGr)
         var operation = this._determineOperation(definition, sourceGr, context.spaceId, title, cloudId)
         if (operation.action === 'skip') {
-            this._logPublishRun(definitionSysId, sourceGr, '', 'skipped', 0, '', '', '', 'Operation skipped based on mode/strategy')
-            return this._result('skipped', '', '', '')
+            return { status: 'skipped', error_message: 'Operation skipped based on mode/strategy' }
         }
 
         var adfBody = this._buildAdfBody(context.contentStrategy, definition, sourceGr, context.contentBuilder, context.templateAdf, context.customAdf)
@@ -188,22 +339,71 @@ ConfluencePublisher.prototype = {
             : this._updatePage(cloudId, operation.pageId, title, adfBody, operation.version, definition.version_message_template, sourceGr)
 
         if (!this._isSuccess(response)) {
-            var errorMessage = this._responseError(response)
-            var requestPayload = operation.action === 'create'
-                ? JSON.stringify({ spaceId: context.spaceId, title: title })
-                : JSON.stringify({ pageId: operation.pageId, title: title })
-            this._logPublishRun(definitionSysId, sourceGr, operation.action, 'error', response.statusCode, '', '', '', errorMessage, requestPayload)
-            return this._result('error', '', '', errorMessage)
+            return {
+                status: 'error',
+                operation: operation.action,
+                http_status: response.statusCode,
+                error_message: this._responseError(response),
+                request_payload: JSON.stringify(operation.action === 'create'
+                    ? { spaceId: context.spaceId, title: title }
+                    : { pageId: operation.pageId, title: title })
+            }
         }
 
         var page = JSON.parse(response.body)
         var pageId = page.id || ''
-        var pageUrl = page._links && page._links.base ? page._links.base + page._links.webui : ''
         var version = page.version && page.version.number ? String(page.version.number) : '1'
+        this._upsertPageLink(sourceGr.getTableName(), sourceGr.getUniqueValue(), pageId, definition.sys_id, version)
+        return {
+            status: 'success',
+            operation: operation.action,
+            http_status: response.statusCode,
+            page_id: pageId,
+            page_url: page._links && page._links.base ? page._links.base + page._links.webui : '',
+            version: version
+        }
+    },
 
-        this._upsertPageLink(sourceGr.getTableName(), sourceGr.getUniqueValue(), pageId, definitionSysId, version)
-        this._logPublishRun(definitionSysId, sourceGr, operation.action, 'success', response.statusCode, pageId, pageUrl, version, '')
-        return this._result('success', pageId, pageUrl, '')
+    /**
+     * Describe a caught error. retryAfter is a number of seconds if trying again later may work.
+     */
+    _failure: function (e) {
+        var retryAfter = e && typeof e.retryAfter === 'number' ? e.retryAfter : null
+        return { status: 'error', error_message: (e && e.message) || String(e), retryAfter: retryAfter }
+    },
+
+    /**
+     * Save the outcome of a run, putting it back in the queue if it can be retried.
+     * @returns {object} see publishRecord()
+     */
+    _finishRun: function (definitionSysId, sourceTable, sourceSysId, outcome, runGr) {
+        var retries = runGr ? parseInt(runGr.getValue('retry_count') || '0', 10) : 0
+        var willRetry = typeof outcome.retryAfter === 'number' && Boolean(sourceSysId) && retries < this.MAX_RETRIES
+        var status = willRetry ? 'queued' : outcome.status
+
+        this._savePublishRun({
+            publishing_definition: definitionSysId,
+            source_table: sourceTable,
+            source_id: sourceSysId,
+            status: status,
+            operation: outcome.operation,
+            http_status: outcome.http_status,
+            page_id: outcome.page_id,
+            page_url: outcome.page_url,
+            version: outcome.version,
+            error_message: outcome.error_message,
+            request_payload: outcome.request_payload,
+            retry_count: willRetry ? retries + 1 : retries,
+            // Wait 1, 2, then 4 minutes, or longer if Confluence asks for it
+            next_attempt: willRetry ? this._timeFromNow(Math.max(outcome.retryAfter, 60 * Math.pow(2, retries))) : ''
+        }, runGr)
+
+        return {
+            status: status,
+            page_id: outcome.page_id || '',
+            page_url: outcome.page_url || '',
+            error_message: status === 'skipped' ? '' : outcome.error_message || ''
+        }
     },
 
     /**
@@ -260,6 +460,9 @@ ConfluencePublisher.prototype = {
                     pageId: foundPage.id,
                     version: foundPage.version && foundPage.version.number ? foundPage.version.number : 1
                 }
+                if (mode !== 'create') {
+                    this._checkPageOwner(definition, sourceTable, sourceSysId, foundPage.id, title)
+                }
             }
         }
 
@@ -271,6 +474,29 @@ ConfluencePublisher.prototype = {
             return existingPage
                 ? { action: 'update', pageId: existingPage.pageId, version: existingPage.version }
                 : { action: 'create' }
+        }
+    },
+
+    /**
+     * Throw unless a page found by title may be overwritten. It may be if this definition already
+     * published this record to it, or if no record is linked to it and the definition allows taking over pages.
+     */
+    _checkPageOwner: function (definition, sourceTable, sourceSysId, pageId, title) {
+        var isLinked = false
+        var gr = new GlideRecord('x_2356682_conflu_0_page_link')
+        gr.addQuery('confluence_page_id', pageId)
+        gr.query()
+        while (gr.next()) {
+            isLinked = true
+            if (gr.getValue('publishing_definition') === definition.sys_id && gr.getValue('source_table') === sourceTable && gr.getValue('source_id') === sourceSysId) {
+                return
+            }
+        }
+        if (isLinked) {
+            throw new Error('The page "' + title + '" already belongs to another published record. Make the Title Template unique for each record.')
+        }
+        if (!definition.take_over_pages) {
+            throw new Error('A page titled "' + title + '" already exists and was not published by this definition. Change the title, or select Take Over Existing Pages to replace it.')
         }
     },
 
@@ -378,13 +604,32 @@ ConfluencePublisher.prototype = {
         }
     },
 
-    _errorText: function (e) {
-        return (e && e.message) || String(e)
+    _makeRequest: function (method, cloudId, path, body) {
+        // Outside _send: a credential problem stops publishing instead of looking like a failed request
+        var response = this._send(method, cloudId, path, body, this._getAccessToken(cloudId))
+        if (response.statusCode === 401) {
+            // The token may have expired
+            delete this._accessTokens[cloudId]
+            response = this._send(method, cloudId, path, body, this._getAccessToken(cloudId))
+        }
+        this._throwIfBusy(response.statusCode, response.retryAfter)
+        return response
     },
 
-    _makeRequest: function (method, cloudId, path, body) {
-        // Outside the try block: a credential problem stops publishing instead of looking like a failed request
-        var token = this._getAccessToken(cloudId)
+    /**
+     * 429 (too many requests) and 503 (unavailable) mean Confluence did not handle the request, so it is
+     * safe to repeat later. Scoped scripts cannot pause, so the retry goes through the queue.
+     */
+    _throwIfBusy: function (statusCode, retryAfter) {
+        if (statusCode === 429 || statusCode === 503) {
+            var error = new Error('Confluence is busy or unavailable (HTTP ' + statusCode + ').')
+            // Retry-After can also be a date; the default delay is used for those. Never wait more than an hour.
+            error.retryAfter = Math.min(parseInt(retryAfter, 10) || 0, 3600)
+            throw error
+        }
+    },
+
+    _send: function (method, cloudId, path, body, token) {
         try {
             var rm = new sn_ws.RESTMessageV2()
             rm.setEndpoint('https://api.atlassian.com/ex/confluence/' + cloudId + '/wiki' + path)
@@ -400,13 +645,15 @@ ConfluencePublisher.prototype = {
             var response = rm.execute()
             return {
                 statusCode: response.getStatusCode(),
-                body: response.getBody()
+                body: response.getBody(),
+                retryAfter: response.getHeader('Retry-After')
             }
         } catch (e) {
-            gs.error('ConfluencePublisher._makeRequest: ' + method + ' ' + path + ' failed - ' + this._errorText(e))
+            var message = this._failure(e).error_message
+            gs.error('ConfluencePublisher: ' + method + ' ' + path + ' failed - ' + message)
             return {
                 statusCode: 0,
-                body: 'Exception: ' + this._errorText(e)
+                body: 'Exception: ' + message
             }
         }
     },
@@ -445,6 +692,7 @@ ConfluencePublisher.prototype = {
 
         var response = rm.execute()
         var statusCode = response.getStatusCode()
+        this._throwIfBusy(statusCode, response.getHeader('Retry-After'))
         var token = statusCode === 200 && JSON.parse(response.getBody()).access_token
         if (!token) {
             throw new Error('Atlassian refused the OAuth credentials "' + entityGr.getValue('name') + '" (HTTP ' + statusCode + '). Check the Client ID and Client Secret.')
@@ -493,9 +741,12 @@ ConfluencePublisher.prototype = {
             template_page_id: gr.getValue('template_page_id') || '',
             title_template: gr.getValue('title_template') || '',
             mode: gr.getValue('mode') || 'upsert',
-            match_strategy: gr.getValue('match_strategy') || 'by_title_in_space',
+            match_strategy: gr.getValue('match_strategy') || 'by_stored_page_id',
             version_message_template: gr.getValue('version_message_template') || '',
-            condition: gr.getValue('condition') || ''
+            // The condition builder ends its queries with ^EQ
+            condition: (gr.getValue('condition') || '').replace(/\^?EQ$/, ''),
+            max_records: parseInt(gr.getValue('max_records'), 10) || this.DEFAULT_MAX_RECORDS,
+            take_over_pages: gr.getValue('take_over_pages') === '1'
         }
     },
 
@@ -528,22 +779,33 @@ ConfluencePublisher.prototype = {
         }
     },
 
-    _getSourceRecords: function (definition) {
-        var records = []
+    /**
+     * sys_ids of the records a bulk publish covers. Throws rather than publish more than intended.
+     */
+    _getSourceIds: function (definition) {
         var gr = new GlideRecord(definition.source_table)
         if (!definition.source_table || !gr.isValid()) {
             throw new Error('The Publishing Definition has no valid Source Table.')
         }
-        if (definition.condition) {
-            gr.addEncodedQuery(definition.condition)
+        if (!definition.condition) {
+            throw new Error('Set a Condition on the Publishing Definition. Without one, every record in the table would be published.')
         }
+        // ServiceNow ignores the invalid parts of a query, which would match more records
+        if (!gr.isEncodedQueryValid(definition.condition)) {
+            throw new Error('The Condition on the Publishing Definition is not valid for its Source Table.')
+        }
+        gr.addEncodedQuery(definition.condition)
+        gr.setLimit(definition.max_records + 1)
         gr.query()
+
+        var ids = []
         while (gr.next()) {
-            var clone = new GlideRecord(definition.source_table)
-            clone.get(gr.getUniqueValue())
-            records.push(clone)
+            ids.push(gr.getUniqueValue())
         }
-        return records
+        if (ids.length > definition.max_records) {
+            throw new Error('The Condition matches more than ' + definition.max_records + ' records. Narrow it, or raise Max Records on the Publishing Definition.')
+        }
+        return ids
     },
 
     _upsertPageLink: function (sourceTable, sourceSysId, pageId, definitionSysId, version) {
@@ -569,8 +831,11 @@ ConfluencePublisher.prototype = {
         }
     },
 
+    /**
+     * Used by the Publish Page to Confluence flow action.
+     */
     _logPublishRun: function (definitionSysId, sourceGr, operation, status, httpStatus, pageId, pageUrl, version, errorMessage, requestPayload) {
-        this._insertPublishRun({
+        this._savePublishRun({
             publishing_definition: definitionSysId,
             source_table: sourceGr.getTableName(),
             source_id: sourceGr.getUniqueValue(),
@@ -586,30 +851,23 @@ ConfluencePublisher.prototype = {
     },
 
     /**
-     * Save a failure that happened before any record could be published.
-     * @returns {string} the error message
+     * Save a new Publish Run, or replace the values of an existing one.
      */
-    _logSetupError: function (definitionSysId, sourceTable, sourceSysId, e) {
-        var message = this._errorText(e)
-        this._insertPublishRun({
-            publishing_definition: definitionSysId,
-            source_table: sourceTable,
-            source_id: sourceSysId,
-            status: 'error',
-            error_message: message
-        })
-        return message
-    },
-
-    _insertPublishRun: function (values) {
-        var gr = new GlideRecord('x_2356682_conflu_0_publish_run')
-        gr.initialize()
+    _savePublishRun: function (values, runGr) {
+        var gr = runGr || new GlideRecord('x_2356682_conflu_0_publish_run')
+        if (!runGr) {
+            gr.initialize()
+        }
         for (var field in values) {
-            if (values[field]) {
-                gr.setValue(field, values[field])
+            if (runGr || values[field]) {
+                gr.setValue(field, values[field] || '')
             }
         }
-        gr.insert()
+        if (runGr) {
+            gr.update()
+        } else {
+            gr.insert()
+        }
     },
 
     _resolveTemplate: function (template, sourceGr) {

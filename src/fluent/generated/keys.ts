@@ -62,6 +62,90 @@ declare global {
                         id: '952ffcde9f1af452a3ed6576a1e27154'
                         deleted: true
                     }
+                    acl_confluence_publisher_ajax: {
+                        table: 'sys_security_acl'
+                        id: 'efa7af56830547fcb524d5eae1263c46'
+                    }
+                    acl_connection_config_create: {
+                        table: 'sys_security_acl'
+                        id: '1e5992c8d3d649eaaaa28b845462528f'
+                    }
+                    acl_connection_config_delete: {
+                        table: 'sys_security_acl'
+                        id: '965bebe37af54eabb67762cd770d015f'
+                    }
+                    acl_connection_config_read: {
+                        table: 'sys_security_acl'
+                        id: 'e51288964fe1452a83259be45c9704b0'
+                    }
+                    acl_connection_config_write: {
+                        table: 'sys_security_acl'
+                        id: 'd706e7013bf4456d8eb026f7f9266d59'
+                    }
+                    acl_content_block_create: {
+                        table: 'sys_security_acl'
+                        id: '91ca123f3de0496289040f327787d7ed'
+                    }
+                    acl_content_block_delete: {
+                        table: 'sys_security_acl'
+                        id: '53599fae3c9a44afbc3c23214ffe1d44'
+                    }
+                    acl_content_block_read: {
+                        table: 'sys_security_acl'
+                        id: 'd971361bea5e45798f8d14b3eb6f9d61'
+                    }
+                    acl_content_block_write: {
+                        table: 'sys_security_acl'
+                        id: '6902b52171554105846add6c0c1f4b0b'
+                    }
+                    acl_page_link_create: {
+                        table: 'sys_security_acl'
+                        id: 'ff70bff6af8e4c33bddbaf3125d77772'
+                    }
+                    acl_page_link_delete: {
+                        table: 'sys_security_acl'
+                        id: '1ff5e62c268e4f098a0c6f216a1c9ce1'
+                    }
+                    acl_page_link_read: {
+                        table: 'sys_security_acl'
+                        id: '8a05c4078bf6461b9d2103fa190f3399'
+                    }
+                    acl_page_link_write: {
+                        table: 'sys_security_acl'
+                        id: '968f481a7a48492c81c79cf018b71a04'
+                    }
+                    acl_publish_run_create: {
+                        table: 'sys_security_acl'
+                        id: '916442e478ac4e888be8659e74de7908'
+                    }
+                    acl_publish_run_delete: {
+                        table: 'sys_security_acl'
+                        id: 'bd9c674c805c4d49b5fd8a4ba74989a4'
+                    }
+                    acl_publish_run_read: {
+                        table: 'sys_security_acl'
+                        id: '934347702c804a82b9bc953201a4fd22'
+                    }
+                    acl_publish_run_write: {
+                        table: 'sys_security_acl'
+                        id: 'b9c109bdaf854685accf5c064fdcc704'
+                    }
+                    acl_publishing_definition_create: {
+                        table: 'sys_security_acl'
+                        id: '6cad8beda8f54e63996136dcac1850bb'
+                    }
+                    acl_publishing_definition_delete: {
+                        table: 'sys_security_acl'
+                        id: 'b0c68270caa14170a4c461ab66451474'
+                    }
+                    acl_publishing_definition_read: {
+                        table: 'sys_security_acl'
+                        id: '57325e652e6d45bfbb6229c90f080d54'
+                    }
+                    acl_publishing_definition_write: {
+                        table: 'sys_security_acl'
+                        id: 'fcc98d4319ca4271b8d17a5533816401'
+                    }
                     'aiux-acl|experience:confluence-publisher|read|allow_if|admin': {
                         table: 'sys_security_acl'
                         id: '1001f66ae6924cbdba540e14a267d5ec'
@@ -128,6 +212,10 @@ declare global {
                         id: 'c182bfabbc32f727f00bae267163c8cf'
                         deleted: true
                     }
+                    confluence_publisher_ajax: {
+                        table: 'sys_script_include'
+                        id: 'c4c21ce7f7ca446fb79b7849df5f6cd5'
+                    }
                     d33d16b24012717f8b71d986ba20fc88: {
                         table: 'sys_hub_flow_logic_instance_v2'
                         id: 'd33d16b24012717f8b71d986ba20fc88'
@@ -164,6 +252,18 @@ declare global {
                         table: 'sys_module'
                         id: '033e85ca44ec4cafbd04697394650c7f'
                     }
+                    publish_event_queue: {
+                        table: 'sysevent_queue'
+                        id: '99d8b97bcc014ce7b304c16a74cd85ab'
+                    }
+                    publish_queued_action: {
+                        table: 'sysevent_script_action'
+                        id: '439254f782f440ae89b07b91421f4204'
+                    }
+                    publish_queued_event: {
+                        table: 'sysevent_register'
+                        id: 'd1c8a6b25b5c4f4f8eeee71e60cded05'
+                    }
                     publish_record_action: {
                         table: 'sys_hub_action_type_definition'
                         id: '7eb9eb479cb5431cb0cdbf30cc5a601d'
@@ -175,6 +275,10 @@ declare global {
                     publish_record_step: {
                         table: 'sys_hub_step_instance'
                         id: 'f6f7bf973ff14f88b4afafa9d64f02bb'
+                    }
+                    resume_publish_queue: {
+                        table: 'sysauto_script'
+                        id: 'de5fde468e7f41aaa14509b35f563d96'
                     }
                 }
                 composite: [
@@ -315,6 +419,19 @@ declare global {
                         key: {
                             model: '795b189b96b34868ebfae23fe841facf'
                             element: '__dont_treat_as_error__'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '041239587e064170995c9ccf7a058431'
+                        key: {
+                            sys_security_acl: 'bd9c674c805c4d49b5fd8a4ba74989a4'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -1083,6 +1200,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '1cff74d8a6c5481ea11d0b4ccb1ca658'
+                        key: {
+                            sys_security_acl: 'b0c68270caa14170a4c461ab66451474'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_input'
                         id: '1d12f3127f44ed1e480d2cb627d85cf9'
                         key: {
@@ -1251,6 +1381,14 @@ declare global {
                             name: 'var__m_sys_hub_action_output_795b189b96b34868ebfae23fe841facf'
                             element: 'version'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '20a02e5b9dae4ee0ad097d0c269b4f7b'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'next_attempt'
                         }
                     },
                     {
@@ -1552,6 +1690,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '28a84f7896c5457d8dabb4732f5bd79c'
+                        key: {
+                            sys_security_acl: 'ff70bff6af8e4c33bddbaf3125d77772'
+                            sys_user_role: {
+                                id: 'c8a2f6e0cfee4a5faa720e8a8b1ef95c'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: '29fedfd42afa9488ea168c2300f3aa47'
                         key: {
@@ -1622,6 +1773,23 @@ declare global {
                         key: {
                             model: '2932fc5590cb1e44fefdb11ee5b40126'
                             element: 'insert_position'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2b24e2f169718438e55bc2980c2d8f72'
+                        key: {
+                            sys_ui_section: {
+                                id: '489232a78bef69cb1d3065035763ec04'
+                                key: {
+                                    name: 'x_2356682_conflu_0_publish_run'
+                                    caption: 'HTTP'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'retry_count'
+                            position: '4'
                         }
                     },
                     {
@@ -1907,6 +2075,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '320a9e9c1b2140efa8a25dc67462cbb6'
+                        key: {
+                            sys_security_acl: '965bebe37af54eabb67762cd770d015f'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '3233e1f7cb7457ecdb6b3b762868040a'
                         key: {
@@ -1995,6 +2176,24 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_user_role_contains'
+                        id: '354f3ad3f53a44e882fc7cc1baecc40e'
+                        key: {
+                            role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                            contains: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_flow_output'
                         id: '35fac692bee0b9da684799f8f0119b22'
                         key: {
@@ -2057,6 +2256,19 @@ declare global {
                             }
                             element: 'publishing_definition'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '373f98c66e70482da319030bb9f6e058'
+                        key: {
+                            sys_security_acl: 'e51288964fe1452a83259be45c9704b0'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -2445,6 +2657,17 @@ declare global {
                         key: {
                             ui_policy: 'c2dd3e8e7f9c46c86a815b6c57ae0286'
                             field: 'code_source_field'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '42b2d5dc710442d493dd2caf1e2287d8'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'status'
+                            value: 'queued'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -3331,6 +3554,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '5da8370efe3c408a8b978d7f8898c453'
+                        key: {
+                            sys_security_acl: '6902b52171554105846add6c0c1f4b0b'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '5dc5b9c01b0440e3a1b1a84225019d1a'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'retry_count'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: '5dfec3a45a688032f617bf8f736e915b'
                         key: {
@@ -3441,6 +3685,19 @@ declare global {
                             id: '63bcad98b9347be9bde4e932f9222cf5'
                             table: 'var__m_sys_hub_action_output_63bcad98b9347be9bde4e932f9222cf5'
                             field: 'page_url'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '607d96af520a4851b38cefdc6fffe2c2'
+                        key: {
+                            sys_security_acl: 'd706e7013bf4456d8eb026f7f9266d59'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -3573,6 +3830,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '65cb008f17674bf6b87ae0670543438b'
+                        key: {
+                            name: 'x_2356682_conflu_0_publishing_definition'
+                            element: 'max_records'
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_output'
                         id: '666e9faa3c6c490da4e4c76e8a73898b'
                         key: {
@@ -3587,6 +3852,19 @@ declare global {
                             id: '795b189b96b34868ebfae23fe841facf'
                             table: 'var__m_sys_hub_action_output_795b189b96b34868ebfae23fe841facf'
                             field: 'page_url'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '670702acc0394a8abdca6e0dea037891'
+                        key: {
+                            sys_ui_action: '5ebe8f216b518f8ab444431975a75ccb'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -3620,6 +3898,19 @@ declare global {
                         key: {
                             model: '63bcad98b9347be9bde4e932f9222cf5'
                             element: 'page_url'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '67db86a59acd4f95a06ad297cb08dcc8'
+                        key: {
+                            sys_security_acl: 'fcc98d4319ca4271b8d17a5533816401'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -3703,6 +3994,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '694aeccee8cd46c8b86e025da11e731b'
+                        key: {
+                            sys_security_acl: '1e5992c8d3d649eaaaa28b845462528f'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '695be083ce534d1d8bc66a882e99ec7c'
                         key: {
@@ -3726,6 +4030,19 @@ declare global {
                         key: {
                             model: 'e92e2fc56b35a70eee6263be5ba6b634'
                             element: 'adf_document'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '69aec6d9f5154b6d86678c06174e530f'
+                        key: {
+                            sys_security_acl: '1ff5e62c268e4f098a0c6f216a1c9ce1'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -3759,6 +4076,23 @@ declare global {
                         key: {
                             model: 'ce1054baffc0939bd392e4d200d26b0e'
                             element: 'source_record_id'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6c555283bd8d865275625d2bcab625b9'
+                        key: {
+                            sys_ui_section: {
+                                id: '489232a78bef69cb1d3065035763ec04'
+                                key: {
+                                    name: 'x_2356682_conflu_0_publish_run'
+                                    caption: 'HTTP'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'next_attempt'
+                            position: '5'
                         }
                     },
                     {
@@ -4054,6 +4388,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '7581dcebd8d540edbd21a1f98c2d870b'
+                        key: {
+                            sys_security_acl: '6cad8beda8f54e63996136dcac1850bb'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_step_ext_input'
                         id: '758ece2414486448a2327455e7114644'
                         key: {
@@ -4163,6 +4510,19 @@ declare global {
                             name: 'var__m_sys_hub_flow_input_0b53be6e6f9b09265682638007d9aab5'
                             element: 'changed_fields'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '792184ef7b264676b0a7ce742b3899eb'
+                        key: {
+                            sys_security_acl: 'd971361bea5e45798f8d14b3eb6f9d61'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -4418,6 +4778,15 @@ declare global {
                         key: {
                             document_key: 'a74f3e71ea9b6a23490bbc27d011ed34'
                             variable: '7a59009bc7522010820469467ec260c0'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '840716c7595f4c23ba111ad60b81f600'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'retry_count'
+                            language: 'en'
                         }
                     },
                     {
@@ -4727,6 +5096,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '8d3d3d4d95fc1102b5802778b77beeba'
+                        key: {
+                            sys_ui_section: {
+                                id: '2e00016778ca687b4c64c239310a595b'
+                                key: {
+                                    name: 'x_2356682_conflu_0_publishing_definition'
+                                    caption: 'Strategy'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'take_over_pages'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8d73bc048e3d45658a9e5b75a3726447'
                         key: {
@@ -4795,6 +5181,23 @@ declare global {
                         key: {
                             model: '63bcad98b9347be9bde4e932f9222cf5'
                             element: 'cloud_id'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8faff758bb19ac9fede378296401cdb2'
+                        key: {
+                            sys_ui_section: {
+                                id: '268e5c7ea76be3f98c0370b02e9303da'
+                                key: {
+                                    name: 'x_2356682_conflu_0_publishing_definition'
+                                    caption: 'Trigger conditions'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'max_records'
+                            position: '2'
                         }
                     },
                     {
@@ -4869,6 +5272,15 @@ declare global {
                             value: 'regex'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '92b58ce8327a4d11a42e4bef4be667c1'
+                        key: {
+                            name: 'x_2356682_conflu_0_publishing_definition'
+                            element: 'take_over_pages'
+                            language: 'en'
                         }
                     },
                     {
@@ -5011,6 +5423,19 @@ declare global {
                         key: {
                             document_key: 'a74f3e71ea9b6a23490bbc27d011ed34'
                             variable: '37be397587c03300a8cc7d5e27cb0ba2'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '97ce9a7948c74ea58d48f6bf655e6631'
+                        key: {
+                            sys_security_acl: '934347702c804a82b9bc953201a4fd22'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -5477,6 +5902,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'a6f62b4c87f2462e9cc753152853de77'
+                        key: {
+                            sys_security_acl: '968f481a7a48492c81c79cf018b71a04'
+                            sys_user_role: {
+                                id: 'c8a2f6e0cfee4a5faa720e8a8b1ef95c'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_output'
                         id: 'a79ba8c52092fa6ac4b34a96aa17e8e7'
                         key: {
@@ -5664,6 +6102,17 @@ declare global {
                             name: 'x_2356682_conflu_0_content_block'
                             element: 'code_language'
                             value: 'css'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'adbe664837734c7899834e835d373dad'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'status'
+                            value: 'in_progress'
                             language: 'en'
                             dependent_value: 'NULL'
                         }
@@ -6250,6 +6699,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'bf4c14a8d64c4771843868122511f840'
+                        key: {
+                            name: 'x_2356682_conflu_0_publish_run'
+                            element: 'next_attempt'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_hub_flow_input'
                         id: 'bf8af577438ca19fc2ac4872f3c1d197'
                         key: {
@@ -6281,6 +6739,14 @@ declare global {
                             name: 'x_2356682_conflu_0_connection_config'
                             element: 'oauth_entity'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c151c48952e34ffd84c921ad6e12f4f4'
+                        key: {
+                            name: 'x_2356682_conflu_0_publishing_definition'
+                            element: 'take_over_pages'
                         }
                     },
                     {
@@ -6793,11 +7259,37 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'cead4906c2ee426eadfa5699a89573a0'
+                        key: {
+                            sys_security_acl: 'b9c109bdaf854685accf5c064fdcc704'
+                            sys_user_role: {
+                                id: 'c8a2f6e0cfee4a5faa720e8a8b1ef95c'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: 'cf99de70f49f42389ced160c613d7f97'
                         key: {
                             name: 'x_2356682_conflu_0_publish_run'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'd0214fd86d144291b2dbef60b5ee4b69'
+                        key: {
+                            sys_security_acl: 'efa7af56830547fcb524d5eae1263c46'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -6826,6 +7318,19 @@ declare global {
                             }
                             element: 'source_id'
                             position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'd19cd69c83fd4451851a9c6d842e2cd6'
+                        key: {
+                            sys_security_acl: '8a05c4078bf6461b9d2103fa190f3399'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -6948,6 +7453,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'd54b79b9cea24fffbca05fbb0b0104df'
+                        key: {
+                            sys_security_acl: '916442e478ac4e888be8659e74de7908'
+                            sys_user_role: {
+                                id: 'c8a2f6e0cfee4a5faa720e8a8b1ef95c'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_hub_action_output'
                         id: 'd5957305952d112b8263f4f695595fe4'
                         key: {
@@ -7025,6 +7543,22 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_user_role'
+                        id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                        key: {
+                            name: 'x_2356682_conflu_0.user'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'd759a1c1a1864b11876dfd50c079d36b'
+                        key: {
+                            name: 'x_2356682_conflu_0_publishing_definition'
+                            element: 'max_records'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'd7cfc499900a4e61b23427adc475c015'
                         key: {
@@ -7065,6 +7599,13 @@ declare global {
                             name: 'var__m_sys_hub_flow_input_fe3987e01beb648098a9aecb74ae57dc'
                             element: 'source_table'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role'
+                        id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                        key: {
+                            name: 'x_2356682_conflu_0.admin'
                         }
                     },
                     {
@@ -7493,6 +8034,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'e58ac52f4df1421a8095f222c9fce4d4'
+                        key: {
+                            sys_security_acl: '57325e652e6d45bfbb6229c90f080d54'
+                            sys_user_role: {
+                                id: 'd73acc5f41ce4bde8426f3ebe3ba67c9'
+                                key: {
+                                    name: 'x_2356682_conflu_0.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: 'e5f2a8e58489905b3898e8560f496582'
                         key: {
@@ -7888,6 +8442,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'f2a204eecdad4400a6e353fc96013f40'
+                        key: {
+                            sys_security_acl: '53599fae3c9a44afbc3c23214ffe1d44'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: 'f2aa38a2d122a91f4cbdeb783c95f012'
                         key: {
@@ -8118,6 +8685,19 @@ declare global {
                             name: 'var__m_sys_hub_step_ext_output_ce1054baffc0939bd392e4d200d26b0e'
                             element: 'existing_page_id'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'f776e67c2a2e460589f4303787e66f3e'
+                        key: {
+                            sys_security_acl: '91ca123f3de0496289040f327787d7ed'
+                            sys_user_role: {
+                                id: 'd7ff8bba8fc24c05a58af09ba667b208'
+                                key: {
+                                    name: 'x_2356682_conflu_0.admin'
+                                }
+                            }
                         }
                     },
                     {

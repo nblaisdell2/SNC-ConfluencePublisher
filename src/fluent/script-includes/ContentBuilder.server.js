@@ -373,9 +373,14 @@ ContentBuilder.prototype = {
     _queryBlockRecords: function(tableName, block, sourceRecord) {
         var gr = new GlideRecord(tableName);
         if (block.condition) {
-            gr.addEncodedQuery(block.condition.replace(/\$\{([^}]+)\}/g, function(match, fieldName) {
+            var query = block.condition.replace(/\$\{([^}]+)\}/g, function(match, fieldName) {
                 return (sourceRecord.getValue(fieldName.trim()) || '').replace(/\^/g, '^^');
-            }));
+            });
+            // ServiceNow ignores the invalid parts of a query, which would show more records
+            if (!gr.isEncodedQueryValid(query)) {
+                throw new Error('The Condition on content block "' + block.name + '" is not valid for its Source Table.');
+            }
+            gr.addEncodedQuery(query);
         }
         gr.setLimit(block.max_rows);
         gr.query();

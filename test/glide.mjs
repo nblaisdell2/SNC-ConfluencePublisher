@@ -11,11 +11,14 @@ const shown = v => (v !== null && typeof v === 'object' ? v.display : (v ?? null
 /**
  * Load the script includes against fake tables and a fake Confluence.
  * @param {object} tables table name -> rows; a field is a string or {value, display, secret}
- * @param {Function} respond ({method, url, body}) -> {status, body}
+ * @param {Function} respond ({method, url, body}) -> {status, body, headers}
  */
 export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
   const requests = [];
   const messages = {error: [], info: []};
+  const events = [];
+  const clock = {now: Date.UTC(2026, 0, 1)};
+  const timestamp = () => new Date(clock.now).toISOString().slice(0, 19).replace('T', ' ');
   let nextId = 1;
 
   class GlideRecord {
@@ -35,6 +38,8 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
         this.addQuery(field, value);
       }
     }
+    // Terms are field=value; anything else counts as invalid.
+    isEncodedQueryValid(query) { return query.replaceAll('^^', '').split('^').filter(Boolean).every(t => /^[\w.]+=/.test(t)); }
     orderBy() {}
     setLimit(n) { this.max = n; }
     query() {
@@ -56,9 +61,9 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
       return v === undefined ? null : {getDisplayValue: () => shown(v), getDecryptedValue: () => v.secret};
     }
     initialize() { this.row = {sys_id: `new${nextId++}`}; }
-    setValue(field, value) { this.row[field] = typeof value === 'object' ? 'now' : String(value); }
-    insert() { (tables[this.table] ||= []).push(this.row); return this.row.sys_id; }
-    update() { return this.row.sys_id; }
+    setValue(field, value) { this.row[field] = value !== null && typeof value === 'object' ? value.getValue() : String(value); }
+    insert() { this.row.sys_updated_on = timestamp(); (tables[this.table] ||= []).push(this.row); return this.row.sys_id; }
+    update() { this.row.sys_updated_on = timestamp(); return this.row.sys_id; }
   }
 
   class RESTMessageV2 {
@@ -68,16 +73,21 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
     setRequestBody(body) { this.body = JSON.parse(body); }
     execute() {
       requests.push(this);
-      const {status, body} = respond(this);
-      return {getStatusCode: () => status, getBody: () => (typeof body === 'string' ? body : JSON.stringify(body))};
+      const {status, body, headers = {}} = respond(this);
+      return {getStatusCode: () => status, getBody: () => (typeof body === 'string' ? body : JSON.stringify(body)), getHeader: name => headers[name] ?? null};
     }
   }
 
   const context = vm.createContext({
     GlideRecord,
-    GlideDateTime: class {},
+    GlideDateTime: class {
+      constructor() { this.ms = clock.now; }
+      addSeconds(n) { this.ms += n * 1000; }
+      getValue() { return new Date(this.ms).toISOString().slice(0, 19).replace('T', ' '); }
+    },
     sn_ws: {RESTMessageV2},
     gs: {
+      eventQueue: (name, record, parm1) => events.push(parm1),
       info() {}, warn() {}, error() {},
       addErrorMessage: m => messages.error.push(m),
       addInfoMessage: m => messages.info.push(m)
@@ -88,6 +98,17 @@ export function load(tables = {}, respond = () => ({status: 500, body: '{}'})) {
     vm.runInContext(fs.readFileSync(path.join(SRC, `${name}.server.js`), 'utf8'), context);
   }
   return {
+    /** Handle queued events until there are none, as the event queue does. */
+    runQueue() {
+      while (events.length) vm.runInContext('new ConfluencePublisher()', context).processQueue(events.shift());
+    },
+    /** Move time forward, then run the scheduled job. */
+    later(minutes) {
+      clock.now += minutes * 60000;
+      vm.runInContext('new ConfluencePublisher()', context).resumeQueue();
+      this.runQueue();
+    },
+    events,
     publisher: () => vm.runInContext('new ConfluencePublisher()', context),
     builder: () => vm.runInContext('new ContentBuilder()', context),
     record: (table, id) => { const gr = new GlideRecord(table); gr.get(id); return gr; },

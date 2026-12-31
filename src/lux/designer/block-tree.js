@@ -224,6 +224,31 @@ export function stepTarget(blocks, id, direction) {
   return null;
 }
 
+/** Where a new block goes: in the selected section or columns, or after the selected block. */
+export function addTarget(blocks, selectedId, type) {
+  let block = findBlock(blocks, selectedId);
+  if (!block) {
+    return {};
+  }
+  if (canContain(block.type, type)) {
+    return {parent: block.id, column: 0};
+  }
+  while (block.parent_block && !canPlace(blocks, '', type, block.parent_block)) {
+    block = findBlock(blocks, block.parent_block);
+  }
+  const {parent, column, index} = positionOf(blocks, block.id);
+  return {parent, column, index: index + 1};
+}
+
+/** Every place a block could be moved to. */
+export function placesFor(blocks, id) {
+  const {type} = findBlock(blocks, id);
+  const inside = blocks
+    .filter(item => isContainer(item) && canPlace(blocks, id, type, item.id))
+    .flatMap(item => Array.from({length: columnCount(item)}, (_, column) => ({parent: item.id, column})));
+  return [{parent: '', column: 0}, ...inside];
+}
+
 /** Undo and redo for any value that is replaced rather than changed. */
 export class History {
   constructor(value, limit = 100) {
@@ -245,6 +270,15 @@ export class History {
     this.group = group;
     this.value = value;
     this.future = [];
+  }
+
+  /** Go back to an earlier value as if the changes since then never happened. */
+  cancelGroup(value) {
+    if (value !== this.value) {
+      this.undo();
+      this.future = [];
+    }
+    return this.value;
   }
 
   undo() {

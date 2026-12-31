@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import * as tree from '../src/lux/designer/block-tree.js';
+import {approximate} from '../src/lux/designer/approximate.js';
+import {hasPlaceholder, joinCondition, splitCondition} from '../src/lux/designer/condition.js';
+import {CODE_LANGUAGES} from '../src/lux/designer/choices.js';
 import {isPageId, parsePageId} from '../src/lux/utils/page-id.js';
 
 const page = (...rows) =>
@@ -135,4 +138,79 @@ test('page IDs are read from Confluence links', () => {
   assert.equal(isPageId('12'), true);
   assert.equal(isPageId(''), true);
   assert.equal(isPageId('my page'), false);
+});
+
+test('a new block goes into the selected container, or after the selected block', () => {
+  const add = (selected, type) => {
+    const target = tree.addTarget(sample(), selected, type);
+    return show(tree.insertBlock(sample(), tree.createBlock([], 'n', type, 'n'), target));
+  };
+  assert.equal(add('', 'label'), 'a, L[b | c], E[d], n');
+  assert.equal(add('a', 'label'), 'a, n, L[b | c], E[d]');
+  assert.equal(add('L', 'label'), 'a, L[b, n | c], E[d]');
+  assert.equal(add('c', 'label'), 'a, L[b | c, n], E[d]');
+  assert.equal(add('b', 'layout'), 'a, L[b | c], n[ | ], E[d]');
+  assert.equal(add('d', 'expand'), 'a, L[b | c], E[d], n[]');
+});
+
+test('a block can be moved to every place that allows it', () => {
+  const places = id => tree.placesFor(sample(), id).map(place => `${place.parent}${place.column}`);
+  assert.deepEqual(places('a'), ['0', 'L0', 'L1', 'E0']);
+  assert.deepEqual(places('E'), ['0', 'L0', 'L1']);
+  assert.deepEqual(places('L'), ['0']);
+});
+
+test('a cancelled move leaves no trace in the history', () => {
+  const history = new tree.History('a');
+  history.push('b');
+  history.push('c', 'move');
+  history.push('d', 'move');
+  assert.equal(history.cancelGroup('b'), 'b');
+  assert.equal(history.redo(), 'b');
+  assert.equal(history.cancelGroup('b'), 'b');
+  assert.equal(history.undo(), 'a');
+});
+
+test('the link to the page record is kept apart from the rest of a condition', () => {
+  const both = (condition, link, rest) => {
+    assert.deepEqual(splitCondition(condition), {link, rest});
+    assert.equal(joinCondition(link, rest), condition);
+  };
+  both('incident=${sys_id}', 'incident', '');
+  both('incident=${sys_id}^active=true^ORstate=1', 'incident', 'active=true^ORstate=1');
+  both('incident=${sys_id}^a=1^NQincident=${sys_id}^b=2', 'incident', 'a=1^NQb=2');
+  both('active=true', '', 'active=true');
+  both('', '', '');
+  // Not linked in every part
+  both('incident=${sys_id}^NQb=2', '', 'incident=${sys_id}^NQb=2');
+  assert.equal(hasPlaceholder('caller_id=${caller_id}'), true);
+  assert.equal(hasPlaceholder('active=true'), false);
+});
+
+test('the canvas draws blocks like the server, apart from placeholders', () => {
+  const source = readFileSync(new URL('../src/fluent/script-includes/ContentBuilder.server.js', import.meta.url), 'utf8');
+  const builder = new Function('Class', `${source}; return ContentBuilder.prototype;`)({create: () => function () {}});
+  const samples = [
+    ['label', {static_value: 'Hi **bold *both*** and [a](https://a.b)\nnext', use_formatting: true}],
+    ['label', {static_value: '**plain**'}],
+    ['heading', {static_value: 'Title', heading_level: '3'}],
+    ['panel', {static_value: 'Careful', panel_type: 'warning'}],
+    ['status', {static_value: 'Open', status_color: 'green'}],
+    ['divider', {}],
+    ['bullet_list', {static_value: 'one\n\ntwo'}],
+    ['numbered_list', {static_value: '*one*', use_formatting: true}]
+  ];
+  for (const [type, values] of samples) {
+    const block = tree.createBlock([], 'x', type, 'x', values);
+    const expected = builder._buildBlockNodes.call(builder, builder._blockValues({...block, sys_id: 'x'}), null);
+    assert.deepEqual(approximate(block), JSON.parse(JSON.stringify(expected)), `${type}: ${values.static_value}`);
+  }
+});
+
+test('the offered code languages exist in the table', () => {
+  const source = readFileSync(new URL('../src/fluent/tables/content-block.now.ts', import.meta.url), 'utf8');
+  const column = source.slice(source.indexOf('code_language: ChoiceColumn'));
+  for (const {value} of CODE_LANGUAGES) {
+    assert.match(column, new RegExp(`\\n\\s+'?${value}'?: \\{`), value);
+  }
 });

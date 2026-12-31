@@ -23,6 +23,7 @@ A ServiceNow scoped application that publishes record data from any ServiceNow t
 - [Data model](#data-model)
 - [Script Includes](#script-includes)
 - [Flow Designer components](#flow-designer-components)
+- [Lux interface](#lux-interface)
 - [UI components](#ui-components)
 - [Content block reference](#content-block-reference)
 - [Placeholder syntax](#placeholder-syntax)
@@ -41,6 +42,7 @@ From there the app can:
 - **Publish in bulk** — click a form button on the definition and every matching record gets a page.
 - **Publish a single record from a flow** — call the `Publish Record to Confluence` subflow from any Flow Designer flow, business rule trigger, or scheduled job.
 - **Create or update intelligently** — the app detects whether the page already exists (by title, or by a stored page ID) and either creates it, updates it with a new version, or skips it.
+- **Design pages visually** — the Lux interface has a guided setup, a drag and drop page designer, previews and a searchable history.
 - **Track everything** — every attempt writes a **Publish Run** audit record; every successful page writes a **Page Link** record mapping the ServiceNow record to its Confluence page ID and version.
 
 ---
@@ -79,14 +81,15 @@ flowchart TD
     CP --> T5
 ```
 
-There are two entry points into the same engine:
+There are three entry points into the same engine:
 
 | Entry point                                  | Scope of work                                       | Implementation                                                            |
 | -------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
 | **UI Action** (`Publish to Confluence`)      | **All** records matching the definition's condition | `ConfluencePublisher.publish(definitionSysId)` — queues one Publish Run per record, published in the background |
 | **Subflow** (`Publish Record to Confluence`) | **One** record                                      | `ConfluencePublisher.publishRecord(...)`, called by the **Publish Record** action |
+| **Lux interface** | All matching records, or **one** as a test | `LuxService`, called through the REST API. Uses `startPublish()` and `testPublish()` |
 
-Both paths use the same publishing code, so behaviour is consistent.
+All paths use the same publishing code, so behaviour is consistent.
 
 ---
 
@@ -163,7 +166,7 @@ Selecting a Connection Config auto-fills **Target Space Key** from its default (
 
 ### 6. Add Content Blocks (unless using Template mode)
 
-**Related list on the Publishing Definition → Content Blocks → New.** Blocks appear from the lowest **Order** to the highest. See [Content block reference](#content-block-reference).
+**Related list on the Publishing Definition → Content Blocks → New.** Blocks appear from the lowest **Order** to the highest. The [Page Designer](#lux-interface) does the same by drag and drop. See [Content block reference](#content-block-reference).
 
 ### 7. Publish
 
@@ -357,9 +360,9 @@ One piece of page content. See [Content block reference](#content-block-referenc
 | ----------------------- | --------------------------------- | ---- | --------- | ------- | ---------------------------------------------------------------------------- |
 | `name`                  | String                            | 100  | ✅        |         | Display value; **also the placeholder key in Template mode**                 |
 | `publishing_definition` | Reference → Publishing Definition |      |           |         | Parent                                                                       |
-| `type`                  | Choice                            | 40   | ✅        | `label` | `table`, `code`, `link`, `label`, `bullet_list`, `panel`, `status` |
-| `static_value`          | String                            | 1000 |           |         | Literal text; supports `${field}`                                            |
-| `source_table`          | Table Name                        | 80   |           |         | For `table` / `bullet_list`                                                  |
+| `type`                  | Choice                            | 40   | ✅        | `label` | See [Content block reference](#content-block-reference) |
+| `static_value`          | String                            | 4000 |           |         | Literal text; supports `${field}`                                            |
+| `source_table`          | Table Name                        | 80   |           |         | For table and list blocks                                                    |
 | `condition`             | Conditions                        | 4000 |           |         | Filter for table and list blocks; supports `${field}`                        |
 | `columns`               | Field List                        | 4000 |           |         | Fields from Source Table, including inherited and related fields             |
 | `column_labels`         | String                            | 500  |           |         | Comma-separated headers; defaults to `columns`                               |
@@ -369,6 +372,11 @@ One piece of page content. See [Content block reference](#content-block-referenc
 | `order`                 | Integer                           |      |           | `100`   | Lowest first; blocks with the same order follow creation order               |
 | `panel_type`            | Choice                            | 40   |           | `info`  | `info`, `note`, `success`, `warning`, `error`                                |
 | `status_color`          | Choice                            | 40   |           | `neutral` | `neutral`, `blue`, `green`, `yellow`, `red`, `purple`                      |
+| `use_formatting`        | True/False                        |      |           | `false` | Turns `**bold**`, `*italic*` and `[text](https://address)` into formatting   |
+| `heading_level`         | Integer                           |      |           | `2`     | 1 to 6; heading blocks only                                                  |
+| `layout_type`           | Choice                            | 40   |           | `two_equal` | `two_equal`, `wide_left`, `wide_right`, `three_equal`                    |
+| `parent_block`          | Reference → Content Block         |      |           |         | The Columns or Expandable Section block this one is inside                   |
+| `column_index`          | Integer                           |      |           | `0`     | Column of the parent, counted from 0                                         |
 
 ### `x_2356682_conflu_0_page_link` — Page Link
 
@@ -391,7 +399,9 @@ Audit log and work queue. One row per publish of a record; retries update the sa
 
 | Field                        | Type               | Len     | Notes                                          |
 | ---------------------------- | ------------------ | ------- | ---------------------------------------------- |
-| `publishing_definition`      | Reference          |         |                                                |
+| `publishing_definition`      | Reference          |         | Empty if the definition was deleted            |
+| `definition_name`            | String             |         | Name of a deleted definition                   |
+| `custom_content`             | True/False         |         | Published with custom ADF, which is not stored, so it cannot be retried |
 | `source_table` / `source_id` | String             | 80 / 32 |                                                |
 | `operation`                  | Choice             | 40      | `create` / `update`; blank if skipped or failed before a page was sent |
 | `status`                     | Choice (mandatory) | 40      | `queued` / `in_progress` / `success` / `error` / `skipped` |
@@ -417,6 +427,10 @@ Audit log and work queue. One row per publish of a record; retries update the sa
 | Method                                  | Purpose                                                                                                                                                |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `publish(definitionSysId, [customAdf])` | Bulk entry point. Checks the definition and queues a Publish Run per record. With custom ADF it publishes immediately |
+| `startPublish(definitionSysId)` | Like `publish()`, but returns the outcome instead of showing a message |
+| `retryRuns(ids)` | Puts failed runs back in the queue |
+| `testPublish(definitionSysId, sourceSysId)` | Publishes one matching record right away, even if the definition is inactive |
+| `testConnection(configSysId)` / `listSpaces(configSysId)` | Checks a connection, or lists its spaces |
 | `countRecords(definitionSysId)` | Number of records `publish()` would publish; throws if it would refuse |
 | `processQueue(definitionSysId)` | Publishes a batch of queued runs. Called by the script action |
 | `resumeQueue()` | Restarts due runs and closes interrupted ones. Called by the scheduled job |
@@ -448,17 +462,21 @@ Audit log and work queue. One row per publish of a record; retries update the sa
 
 Tells the button how many records would be published. Requires the user role.
 
+### `LuxService`
+
+Everything the Lux interface can do. The REST API in `src/fluent/rest/lux-api.now.ts` passes each request to one of its methods. It checks the role again, reads and writes with `GlideRecordSecure`, and never returns credentials.
+
 ### `ContentBuilder`
 
 `x_2356682_conflu_0.ContentBuilder` — pure ADF assembly. Makes no HTTP calls.
 
 | Method                                                                                                                                        | Purpose                                                                                      |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `buildDocument(definitionSysId, sourceRecord)`                                                                                                | Content Blocks mode — sequential assembly into `{ type: 'doc', version: 1, content: [...] }` |
+| `buildDocument(definitionSysId, sourceRecord, [draftBlocks])`                                                                                                | Content Blocks mode — sequential assembly into `{ type: 'doc', version: 1, content: [...] }` |
 | `buildBlockMap(definitionSysId, sourceRecord)`                                                                                                | Template mode — `{ blockName: [adfNodes] }`                                                  |
 | `resolveTemplateDocument(templateAdf, blockMap, sourceRecord)`                                                                                | Recursive template resolution                                                                |
 | `_buildBlockNodes(block, sourceRecord)`                                                                                                       | Type dispatcher                                                                              |
-| `_buildTableNode` / `_buildCodeNode` / `_buildLinkNode` / `_buildLabelNode` / `_buildBulletListNode` / `_buildPanelNode` / `_buildStatusNode` | Per-type ADF emitters                                                                        |
+| `_buildTableNode` / `_buildCodeNode` / `_buildLinkNode` / `_buildLabelNode` / `_buildListNode` / `_buildPanelNode` / `_buildStatusNode` | Per-type ADF emitters                                                                        |
 | `_resolveTemplate(template, sourceRecord)`                                                                                                    | `${field}` substitution                                                                      |
 
 ---
@@ -498,17 +516,46 @@ An example — copy it as the starting point for a real flow. **Its trigger is s
 
 ---
 
+## Lux interface
+
+Open `/aiux/confluence-publisher/home`. Both roles can use it. Pages marked _admin_ need `x_2356682_conflu_0.admin`.
+
+| Page | Address | What it does |
+| ---- | ------- | ------------ |
+| **Overview** | `/home` | Counts, runs per day, most used definitions, recent failures and what needs attention |
+| **Definitions** | `/definitions` | Search, open, duplicate and delete definitions |
+| **Definition** | `/definitions/<id>` | Settings, matching records, page preview and runs. Publish with live progress, or test with one record |
+| **New definition** (_admin_) | `/definitions/new` | Guided setup in five steps |
+| **Page Designer** (_admin_) | `/designer/<id>` | Drag blocks onto the page, into columns and into sections. Undo, redo and preview |
+| **Audit** | `/audit` | All runs. Filter by date, status, definition, or table and record. Retry failed runs |
+| **Connections** (_admin_) | `/connections` | Create, edit, delete and test connections |
+
+**Good to know**
+
+- **Previews** show only what the viewer may read and say when something is left out. The published page is complete, because publishing doesn't check record access.
+- **Keyboard:** in the designer, select a block, press Space on **Move**, use the arrow keys, then Space to drop or Escape to cancel. **Place** under Block settings moves it anywhere directly.
+- **Saving** is refused if someone else changed the same definition or design in the meantime.
+- **Deleting a definition** also deletes its blocks, page links and waiting runs. Finished runs keep its name, and Confluence pages stay.
+- **Template pages:** if a definition uses one, that page sets the order and columns, and each block replaces its name there.
+
+Block types are drawn twice: `ContentBuilder` builds the real page, and `src/lux/designer/approximate.js` draws the canvas. A local test compares them.
+
+---
+
 ## UI components
 
 | Artifact                                                                 | Table                 | Behaviour                                                                                                                   |
 | ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | **UI Action** `Publish to Confluence` | Publishing Definition | Form button on saved, active definitions; needs the user role. Shows the record count and asks for confirmation, then calls `publish()` |
 | **Client Script** `Pre-populate Target Space Key from Connection Config` | Publishing Definition | `onChange` on `connection_config` — copies `default_space_key` into `target_space_key` and shows an info message            |
-| **UI Policy** `Show table fields`                                        | Content Block         | `type IN table,bullet_list` → shows `source_table`, `condition`, `columns`, `column_labels`, `max_rows`                     |
+| **UI Policy** `Show table fields`                                        | Content Block         | `type IN table,bullet_list,numbered_list` → shows `source_table`, `condition`, `columns`, `column_labels`, `max_rows`                     |
 | **UI Policy** `Show code fields`                                         | Content Block         | `type=code` → shows `code_source_field`, `code_language`                                                                    |
 | **UI Policy** `Show static value`                                        | Content Block         | `type IN code,link,label,bullet_list,panel,status` → shows `static_value`                                                               |
 | **UI Policy** `Show panel type`                                          | Content Block         | `type=panel` → shows `panel_type`                                                                                           |
 | **UI Policy** `Show status color`                                        | Content Block         | `type=status` → shows `status_color`                                                                                        |
+| **UI Policy** `Show heading level` | Content Block | `type=heading` → shows `heading_level` |
+| **UI Policy** `Show column layout` | Content Block | `type=layout` → shows `layout_type` |
+| **UI Policy** `Show use formatting` | Content Block | Label, heading, list and panel blocks → shows `use_formatting` |
 
 All UI policies have `reverse_if_false = true`, so fields hide again when the type changes.
 
@@ -535,13 +582,19 @@ The menu needs the user role. **Create New Definition** and **Configuration** ne
 
 | Type            | ADF node                  | Fields used                                                            | Behaviour                                                                                                                                                                                                                                                 |
 | --------------- | ------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Label**       | `paragraph`               | `static_value`                                                         | Plain paragraph with `${field}` resolved                                                                                                                                                                                                                  |
+| **Label**       | `paragraph`               | `static_value`                                                         | Paragraph with `${field}` resolved                                                                                                                                                                                                                  |
 | **Link**        | `paragraph` + `link` mark | `static_value`                                                         | Format `Display text\|https://url`. With no pipe, the text doubles as the href                                                                                                                                                                            |
 | **Code**        | `codeBlock`               | `code_source_field` **or** `static_value`, `code_language`             | Field wins over static. Language defaults to `none`                                                                                                                                                                                                       |
 | **Table**       | `table`                   | `source_table`, `condition`, `columns`, `column_labels`, `max_rows` | Header row from labels (falls back to column names), then one row per record. Cells use display values. `source_table` defaults to the source record's own table. `condition` supports `${field}` — that's how you scope a table to the current record |
-| **Bullet List** | `bulletList`              | `static_value` **or** `source_table` + `columns` + `condition`      | Static: newline-separated items. Dynamic: one item per record using the **first** column. Returns nothing if empty                                                                                                                                        |
+| **Bullet List**, **Numbered List** | `bulletList`, `orderedList`              | `static_value` **or** `source_table` + `columns` + `condition`      | Static: newline-separated items. Dynamic: one item per record using the **first** column. Returns nothing if empty                                                                                                                                        |
 | **Panel**       | `panel`                   | `static_value`, `panel_type` | |
 | **Status**      | `paragraph` > `status`    | `static_value`, `status_color` | |
+| **Heading**     | `heading`                 | `static_value`, `heading_level` | |
+| **Divider**     | `rule`                    | | |
+| **Expandable Section** | `expand`           | `static_value` | The title. Holds other blocks, but no columns or sections |
+| **Columns**     | `layoutSection`           | `layout_type` | Two or three columns that hold other blocks. Only directly on the page |
+
+Label, Heading, Panel and list blocks also support `use_formatting`. Placeholders are filled in after the formatting is read, so characters in a record never become formatting or links.
 
 
 ---
@@ -615,7 +668,7 @@ Documented so they're deliberate choices rather than surprises.
 
 ## Repository layout
 
-This is a **ServiceNow SDK project** created from the SDK's AIUX template. Tables, scripts, the button and the subflow are SDK source; the remaining records are XML files packaged as they are. The AIUX interface is only a placeholder page so far.
+This is a **ServiceNow SDK project** created from the SDK's AIUX template. Tables, scripts, the button and the subflow are SDK source; the remaining records are XML files packaged as they are. The Lux interface is in `src/lux/`.
 
 ```
 /
@@ -625,8 +678,8 @@ This is a **ServiceNow SDK project** created from the SDK's AIUX template. Table
 ├── src/
 │   ├── fluent/            # tables, scripts, roles, access rules, queue, publish button, subflow, on-instance tests
 │   ├── plugin-xmls/       # everything else: forms, lists, menu, policies, sample flow
-│   └── lux/               # AIUX interface (placeholder home page, admins only)
-├── test/                  # script include tests (run locally with fake ServiceNow and Confluence)
+│   └── lux/               # Lux interface: pages, components, designer
+├── test/                  # tests that run locally with a fake ServiceNow and Confluence
 ├── tools/rescope.py       # creates a copy under another vendor code (see below)
 └── AGENTS.md, .claude/    # guidance for AI coding agents
 ```
@@ -653,7 +706,7 @@ Then complete the [Setup](#setup) steps. Changes made directly on the instance a
 
 `npm test` runs the scripts locally against a fake ServiceNow and Confluence.
 
-The app also ships an Automated Test Framework suite, **Confluence Publisher**, which checks page content, publish limits and both roles with real queries and access rules. It never contacts Confluence. To run it on a non-production instance, turn on test execution (`sn_atf.runner.enabled`) under **Automated Test Framework > Administration > Properties**, then open the suite and select **Run Test Suite**.
+The app also ships an Automated Test Framework suite, **Confluence Publisher**, which checks page content, publish limits, both roles and the service behind the Lux interface with real queries and access rules. It never contacts Confluence. To run it on a non-production instance, turn on test execution (`sn_atf.runner.enabled`) under **Automated Test Framework > Administration > Properties**, then open the suite and select **Run Test Suite**.
 
 ### AIUX interface status
 
@@ -670,7 +723,7 @@ git worktree add ../confluence-export dcc7451
 python ../confluence-export/tools/rescope.py --scope x_<code>_conflu --out <new folder>
 ```
 
-Updating it to work on this SDK project is planned before the AIUX interface is built.
+Updating it to work on this SDK project is still to do. In `src/lux/`, the scope is in `constants.js`, the `@acl` role names and the component tag names.
 
 ---
 

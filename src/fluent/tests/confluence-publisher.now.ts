@@ -65,10 +65,70 @@ const adminAccess = Test(
     }
 )
 
+const luxDefinition = Test(
+    {
+        $id: Now.ID['atf_lux_definition'],
+        name: 'Confluence Publisher: Lux definition and design',
+        description:
+            'Creates, designs, previews, copies and deletes a definition through the service behind the Lux interface, with every new kind of block.',
+        active: true,
+        failOnServerError: true,
+    },
+    (atf) => {
+        atf.server.createUser({ $id: Now.ID['atf_lux_definition_user'], firstName: 'ATF', lastName: 'Confluence', roles: [adminRole] })
+        atf.server.runServerSideScript({ $id: Now.ID['atf_lux_definition_script'], jasmineVersion: '3.1', script: Now.include('./lux-definition.server.js') })
+    }
+)
+
+const luxAdmin = Test(
+    {
+        $id: Now.ID['atf_lux_admin'],
+        name: 'Confluence Publisher: Lux access for app admins',
+        description:
+            'Checks that the service behind the Lux interface accepts every action from an app admin.',
+        active: true,
+        failOnServerError: true,
+    },
+    (atf) => {
+        atf.server.createUser({ $id: Now.ID['atf_lux_admin_user'], firstName: 'ATF', lastName: 'Confluence', roles: [adminRole] })
+        atf.server.runServerSideScript({ $id: Now.ID['atf_lux_admin_script'], jasmineVersion: '3.1', script: Now.include('./lux-access.server.js') })
+    }
+)
+
+const luxUser = Test(
+    {
+        $id: Now.ID['atf_lux_user'],
+        name: 'Confluence Publisher: Lux access for users',
+        description:
+            'Checks that the service behind the Lux interface lets a user view and publish, but refuses every action of an app admin.',
+        active: true,
+        failOnServerError: true,
+    },
+    (atf) => {
+        atf.server.createUser({ $id: Now.ID['atf_lux_user_user'], firstName: 'ATF', lastName: 'Confluence', roles: [userRole] })
+        atf.server.runServerSideScript({ $id: Now.ID['atf_lux_user_script'], jasmineVersion: '3.1', script: Now.include('./lux-access.server.js') })
+    }
+)
+
+const luxNobody = Test(
+    {
+        $id: Now.ID['atf_lux_nobody'],
+        name: 'Confluence Publisher: Lux access without a role',
+        description:
+            'Checks that the service behind the Lux interface refuses everything for someone without an app role.',
+        active: true,
+        failOnServerError: true,
+    },
+    (atf) => {
+        atf.server.createUser({ $id: Now.ID['atf_lux_nobody_user'], firstName: 'ATF', lastName: 'Confluence', roles: [] })
+        atf.server.runServerSideScript({ $id: Now.ID['atf_lux_nobody_script'], jasmineVersion: '3.1', script: Now.include('./lux-access.server.js') })
+    }
+)
+
 TestSuite({
     $id: Now.ID['atf_suite'],
     name: 'Confluence Publisher',
     description: 'All on-instance tests for Confluence Publisher.',
     active: true,
-    tests: [content, limits, userAccess, adminAccess],
+    tests: [content, limits, userAccess, adminAccess, luxDefinition, luxAdmin, luxUser, luxNobody],
 })
